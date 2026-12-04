@@ -5,6 +5,7 @@
  * Workers are not re-exported: create them from each engine's `worker.ts`.
  */
 
+export * as backgroundRemove from './background-remove'
 export * from './favicon'
 export * from './favicon/web'
 export * from './image-compress'
@@ -14,6 +15,7 @@ export * from './image-convert/web'
 export * from './image-edit'
 export * from './image-edit/web'
 export * from './image-meta'
+export * as ocr from './ocr'
 export * from './shared/batch'
 export * from './shared/containers'
 export * from './shared/formats'

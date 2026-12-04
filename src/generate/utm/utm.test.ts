@@ -24,6 +24,9 @@ describe('buildUtmUrl', () => {
     expect(() => buildUtmUrl('https://x.com', { source: ' ' })).toThrowError(ToolError)
     expect(() => buildUtmUrl('', { source: 'a' })).toThrowError(ToolError)
     expect(() => buildUtmUrl('http://', { source: 'a' })).toThrowError(ToolError)
+    expect(() => buildUtmUrl('not a url', { source: 'a' })).toThrowError(ToolError)
+    expect(() => buildUtmUrl('hello', { source: 'a' })).toThrowError(ToolError)
+    expect(buildUtmUrl('localhost:3000/x', { source: 'a' })).toBe('https://localhost:3000/x?utm_source=a')
   })
 })
 

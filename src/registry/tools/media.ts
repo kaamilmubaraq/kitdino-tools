@@ -374,6 +374,24 @@ export const mediaTools: readonly Tool[] = [
 
   // recorder
   {
+    slug: 'speech-to-text',
+    category: 'media',
+    engine: 'speech-to-text',
+    name: 'Speech to Text',
+    summary: 'Turn lectures, voice notes and videos into text with timestamps. Runs on your device.',
+    keywords: [
+      'transcribe audio',
+      'audio to text',
+      'video to text',
+      'lecture transcript',
+      'voice to text',
+      'subtitles',
+    ],
+    accepts: [...AUDIO, ...VIDEO],
+    tier: 'P0',
+    status: 'live',
+  },
+  {
     slug: 'voice-recorder',
     category: 'media',
     engine: 'recorder',

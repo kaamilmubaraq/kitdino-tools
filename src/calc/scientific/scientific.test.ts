@@ -29,6 +29,24 @@ describe('evaluateExpression', () => {
     expect((await evaluateExpression('sin(30)')).value).toBeCloseTo(-0.988031624, 8)
   })
 
+  it('reads gradians and the keypad functions', async () => {
+    expect((await evaluateExpression('sin(100)', { angle: 'grad' })).value).toBeCloseTo(1, 12)
+    expect((await evaluateExpression('atan(1)', { angle: 'grad' })).value).toBeCloseTo(50, 10)
+    expect((await evaluateExpression('nCr(5, 2) + nPr(5, 2)')).value).toBe(30)
+    expect((await evaluateExpression('ln(e) + nthRoot(27, 3) + cbrt(8) + 10 mod 4')).value).toBe(8)
+    expect((await evaluateExpression('sinh(0) + asinh(0) + abs(-2) + log(8, 2)')).value).toBeCloseTo(5, 12)
+    const random = (await evaluateExpression('rand()')).value!
+    expect(random).toBeGreaterThanOrEqual(0)
+    expect(random).toBeLessThan(1)
+  })
+
+  it('multiplies implicitly and closes open brackets', async () => {
+    expect((await evaluateExpression('2π')).value).toBeCloseTo(6.283185307179586, 12)
+    expect((await evaluateExpression('3(4+1)')).value).toBe(15)
+    expect((await evaluateExpression('2 * (3 + 4')).value).toBe(14)
+    expect((await evaluateExpression('1.5e3 + 1')).value).toBe(1501)
+  })
+
   it('uses variables from the scope, such as the last answer', async () => {
     expect((await evaluateExpression('ans * 2', { scope: { ans: 21 } })).value).toBe(42)
   })
@@ -40,10 +58,11 @@ describe('evaluateExpression', () => {
 
   it('gives readable errors', async () => {
     await expect(evaluateExpression('')).rejects.toThrow(ToolError)
-    await expect(evaluateExpression('1/0')).rejects.toThrow(/infinite/u)
+    await expect(evaluateExpression('1/0')).rejects.toThrow(/division by zero/iu)
     await expect(evaluateExpression('0/0')).rejects.toThrow(/not a number/u)
     await expect(evaluateExpression('foo + 1')).rejects.toThrow(/"foo" is not a known name/u)
-    await expect(evaluateExpression('(1 + 2')).rejects.toThrow(ToolError)
+    await expect(evaluateExpression('1 + 2)')).rejects.toThrow(/closing bracket/u)
+    await expect(evaluateExpression('2 +')).rejects.toThrow(/unfinished/u)
     await expect(evaluateExpression('1'.repeat(1001))).rejects.toThrow(/too long/u)
   })
 

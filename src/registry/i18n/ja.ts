@@ -7,6 +7,7 @@ export const ja: RegistryTranslation = {
     media: { name: '動画・音声', blurb: '動画と音声のカット・変換・圧縮' },
     convert: { name: 'ファイル変換・ZIP', blurb: 'ファイル形式の変換とZIPの作成・解凍' },
     writing: { name: 'ライティング', blurb: '文字数カウント、文章の比較・整形・引用' },
+    latex: { name: 'LaTeX', blurb: 'ブラウザでLaTeXを書いてコンパイル・プレビュー' },
     study: { name: '勉強', blurb: 'GPA計算、暗記カードなどの勉強サポート' },
     calc: { name: '計算', blurb: '数式、単位、パーセント、日付の計算' },
     dev: { name: '開発・データ', blurb: 'JSON、エンコード、ハッシュなど' },
@@ -194,13 +195,24 @@ export const ja: RegistryTranslation = {
     },
     'word-to-pdf': {
       name: 'Word PDF変換',
-      summary: 'WordファイルをPDFにします。',
+      summary: 'Wordファイルを見出し・リスト・表・画像つきでPDFにします。',
       keywords: [
         'word pdf 変換 無料',
         'docx pdf 変換',
         'ワード pdf 保存',
         'word pdf オンライン',
         'doc pdf 変換',
+      ],
+    },
+    'document-scanner': {
+      name: '書類スキャナー',
+      summary: 'カメラで紙をスキャン。ゆがみを直して整え、1つのPDFに保存します。',
+      keywords: [
+        '書類 スキャン',
+        'スマホ スキャナー',
+        'スキャン pdf 変換',
+        '写真 pdf 変換',
+        'レシート スキャン',
       ],
     },
     'ocr-pdf': {
@@ -702,6 +714,11 @@ export const ja: RegistryTranslation = {
         '音声 フェード 無料',
         'bgm フェードアウト',
       ],
+    },
+    'speech-to-text': {
+      name: '音声文字起こし',
+      summary: '講義・ボイスメモ・動画をタイムスタンプ付きの文字に。お使いの端末内で処理します。',
+      keywords: ['文字起こし 無料', '音声 テキスト 変換', '動画 文字起こし', '講義 文字起こし', '字幕 作成'],
     },
     'voice-recorder': {
       name: 'ボイスレコーダー',
@@ -1364,6 +1381,18 @@ export const ja: RegistryTranslation = {
       summary: 'テンプレートからプレビューを見ながら履歴書を作り、PDFで保存します。',
       keywords: ['履歴書 作成 無料', 'cv 作成', 'レジュメ 作成', '履歴書 pdf 作成', '英文 履歴書 作成'],
     },
+    'latex-editor': {
+      name: 'LaTeXエディタ',
+      summary: 'LaTeXを書いて、アップロードなしでブラウザ上で本物のPDFを作成。',
+      keywords: [
+        'latex オンライン',
+        'overleaf 代わり',
+        'latex コンパイル',
+        'latex エディタ',
+        'xelatex',
+        'レポート テンプレート',
+      ],
+    },
     'latex-equation-editor': {
       name: 'LaTeX数式エディタ',
       summary: 'プレビューを見ながら数式を書いて、PNGやSVGで保存します。',
@@ -1983,6 +2012,11 @@ export const ja: RegistryTranslation = {
         'regex テスター',
         '正規表現 試す',
       ],
+    },
+    'api-tester': {
+      name: 'APIテスター',
+      summary: 'HTTPリクエストを送ってレスポンスを確認。パラメータ、ヘッダー、ボディ、認証、cURLに対応。',
+      keywords: ['api テスト オンライン', 'rest クライアント', 'http リクエスト 送信', 'curl 変換'],
     },
     'cron-expression-explainer': {
       name: 'Cron式解説',

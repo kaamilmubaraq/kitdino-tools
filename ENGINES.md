@@ -32,7 +32,7 @@ src/registry/tools/<category>.ts   the pages that open this engine
    Never GPL, AGPL, LGPL (unless isolated and approved), SSPL, or any non-commercial licence, in code
    you copy or packages you add. The same goes for ML model weights, fonts and data files: they must allow
    commercial use. Copying permissive code? Keep its header and add a line to `NOTICE.md`.
-   Check `research/02-tool-libraries.md` (private repo) for the vetted picks before adding a package.
+   Prefer a well-known library with a commercial-safe licence (MIT, BSD, ISC, Apache-2.0, MPL-2.0, CC0) before adding a package.
 7. **Tests before done.** Happy path, an edge case and a bad input per function. `pnpm test` green.
 8. **Fast.** No work on import. Stream or chunk large files. Prefer native browser APIs
    (`crypto.subtle`, `CompressionStream`, `createImageBitmap`, WebCodecs) when they are faster.
@@ -53,3 +53,26 @@ src/registry/tools/<category>.ts   the pages that open this engine
   status: 'live',
 }
 ```
+
+## On-device AI, camera and study engines
+
+These engines load models or large WASM on first use, so their pages download nothing until the user starts. Each has
+its own README with the model or library licences.
+
+| Engine (`src/...`)          | What it does                                            |
+| --------------------------- | ------------------------------------------------------- |
+| `image/background-remove`   | Remove a photo background with an on-device model       |
+| `image/ocr`                 | Read text from an image (Tesseract)                     |
+| `media/speech-to-text`      | Transcribe audio on the device (Whisper)                |
+| `pdf/pdf-ocr`               | Turn a scanned PDF into a searchable one                |
+| `pdf/pdf-text-edit`         | Edit the words already in a PDF (PDFium)                |
+| `pdf/pdf-to-word`           | PDF to an editable .docx                                |
+| `pdf/word-to-pdf`           | .docx to PDF                                            |
+| `pdf/document-scanner`      | Scan documents with the camera (OpenCV)                 |
+| `privacy/password-strength` | Password strength estimate (zxcvbn-ts)                  |
+| `generate/ics`              | Calendar event files                                    |
+| `study/*`                   | Flashcards, grades and GPA, pages per word, typing test |
+| `writing/citation`          | APA, MLA, Chicago and Harvard citations                 |
+| `writing/summarize`         | Extractive text summaries                               |
+
+Browser-only files are imported by path: `@kitdino/tools/<category>/<engine>/web` and `.../worker`.

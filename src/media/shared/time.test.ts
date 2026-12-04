@@ -1,5 +1,5 @@
 import { ToolError } from '../../shared/errors'
-import { formatLength, formatTime, parseTime, resolveRange } from './time'
+import { formatLength, formatTime, moveTrimEdge, parseTime, resolveRange } from './time'
 
 describe('parseTime', () => {
   it.each([
@@ -60,5 +60,23 @@ describe('resolveRange', () => {
     expect(() => resolveRange({ start: 6, end: 4 }, 10, make)).toThrow('after the start')
     expect(() => resolveRange({ start: 12 }, 10, make)).toThrow('after the end of the file')
     expect(() => resolveRange({ start: -1 }, 10, make)).toThrow('0 or more')
+  })
+})
+
+describe('moveTrimEdge', () => {
+  it('moves the start and the end, snapped to a tenth', () => {
+    expect(moveTrimEdge({ start: 0, end: 10 }, 'start', 2.34, 10)).toEqual({ start: 2.3, end: 10 })
+    expect(moveTrimEdge({ start: 2, end: 10 }, 'end', 7.66, 10)).toEqual({ start: 2, end: 7.7 })
+  })
+
+  it('stops at the file edges and keeps a minimum length', () => {
+    expect(moveTrimEdge({ start: 2, end: 5 }, 'start', -3, 10)).toEqual({ start: 0, end: 5 })
+    expect(moveTrimEdge({ start: 2, end: 5 }, 'start', 9, 10)).toEqual({ start: 4.9, end: 5 })
+    expect(moveTrimEdge({ start: 2, end: 5 }, 'end', 99, 10)).toEqual({ start: 2, end: 10 })
+    expect(moveTrimEdge({ start: 2, end: 5 }, 'end', 1, 10)).toEqual({ start: 2, end: 2.1 })
+  })
+
+  it('ignores a bad number', () => {
+    expect(moveTrimEdge({ start: 2, end: 5 }, 'end', Number.NaN, 10)).toEqual({ start: 2, end: 5 })
   })
 })

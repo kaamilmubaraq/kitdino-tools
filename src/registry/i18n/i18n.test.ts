@@ -53,7 +53,14 @@ describe('localizeTool', () => {
   })
 
   it('falls back to English when a language has no text for the tool', () => {
-    expect(localizeTool(firstTool, 'th').name).toBe(firstTool.name)
+    // Every language is translated today, so simulate one that is still missing this tool.
+    const th = registryTranslations.th
+    registryTranslations.th = { categories: th.categories, tools: {} }
+    try {
+      expect(localizeTool(firstTool, 'th').name).toBe(firstTool.name)
+    } finally {
+      registryTranslations.th = th
+    }
   })
 
   it('uses the translated name, summary and keywords and keeps everything else', () => {
@@ -88,9 +95,16 @@ describe('localizeCategory', () => {
     expect(localizeCategory(pdf, 'ja').blurb).not.toBe(pdf.blurb)
   })
 
-  it('returns English for the default language and for empty languages', () => {
+  it('returns English for the default language and for a language that lacks the category', () => {
     if (!pdf) throw new Error('No categories')
     expect(localizeCategory(pdf, 'en')).toBe(pdf)
-    expect(localizeCategory(pdf, 'de')).toEqual(pdf)
+    // Every language is translated today, so simulate one that is still missing this category.
+    const de = registryTranslations.de
+    registryTranslations.de = { categories: {}, tools: de.tools }
+    try {
+      expect(localizeCategory(pdf, 'de')).toEqual(pdf)
+    } finally {
+      registryTranslations.de = de
+    }
   })
 })

@@ -7,6 +7,7 @@ export const ar: RegistryTranslation = {
     media: { name: 'الفيديو والصوت', blurb: 'قص الفيديو والصوت وتحويلهما وضغطهما' },
     convert: { name: 'التحويل والأرشفة', blurb: 'تغيير صيغ الملفات وضغطها أو فك ضغطها' },
     writing: { name: 'الكتابة', blurb: 'عدّ النص ومقارنته وتنسيقه وتوثيق المراجع' },
+    latex: { name: 'LaTeX', blurb: 'اكتب LaTeX واصنعه ملف PDF ويعاينه في متصفحك' },
     study: { name: 'الدراسة', blurb: 'الدرجات والبطاقات التعليمية وأدوات المذاكرة' },
     calc: { name: 'الحاسبات', blurb: 'الرياضيات والوحدات والنسب المئوية والتواريخ' },
     dev: { name: 'المطورون والبيانات', blurb: 'JSON والتشفير والهاش وأدوات أخرى' },
@@ -145,8 +146,13 @@ export const ar: RegistryTranslation = {
     },
     'word-to-pdf': {
       name: 'تحويل Word إلى PDF',
-      summary: 'حوّل مستند Word إلى ملف PDF.',
+      summary: 'حوّل مستند Word إلى PDF مع العناوين والقوائم والجداول والصور.',
       keywords: ['تحويل وورد الى pdf', 'docx الى pdf', 'تحويل ملف ورد الى بي دي اف', 'doc الى pdf اونلاين'],
+    },
+    'document-scanner': {
+      name: 'ماسح المستندات',
+      summary: 'امسح الأوراق بالكاميرا: عدّل الصفحات ونظّفها واحفظها في ملف PDF واحد.',
+      keywords: ['مسح مستند بالجوال', 'ماسح ضوئي بالكاميرا', 'تحويل الصور الى pdf', 'مسح ايصال'],
     },
     'ocr-pdf': {
       name: 'تحويل PDF الممسوح إلى نص قابل للبحث (OCR)',
@@ -597,6 +603,17 @@ export const ar: RegistryTranslation = {
       name: 'تلاشي الصوت في البداية والنهاية',
       summary: 'اجعل الصوت يعلو تدريجيًا في البداية ويخفت في النهاية مع موجة صوتية ترشدك.',
       keywords: ['تلاشي الصوت', 'اضافة fade out للصوت', 'خفض الصوت تدريجيا', 'تدرج الموسيقى'],
+    },
+    'speech-to-text': {
+      name: 'تحويل الكلام إلى نص',
+      summary: 'حوّل المحاضرات والرسائل الصوتية والفيديو إلى نص مع التوقيت، على جهازك.',
+      keywords: [
+        'تفريغ صوتي',
+        'تحويل الصوت الى نص',
+        'تحويل الفيديو الى نص',
+        'تفريغ محاضرة',
+        'ترجمة نصية للفيديو',
+      ],
     },
     'voice-recorder': {
       name: 'مسجّل الصوت',
@@ -1129,6 +1146,11 @@ export const ar: RegistryTranslation = {
         'كتابة السيرة الذاتية',
       ],
     },
+    'latex-editor': {
+      name: 'محرر LaTeX',
+      summary: 'اكتب LaTeX وحوّله إلى PDF حقيقي في متصفحك دون رفع أي ملف.',
+      keywords: ['محرر latex اونلاين', 'بديل اوفرليف', 'تحويل latex الى pdf', 'xelatex', 'كتابة بحث بلاتكس'],
+    },
     'latex-equation-editor': {
       name: 'محرر معادلات LaTeX',
       summary: 'اكتب المعادلات مع معاينة مباشرة وصدّرها بصيغة PNG أو SVG.',
@@ -1602,6 +1624,11 @@ export const ar: RegistryTranslation = {
         'شرح regex',
         'regular expression',
       ],
+    },
+    'api-tester': {
+      name: 'اختبار API',
+      summary: 'أرسل طلبات HTTP واقرأ الرد: المعاملات والترويسات والمحتوى والمصادقة وcURL.',
+      keywords: ['اختبار api اونلاين', 'عميل rest', 'ارسال طلب http', 'تجربة api'],
     },
     'cron-expression-explainer': {
       name: 'شرح تعبير Cron',

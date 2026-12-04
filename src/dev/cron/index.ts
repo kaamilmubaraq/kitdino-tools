@@ -46,6 +46,9 @@ function friendlyMessage(raw: string): string {
   if (/at least 5 parts|only \d+ part|too many/i.test(raw)) {
     return 'A cron expression has 5 parts: minute, hour, day of month, month, day of week (6 if it starts with seconds).'
   }
+  const range = /Constraint error, got value (\S+) expected range (\S+)/i.exec(raw)
+  if (range)
+    return `${range[1]} is out of range here: use a value from ${(range[2] ?? '').replace('-', ' to ')}.`
   return raw.replace(/^(Validation error|Error), ?/i, '').replace(/^Invalid cron expression: ?/i, '')
 }
 

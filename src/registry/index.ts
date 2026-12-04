@@ -1,10 +1,12 @@
 import { categories } from './categories'
+import { byPopularity } from './popularity'
 import { calcTools } from './tools/calc'
 import { colorTools } from './tools/color'
 import { convertTools } from './tools/convert'
 import { devTools } from './tools/dev'
 import { generateTools } from './tools/generate'
 import { imageTools } from './tools/image'
+import { latexTools } from './tools/latex'
 import { mediaTools } from './tools/media'
 import { pdfTools } from './tools/pdf'
 import { privacyTools } from './tools/privacy'
@@ -22,6 +24,7 @@ export const tools: readonly Tool[] = [
   ...mediaTools,
   ...convertTools,
   ...writingTools,
+  ...latexTools,
   ...studyTools,
   ...calcTools,
   ...devTools,
@@ -34,7 +37,12 @@ export const tools: readonly Tool[] = [
 /** Tools people can see: everything except `soon`. */
 export const listedTools = tools.filter((tool) => tool.status !== 'soon')
 
-export const toolsIn = (category: CategoryId) => listedTools.filter((tool) => tool.category === category)
+/** A category's tools, the most popular first. */
+export const toolsIn = (category: CategoryId) =>
+  byPopularity(
+    category,
+    listedTools.filter((tool) => tool.category === category),
+  )
 
 export const toolBySlug = (slug: string) => tools.find((tool) => tool.slug === slug)
 

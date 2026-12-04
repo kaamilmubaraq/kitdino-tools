@@ -7,6 +7,7 @@ export const categories: readonly Category[] = [
   { id: 'media', name: 'Video & Audio', blurb: 'Trim, convert and compress video and sound' },
   { id: 'convert', name: 'Convert & Archive', blurb: 'Change formats and zip or unzip files' },
   { id: 'writing', name: 'Writing', blurb: 'Count, compare, format and cite text' },
+  { id: 'latex', name: 'LaTeX', blurb: 'Write, compile and preview LaTeX in your browser' },
   { id: 'study', name: 'Study', blurb: 'Grades, flashcards and study helpers' },
   { id: 'calc', name: 'Calculators', blurb: 'Maths, units, percentages and dates' },
   { id: 'dev', name: 'Dev & Data', blurb: 'JSON, encoders, hashes and more' },

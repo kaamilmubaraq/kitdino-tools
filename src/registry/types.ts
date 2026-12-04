@@ -14,6 +14,7 @@ export const CATEGORY_IDS = [
   'media',
   'convert',
   'writing',
+  'latex',
   'study',
   'calc',
   'dev',

@@ -1,4 +1,10 @@
-import { COMPRESS_PRESETS, MIN_TARGET_BYTES, parseCompressMode, resolveCompressOptions } from './index'
+import {
+  COMPRESS_PRESETS,
+  estimateCompressedBytes,
+  MIN_TARGET_BYTES,
+  parseCompressMode,
+  resolveCompressOptions,
+} from './index'
 
 describe('resolveCompressOptions', () => {
   it('defaults to a balanced MP4', () => {
@@ -44,5 +50,28 @@ describe('parseCompressMode', () => {
     expect(parseCompressMode('target-size')).toEqual({ mode: 'target-size', megabytes: 25 })
     expect(parseCompressMode('quality')).toEqual({ mode: 'quality', megabytes: 25 })
     expect(parseCompressMode(undefined).mode).toBe('quality')
+  })
+})
+
+describe('estimateCompressedBytes', () => {
+  const clip = { duration: 60, width: 1920, height: 1080, hasAudio: true, bytes: 500_000_000 }
+
+  it('gives smaller files for smaller presets', () => {
+    const sizes = (['high', 'balanced', 'smallest'] as const).map((preset) =>
+      estimateCompressedBytes({ ...clip, preset }),
+    )
+    expect(sizes[0]).toBeGreaterThan(sizes[1] as number)
+    expect(sizes[1]).toBeGreaterThan(sizes[2] as number)
+  })
+
+  it('never goes above the original and leaves out sound when there is none', () => {
+    expect(estimateCompressedBytes({ ...clip, bytes: 1_000, preset: 'high' })).toBe(1_000)
+    const silent = estimateCompressedBytes({ ...clip, hasAudio: false, preset: 'balanced' })
+    expect(silent).toBeLessThan(estimateCompressedBytes({ ...clip, preset: 'balanced' }))
+  })
+
+  it('returns zero for a clip with no length', () => {
+    expect(estimateCompressedBytes({ ...clip, duration: 0, preset: 'balanced' })).toBe(0)
+    expect(estimateCompressedBytes({ ...clip, duration: -5, preset: 'balanced' })).toBe(0)
   })
 })

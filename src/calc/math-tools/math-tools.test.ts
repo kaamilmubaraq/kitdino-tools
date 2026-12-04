@@ -18,6 +18,13 @@ import {
 } from './index'
 
 describe('solveQuadratic', () => {
+  it('never shows a negative zero and brackets negative numbers in the working', () => {
+    const result = solveQuadratic(1, 0, 1)
+    expect(Object.is(result.roots[0]!.re, 0)).toBe(true)
+    expect(Object.is(result.vertex.x, 0)).toBe(true)
+    expect(solveQuadratic(1, -3, 2).steps[0]).toContain('(-3)^2')
+  })
+
   it('finds two real roots with steps', () => {
     const result = solveQuadratic(1, -3, 2)
     expect(result.kind).toBe('two-real')

@@ -1,10 +1,13 @@
 /** Writing tools: counting, case, diff, markdown, lorem ipsum and small text utilities. */
+
+export * as citation from './citation'
 export * as fancyText from './fancy-text'
 export * as findReplace from './find-replace'
 export * as lorem from './lorem'
 export * as markdown from './markdown'
 export * as numberWords from './number-words'
 export * as slug from './slug'
+export * as summarize from './summarize'
 export * as textCase from './text-case'
 export * as textClean from './text-clean'
 export * as textDiff from './text-diff'

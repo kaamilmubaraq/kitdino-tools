@@ -4,7 +4,7 @@ Scientific calculator and function sampler for graphs.
 
 ## How it works
 
-mathjs with the dangerous functions (`import`, `createUnit`, `evaluate`, `parse`, `simplify`, `derivative`, `resolve`) disabled. Degree mode swaps in degree-based trig.
+mathjs with the dangerous functions (`import`, `createUnit`, `evaluate`, `parse`, `simplify`, `derivative`, `resolve`) disabled. Radians, degrees and gradians swap in unit-aware trig. Open brackets are closed for you, and keypad names (`nCr`, `nPr`, `ln`, `rand`) are added.
 
 ## Library
 

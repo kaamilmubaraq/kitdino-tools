@@ -19,6 +19,8 @@ export interface QuadraticResult {
 }
 
 const n = (value: number): string => String(roundSignificant(value, 10))
+/** Negative numbers get brackets so that "-3^2" cannot be misread. */
+const p = (value: number): string => (value < 0 ? `(${n(value)})` : n(value))
 
 /** Solves ax^2 + bx + c = 0 with the quadratic formula and shows the steps. A zero `a` is solved as a linear equation. */
 export const solveQuadratic = (a: number, b: number, c: number): QuadraticResult => {
@@ -47,7 +49,7 @@ export const solveQuadratic = (a: number, b: number, c: number): QuadraticResult
     x: roundSignificant(vertexX),
     y: roundSignificant(a * vertexX * vertexX + b * vertexX + c),
   }
-  const steps = [`Discriminant: b^2 - 4ac = ${n(b)}^2 - 4 x ${n(a)} x ${n(c)} = ${n(discriminant)}`]
+  const steps = [`Discriminant: b^2 - 4ac = ${p(b)}^2 - 4 x ${p(a)} x ${p(c)} = ${n(discriminant)}`]
   if (discriminant > 0) {
     const root = Math.sqrt(discriminant)
     const roots = [(-b + root) / (2 * a), (-b - root) / (2 * a)]

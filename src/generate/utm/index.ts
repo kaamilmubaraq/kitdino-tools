@@ -30,14 +30,18 @@ const TRACKING =
 function readUrl(text: string): URL {
   const value = text.trim()
   if (value === '') throw new ToolError('Enter the web address first.', 'utm-url-empty')
+  const invalid = (cause?: unknown) =>
+    new ToolError('This does not look like a web address. Try https://example.com/page.', 'utm-url-invalid', {
+      cause,
+    })
+  if (/\s/.test(value)) throw invalid()
   try {
-    return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`)
+    const link = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`)
+    // A real address has a dot ("example.com"), is "localhost" or is an IPv6 literal.
+    if (!/[.:]/.test(link.hostname) && link.hostname !== 'localhost') throw invalid()
+    return link
   } catch (cause) {
-    throw new ToolError(
-      'This does not look like a web address. Try https://example.com/page.',
-      'utm-url-invalid',
-      { cause },
-    )
+    throw cause instanceof ToolError ? cause : invalid(cause)
   }
 }
 

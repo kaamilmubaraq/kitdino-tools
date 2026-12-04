@@ -67,3 +67,23 @@ export const resolveRange = (
   if (end - start < minLength) throw makeError('The end time must be after the start time.')
   return { start, end }
 }
+
+/**
+ * Moves one edge of a trim selection to `to` (seconds), keeping it inside the file and at least `minLength` long.
+ * The other edge stays where it was. Times snap to a tenth of a second, which is what the time fields show.
+ */
+export const moveTrimEdge = (
+  range: TimeRange,
+  edge: keyof TimeRange,
+  to: number,
+  duration: number,
+  minLength = 0.1,
+): TimeRange => {
+  const value = Number.isFinite(to) ? Math.round(to * 10) / 10 : range[edge]
+  if (edge === 'start')
+    return { start: Math.min(Math.max(0, value), Math.max(0, range.end - minLength)), end: range.end }
+  return {
+    start: range.start,
+    end: Math.max(Math.min(duration, value), Math.min(duration, range.start + minLength)),
+  }
+}

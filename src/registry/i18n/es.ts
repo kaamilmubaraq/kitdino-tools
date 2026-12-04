@@ -7,6 +7,7 @@ export const es: RegistryTranslation = {
     media: { name: 'Vídeo y audio', blurb: 'Recorta, convierte y comprime vídeo y sonido' },
     convert: { name: 'Convertir y archivar', blurb: 'Cambia de formato y comprime o descomprime archivos' },
     writing: { name: 'Escritura', blurb: 'Cuenta, compara, da formato y cita textos' },
+    latex: { name: 'LaTeX', blurb: 'Escribe, compila y previsualiza LaTeX en tu navegador' },
     study: { name: 'Estudio', blurb: 'Notas, tarjetas de estudio y ayudas para estudiar' },
     calc: { name: 'Calculadoras', blurb: 'Matemáticas, unidades, porcentajes y fechas' },
     dev: { name: 'Desarrollo y datos', blurb: 'JSON, codificadores, hashes y más' },
@@ -211,8 +212,19 @@ export const es: RegistryTranslation = {
     },
     'word-to-pdf': {
       name: 'Word a PDF',
-      summary: 'Convierte un documento de Word en PDF.',
+      summary: 'Convierte un documento de Word en PDF con sus títulos, listas, tablas e imágenes.',
       keywords: ['docx a pdf', 'doc a pdf', 'convertir word a pdf', 'pasar word a pdf online'],
+    },
+    'document-scanner': {
+      name: 'Escáner de documentos',
+      summary: 'Escanea papel con la cámara: endereza las páginas, límpialas y guarda un PDF.',
+      keywords: [
+        'escanear documento',
+        'escáner con el móvil',
+        'escanear a pdf',
+        'foto a pdf',
+        'escanear recibo',
+      ],
     },
     'ocr-pdf': {
       name: 'OCR para PDF',
@@ -698,6 +710,17 @@ export const es: RegistryTranslation = {
         'fade in música',
         'fundido de entrada y salida',
         'bajar volumen al final de canción',
+      ],
+    },
+    'speech-to-text': {
+      name: 'Voz a texto',
+      summary: 'Convierte clases, notas de voz y vídeos en texto con marcas de tiempo, en tu dispositivo.',
+      keywords: [
+        'transcribir audio',
+        'audio a texto',
+        'vídeo a texto',
+        'transcripción de clase',
+        'subtítulos',
       ],
     },
     'voice-recorder': {
@@ -1369,6 +1392,18 @@ export const es: RegistryTranslation = {
         'plantilla de curriculum vitae',
         'generador de cv',
         'hoja de vida',
+      ],
+    },
+    'latex-editor': {
+      name: 'Editor de LaTeX',
+      summary: 'Escribe LaTeX y genera PDFs reales en tu navegador, sin subir nada.',
+      keywords: [
+        'latex online',
+        'alternativa a overleaf',
+        'compilar latex',
+        'editor latex',
+        'xelatex',
+        'beamer',
       ],
     },
     'latex-equation-editor': {
@@ -2048,6 +2083,17 @@ export const es: RegistryTranslation = {
         'tester de regex',
         'explicar expresión regular',
         'regexp',
+      ],
+    },
+    'api-tester': {
+      name: 'Probador de API',
+      summary: 'Envía peticiones HTTP y lee la respuesta: parámetros, cabeceras, cuerpo, auth y cURL.',
+      keywords: [
+        'probar api online',
+        'cliente rest',
+        'cliente http',
+        'enviar petición http',
+        'probar endpoint',
       ],
     },
     'cron-expression-explainer': {

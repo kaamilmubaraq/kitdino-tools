@@ -303,6 +303,16 @@ export const devTools: readonly Tool[] = [
     status: 'live',
   },
   {
+    slug: 'api-tester',
+    category: 'dev',
+    engine: 'api-tester',
+    name: 'API Tester',
+    summary: 'Send HTTP requests and read the response: params, headers, body, auth and cURL.',
+    keywords: ['rest client', 'http client', 'rest api tester', 'curl', 'api request', 'test api online'],
+    tier: 'P0',
+    status: 'live',
+  },
+  {
     slug: 'xml-formatter',
     category: 'dev',
     engine: 'xml',

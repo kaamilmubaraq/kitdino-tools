@@ -8,4 +8,4 @@ export const roundTo = (value: number, places = 2): number => {
 
 /** Rounds to `digits` significant digits, to hide noise such as 0.30000000000000004. */
 export const roundSignificant = (value: number, digits = 12): number =>
-  value === 0 || !Number.isFinite(value) ? value : Number(value.toPrecision(digits))
+  value === 0 ? 0 : !Number.isFinite(value) ? value : Number(value.toPrecision(digits))

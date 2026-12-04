@@ -134,16 +134,6 @@ export const studyTools: readonly Tool[] = [
     'soon',
   ),
   page(
-    'latex-equation-editor',
-    'latex',
-    undefined,
-    'LaTeX and Equation Editor',
-    'Write equations with a live preview and export PNG or SVG.',
-    ['katex', 'math equation', 'latex preview'],
-    'P1',
-    'soon',
-  ),
-  page(
     'class-timetable-maker',
     'timetable',
     undefined,

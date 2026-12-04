@@ -33,7 +33,9 @@ describe('analyzeCron', () => {
     const tooShort = await analyzeCron('* * *')
     expect(tooShort).toMatchObject({ valid: false })
     expect(!tooShort.valid && tooShort.message).toContain('5 parts')
-    expect(await analyzeCron('99 * * * *')).toMatchObject({ valid: false })
+    const outOfRange = await analyzeCron('99 * * * *')
+    expect(outOfRange).toMatchObject({ valid: false })
+    expect(!outOfRange.valid && outOfRange.message).toBe('99 is out of range here: use a value from 0 to 59.')
   })
 
   it('has presets that are all valid', async () => {

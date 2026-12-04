@@ -1,3 +1,4 @@
+export * as ics from './ics'
 export * as invoice from './invoice'
 export * as qr from './qr'
 export * as random from './random'
