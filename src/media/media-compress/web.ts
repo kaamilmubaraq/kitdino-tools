@@ -1,6 +1,7 @@
 /** media-compress in the browser. Needs WebCodecs; see `shared/web.ts`. */
 
 import { ToolError } from '../../shared/errors'
+import { planFrameRate } from '../media-convert'
 import { correctBitrate, fitShortestSide, planTargetSize } from '../shared/bitrate'
 import { outputName } from '../shared/formats'
 import { probeMedia, runConversion, type VideoSettings } from '../shared/web'
@@ -35,6 +36,7 @@ export const compressVideo = async (
   // Already under the size the person asked for: nothing to do, and encoding again would only lower the quality.
   if (options.mode === 'target-size' && file.size <= (options.targetBytes as number)) return original()
 
+  const frameRate = planFrameRate(info.frameRate, options.maxFrameRate)
   const run = (
     video: VideoSettings,
     audio: { quality?: 'medium' | 'low'; bitrate?: number },
@@ -44,7 +46,7 @@ export const compressVideo = async (
     runConversion({
       file,
       format,
-      video: { ...video, forceTranscode: true },
+      video: { ...video, forceTranscode: true, ...(frameRate && { frameRate }) },
       audio: info.hasAudio ? audio : {},
       ...(signal && { signal }),
       ...(onProgress && { onProgress: (fraction: number) => onProgress(from + (to - from) * fraction) }),
@@ -61,7 +63,7 @@ export const compressVideo = async (
       duration: info.duration,
       width: info.width,
       height: info.height,
-      frameRate: info.frameRate ?? FALLBACK_FRAME_RATE,
+      frameRate: frameRate ?? info.frameRate ?? FALLBACK_FRAME_RATE,
       hasAudio: info.hasAudio,
     })
     size = { width: plan.width, height: plan.height }

@@ -34,6 +34,8 @@ export interface CompressOptions extends RunOptions {
   targetBytes?: number
   /** Default `mp4`. */
   format?: CompressFormat
+  /** Most frames per second to keep (30, 24, 15). 0 or empty keeps the original. Fewer frames mean a smaller file. */
+  maxFrameRate?: number
 }
 
 export interface ResolvedCompressOptions {
@@ -41,6 +43,7 @@ export interface ResolvedCompressOptions {
   preset: CompressPreset
   targetBytes: number | undefined
   format: CompressFormat
+  maxFrameRate: number
 }
 
 export const MIN_TARGET_BYTES = 200 * 1000
@@ -55,7 +58,11 @@ export const resolveCompressOptions = (options: CompressOptions): ResolvedCompre
   }
   const preset = options.preset ?? 'balanced'
   if (!(preset in COMPRESS_PRESETS)) throw new ToolError('Pick a quality preset.', 'compress-preset')
-  return { mode, preset, targetBytes: options.targetBytes, format: options.format ?? 'mp4' }
+  const maxFrameRate = options.maxFrameRate ?? 0
+  if (!(maxFrameRate >= 0) || !Number.isFinite(maxFrameRate)) {
+    throw new ToolError('The frame rate must be a number such as 30.', 'compress-frame-rate')
+  }
+  return { mode, preset, targetBytes: options.targetBytes, format: options.format ?? 'mp4', maxFrameRate }
 }
 
 /** Reads the page mode: `quality`, `target-size` or `size-25` (25 MB). Returns the megabytes to start with. */

@@ -1,9 +1,16 @@
 import { ToolError } from '../../shared/errors'
 import { type RunOptions, throwIfAborted } from '../../shared/options'
 import { createPdf, loadPdfLib, savePdf } from '../shared/load'
+import { cornerForTurn } from '../shared/placement'
 import { type LayoutOptions, layoutImage, orientationToTurn, readJpegOrientation } from './layout'
 
-export type { LayoutOptions, Orientation, PageSize, Placement } from './layout'
+// Page size and orientation are renamed so the PDF barrel can also export the editor's own `PageSize`.
+export type {
+  LayoutOptions,
+  Orientation as ImageOrientation,
+  PageSize as ImagePageSize,
+  Placement,
+} from './layout'
 export { layoutImage, readJpegOrientation } from './layout'
 
 export interface ImagesToPdfOptions extends RunOptions, Partial<LayoutOptions> {}
@@ -54,16 +61,8 @@ export async function imagesToPdf(
       margin,
     })
     const page = doc.addPage([box.pageWidth, box.pageHeight])
-    // Size of the picture before turning; pdf-lib turns counter-clockwise around its bottom-left corner.
-    const across = sideways ? box.height : box.width
-    const up = sideways ? box.width : box.height
-    const corner = {
-      0: { x: box.x, y: box.y },
-      90: { x: box.x, y: box.y + across },
-      180: { x: box.x + across, y: box.y + up },
-      270: { x: box.x + up, y: box.y },
-    }[turn]
-    page.drawImage(image, { ...corner, width: across, height: up, rotate: degrees(-turn) })
+    const { width, height, ...corner } = cornerForTurn(box, turn)
+    page.drawImage(image, { ...corner, width, height, rotate: degrees(-turn) })
     options.onProgress?.((position + 1) / images.length)
   }
   return savePdf(doc)

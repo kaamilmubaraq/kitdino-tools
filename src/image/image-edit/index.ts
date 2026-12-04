@@ -35,6 +35,10 @@ export interface EditOutput {
   quality?: number
   /** Colour behind transparency when saving as JPG or BMP. `#rrggbb`, default white. */
   background?: string
+  /** JPG, WebP or AVIF only: stay under this many bytes by finding the best quality that fits. */
+  targetBytes?: number
+  /** JPG to JPG only: keep the camera, date, location and colour profile. Default false. */
+  keepMetadata?: boolean
 }
 
 export const editFormatFor = (
@@ -88,6 +92,8 @@ export interface ResizeOptions extends RunOptions, EditOutput {
   height?: number
   /** Scale by a percentage instead (100 is the same size). */
   percent?: number
+  /** Make the longest side this long and keep the ratio. */
+  maxSide?: number
   /** Use the size of a preset from `RESIZE_PRESETS`. */
   preset?: string
   /**
@@ -133,10 +139,15 @@ export const planResize = (source: Size, options: ResizeOptions): ResizePlan => 
     }
   }
 
+  const maxSide = positive(options.maxSide, 'longest side')
+  if (maxSide !== undefined && !preset && options.width === undefined && options.height === undefined) {
+    return { size: fitInside(source, { width: maxSide, height: maxSide }, upscale) }
+  }
+
   const width = positive(preset?.width ?? options.width, 'width')
   const height = positive(preset?.height ?? options.height, 'height')
   if (width === undefined && height === undefined) {
-    throw new ToolError('Enter a width, a height or a percentage.', 'resize-empty')
+    throw new ToolError('Enter a width, a height, a longest side or a percentage.', 'resize-empty')
   }
 
   if (width !== undefined && height !== undefined) {
@@ -200,6 +211,8 @@ export interface CropOptions extends RunOptions, EditOutput {
   passport?: string
   /** With `passport`: also scale the result to the print size at this DPI (for example 300). */
   passportDpi?: number
+  /** Scale the result to this size. With `rect` and `passport`, the passport print size is used. */
+  size?: Size
   /**
    * With `ratio` or `passport`: where the crop sits along the one side that has room, from 0 (start)
    * to 1 (end). Default 0.5, centred.
@@ -226,6 +239,12 @@ const shiftAlongFreeSide = (rect: Rect, source: Size, position: number | undefin
 
 /** Works out which part of the picture to keep. */
 export const planCrop = (source: Size, options: CropOptions): CropPlan => {
+  const preset = options.passport
+    ? PASSPORT_PRESETS.find((candidate) => candidate.id === options.passport)
+    : undefined
+  if (options.passport && !preset) throw new ToolError('We do not know that passport size.', 'crop-passport')
+  const printSize = preset && options.passportDpi ? passportPixels(preset, options.passportDpi) : undefined
+
   if (options.rect) {
     const { rect } = options
     if (
@@ -238,17 +257,16 @@ export const planCrop = (source: Size, options: CropOptions): CropPlan => {
     if (rect.x >= source.width || rect.y >= source.height) {
       throw new ToolError('The crop area is outside the picture.', 'crop-rect')
     }
-    return { rect: clampRect(rect, source) }
+    const size = options.size ?? printSize
+    return { rect: clampRect(rect, source), ...(size && { size }) }
   }
-  if (options.passport) {
-    const preset = PASSPORT_PRESETS.find((candidate) => candidate.id === options.passport)
-    if (!preset) throw new ToolError('We do not know that passport size.', 'crop-passport')
+  if (preset) {
     const rect = shiftAlongFreeSide(
       centeredRectForRatio(source, preset.widthMm / preset.heightMm),
       source,
       options.position,
     )
-    return options.passportDpi ? { rect, size: passportPixels(preset, options.passportDpi) } : { rect }
+    return printSize ? { rect, size: printSize } : { rect }
   }
   if (options.ratio !== undefined) {
     return {
@@ -300,6 +318,148 @@ export const planTransform = (source: Size, options: TransformOptions): Transfor
     size: rotatedBounds(source, angle),
     hasCorners: angle % 90 !== 0,
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Watermark
+// ---------------------------------------------------------------------------------------------
+
+export const WATERMARK_POSITIONS = [
+  'top-left',
+  'top-center',
+  'top-right',
+  'middle-left',
+  'center',
+  'middle-right',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
+] as const
+export type WatermarkPosition = (typeof WATERMARK_POSITIONS)[number]
+
+export interface Point {
+  x: number
+  y: number
+}
+
+/** The most marks one picture gets. A tiny mark in a repeating pattern would otherwise make thousands. */
+export const MAX_WATERMARK_TILES = 400
+
+export interface WatermarkOptions extends RunOptions, EditOutput {
+  /** Words to print. Needs this or `image`. */
+  text?: string
+  /** A logo or stamp to place on the picture. Used instead of `text` when both are given. */
+  image?: Blob
+  /** Size of the mark in percent of the picture's shorter side: the height of the text, the width of the logo. */
+  size?: number
+  /** 0 (invisible) to 1 (solid). Default 0.5. */
+  opacity?: number
+  /** Colour of the text, `#rrggbb`. Default white. */
+  color?: string
+  /** Where a single mark goes. Default bottom right. */
+  position?: WatermarkPosition
+  /** Repeat the mark across the whole picture instead of placing one. */
+  tile?: boolean
+  /** Turn the mark, in degrees clockwise. A repeating pattern turns as a whole. Default 0, or -30 when tiled. */
+  angle?: number
+  /** Space between a single mark and the edge, in percent of the shorter side. Default 3. */
+  margin?: number
+}
+
+export interface WatermarkPlan {
+  /** Degrees clockwise. */
+  angle: number
+  /**
+   * Where each mark's centre goes, measured from the picture's centre in the turned frame:
+   * draw by moving to the picture's centre, turning by `angle`, then moving by each point.
+   */
+  centers: Point[]
+}
+
+const turn = (point: Point, degrees: number): Point => {
+  const radians = (degrees * Math.PI) / 180
+  const cos = Math.cos(radians)
+  const sin = Math.sin(radians)
+  return { x: point.x * cos - point.y * sin, y: point.x * sin + point.y * cos }
+}
+
+/** Top-left corner of a mark on the nine-position grid, `margin` pixels in from the edges. */
+export const placeWatermark = (
+  source: Size,
+  mark: Size,
+  position: WatermarkPosition,
+  margin: number,
+): Point => {
+  const [row, column] = position === 'center' ? ['middle', 'center'] : position.split('-')
+  const x =
+    column === 'left'
+      ? margin
+      : column === 'right'
+        ? source.width - mark.width - margin
+        : (source.width - mark.width) / 2
+  const y =
+    row === 'top'
+      ? margin
+      : row === 'bottom'
+        ? source.height - mark.height - margin
+        : (source.height - mark.height) / 2
+  return { x, y }
+}
+
+/** Works out where marks go and how they are turned. Positions are the same for text and for logos. */
+export const planWatermark = (source: Size, mark: Size, options: WatermarkOptions): WatermarkPlan => {
+  const angle = options.angle ?? (options.tile ? -30 : 0)
+  if (!Number.isFinite(angle))
+    throw new ToolError('Enter the angle as a number of degrees.', 'watermark-angle')
+  const short = Math.min(source.width, source.height)
+
+  if (!options.tile) {
+    const margin = (short * (options.margin ?? 3)) / 100
+    const corner = placeWatermark(source, mark, options.position ?? 'bottom-right', margin)
+    const center = {
+      x: corner.x + mark.width / 2 - source.width / 2,
+      y: corner.y + mark.height / 2 - source.height / 2,
+    }
+    // Turning a single mark happens around its own centre, so undo the turn of the frame for its position.
+    return { angle, centers: [turn(center, -angle)] }
+  }
+
+  const stepX = mark.width * 2
+  const stepY = mark.height * 2.5
+  const reach = Math.hypot(source.width, source.height) / 2 + Math.hypot(mark.width, mark.height) / 2
+  const rows = Math.ceil(reach / stepY)
+  const columns = Math.ceil(reach / stepX)
+  const centers: Point[] = []
+  for (let row = -rows; row <= rows; row++) {
+    // Every other row shifts by half a step so the pattern does not look like a grid.
+    const shift = Math.abs(row) % 2 ? stepX / 2 : 0
+    for (let column = -columns; column <= columns; column++) {
+      const point = { x: column * stepX + shift, y: row * stepY }
+      if (Math.hypot(point.x, point.y) <= reach) centers.push(point)
+    }
+  }
+  if (centers.length > MAX_WATERMARK_TILES) {
+    throw new ToolError(
+      'The mark is too small to repeat across this picture. Make it bigger.',
+      'watermark-tiles',
+    )
+  }
+  return { angle, centers }
+}
+
+/** Checks what to draw and with which settings, with messages a person can act on. */
+export const resolveWatermark = (options: WatermarkOptions) => {
+  const text = options.image ? '' : (options.text?.trim() ?? '')
+  if (!text && !options.image) {
+    throw new ToolError('Type the watermark text or choose a logo first.', 'watermark-empty')
+  }
+  const size = options.size ?? (text ? 8 : 25)
+  if (!(size >= 1 && size <= 100))
+    throw new ToolError('The size must be between 1 and 100 percent.', 'watermark-size')
+  const opacity = options.opacity ?? 0.5
+  if (!(opacity >= 0 && opacity <= 1))
+    throw new ToolError('Opacity must be between 0 and 1.', 'watermark-opacity')
+  return { text, size, opacity, color: options.color ?? '#ffffff' }
 }
 
 // ---------------------------------------------------------------------------------------------

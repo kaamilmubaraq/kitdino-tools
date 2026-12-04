@@ -19,6 +19,10 @@ export interface AudioTrimOptions extends RunOptions {
   fadeIn?: number
   /** Seconds of fade out at the end of the kept part. Default 0. */
   fadeOut?: number
+  /** Volume in percent, 0 to 300. Default 100. */
+  volume?: number
+  /** Raise or lower the kept part so its loudest sound reaches about -1 dB. Runs before `volume`. */
+  normalize?: boolean
   /** The file type to write. `same` keeps it (MP3 becomes M4A and FLAC becomes WAV when a fade is added). Default `same`. */
   format?: 'same' | Exclude<MediaFormatId, 'mp4' | 'webm' | 'mov' | 'mkv' | 'mp3' | 'flac'>
 }

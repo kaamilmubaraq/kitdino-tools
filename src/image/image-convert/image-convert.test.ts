@@ -10,6 +10,8 @@ describe('resolveConvertOptions', () => {
       lossless: false,
       maxSide: undefined,
       icoSizes: DEFAULT_ICO_SIZES,
+      targetBytes: undefined,
+      keepMetadata: false,
     })
   })
 
@@ -17,6 +19,12 @@ describe('resolveConvertOptions', () => {
     const options = resolveConvertOptions({ to: 'ico', quality: 80, icoSizes: [48, 16, 16, 32] })
     expect(options.quality).toBe(0.8)
     expect(options.icoSizes).toEqual([16, 32, 48])
+  })
+
+  it('takes a target size for lossy formats and keeps the metadata choice', () => {
+    const options = resolveConvertOptions({ to: 'webp', targetBytes: 50_000, keepMetadata: true })
+    expect(options.targetBytes).toBe(50_000)
+    expect(options.keepMetadata).toBe(true)
   })
 
   it('knows every target', () => {
@@ -29,6 +37,8 @@ describe('resolveConvertOptions', () => {
     expect(() => resolveConvertOptions({ to: 'png', maxSide: 0 })).toThrow(/at least 1/)
     expect(() => resolveConvertOptions({ to: 'ico', icoSizes: [512] })).toThrow(/1 to 256/)
     expect(() => resolveConvertOptions({ to: 'ico', icoSizes: [16.5] })).toThrow(/whole numbers/)
+    expect(() => resolveConvertOptions({ to: 'png', targetBytes: 50_000 })).toThrow(/Only JPG, WebP and AVIF/)
+    expect(() => resolveConvertOptions({ to: 'jpeg', targetBytes: 100 })).toThrow(/at least 1 KB/)
   })
 })
 

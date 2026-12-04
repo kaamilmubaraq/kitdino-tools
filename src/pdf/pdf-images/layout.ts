@@ -1,10 +1,16 @@
 /** Page and picture geometry for images-to-PDF. Pure maths, no PDF library. */
 
-export type PageSize = 'a4' | 'letter' | 'fit'
+export type PageSize = 'a3' | 'a4' | 'a5' | 'letter' | 'legal' | 'fit'
 export type Orientation = 'auto' | 'portrait' | 'landscape'
 
 /** Standard paper in points (1 point = 1/72 inch), portrait. */
-export const PAPER = { a4: { width: 595.28, height: 841.89 }, letter: { width: 612, height: 792 } } as const
+export const PAPER = {
+  a3: { width: 841.89, height: 1190.55 },
+  a4: { width: 595.28, height: 841.89 },
+  a5: { width: 419.53, height: 595.28 },
+  letter: { width: 612, height: 792 },
+  legal: { width: 612, height: 1008 },
+} as const
 
 /** One CSS pixel is 0.75 point: a "fit" page is as big as the picture looks on screen. */
 const PIXEL_TO_POINT = 0.75

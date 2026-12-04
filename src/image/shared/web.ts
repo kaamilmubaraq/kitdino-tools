@@ -16,6 +16,8 @@ import {
   type Size,
   wholePixels,
 } from './geometry'
+import { copyJpegMetadata } from './keep-metadata'
+import { searchQuality } from './quality-search'
 
 // ---------------------------------------------------------------------------------------------
 // Decode
@@ -329,6 +331,65 @@ export const encodeCanvas = async (canvas: OffscreenCanvas, options: EncodeOptio
       return blobOf(await encode(pixelsOf(canvas), { quality: toPercent(quality), speed: 7 }), 'avif')
     }
   }
+}
+
+export interface SaveOptions extends EncodeOptions {
+  /** Stay under this many bytes: the best quality that fits is found. JPG, WebP and AVIF only. */
+  targetBytes?: number
+  /** JPG only: copy the camera, date, location and colour profile of this original into the result. */
+  keepMetadataFrom?: Blob
+  signal?: AbortSignal
+  /** Called after each try when aiming for a size. */
+  onTry?: () => void
+}
+
+export interface SavedImage {
+  blob: Blob
+  /** The quality used, 0 to 1 (undefined for PNG and BMP, which have none). */
+  quality: number | undefined
+  /** False when even the lowest quality is above `targetBytes`. */
+  reachedTarget: boolean
+}
+
+/**
+ * Writes a canvas to a file, optionally aiming for a size and keeping the original's photo info.
+ * The photo info is added before the size is measured, so a target size counts it.
+ */
+export const encodeImage = async (canvas: OffscreenCanvas, options: SaveOptions): Promise<SavedImage> => {
+  const { targetBytes, keepMetadataFrom, signal, onTry, ...encoding } = options
+  const keep = async (blob: Blob): Promise<Blob> => {
+    if (!keepMetadataFrom || encoding.format !== 'jpeg') return blob
+    const [original, encoded] = await Promise.all([keepMetadataFrom.arrayBuffer(), blob.arrayBuffer()])
+    const merged = copyJpegMetadata(new Uint8Array(original), new Uint8Array(encoded))
+    return new Blob([merged as Uint8Array<ArrayBuffer>], { type: blob.type })
+  }
+
+  if (targetBytes === undefined) {
+    return {
+      blob: await keep(await encodeCanvas(canvas, encoding)),
+      quality: encoding.quality,
+      reachedTarget: true,
+    }
+  }
+  if (encoding.format === 'png' || encoding.format === 'bmp') {
+    throw new ToolError(
+      'PNG and BMP have no quality setting, so we cannot aim for a size. Choose JPG or WebP.',
+      'target-size-format',
+    )
+  }
+  const found = await searchQuality(
+    async (quality) => {
+      const output = await keep(await encodeCanvas(canvas, { ...encoding, quality }))
+      return { output, size: output.size }
+    },
+    {
+      targetBytes,
+      precision: encoding.format === 'avif' ? 0.04 : 0.01,
+      ...(signal && { signal }),
+      onTry: () => onTry?.(),
+    },
+  )
+  return { blob: found.output, quality: found.quality, reachedTarget: found.reachedTarget }
 }
 
 /** Builds an `.ico` file with one square PNG per size (each up to 256 px). */

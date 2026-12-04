@@ -1,4 +1,4 @@
-import { GIF_MAX_SECONDS, gifDelayMs, planGif } from './index'
+import { FRAMES_MAX, frameName, GIF_MAX_SECONDS, gifDelayMs, planFrames, planGif } from './index'
 
 const video = { duration: 60, width: 1920, height: 1080 }
 
@@ -43,5 +43,46 @@ describe('planGif', () => {
     expect(() => planGif({ start: 70 }, video)).toThrow('after the end')
     expect(() => planGif({ start: 0, end: GIF_MAX_SECONDS + 1 }, video)).toThrow('seconds or less')
     expect(() => planGif({ start: 0, end: 30, fps: 20, width: 800 }, video)).toThrow('too big')
+  })
+})
+
+describe('planFrames', () => {
+  it('takes one picture at the start by default', () => {
+    const plan = planFrames({ start: 12 }, video)
+    expect(plan.timestamps).toEqual([12])
+    expect(plan).toMatchObject({ width: 1920, height: 1080 })
+  })
+
+  it('spreads several pictures evenly, first and last included', () => {
+    const plan = planFrames({ start: 0, end: 10, count: 5 }, video)
+    expect(plan.timestamps).toEqual([0, 2.5, 5, 7.5, 10])
+  })
+
+  it('takes a picture every few seconds', () => {
+    const plan = planFrames({ start: 0, end: 10, everySeconds: 4 }, video)
+    expect(plan.timestamps).toEqual([0, 4, 8])
+  })
+
+  it('stays inside the video and below its full width', () => {
+    const plan = planFrames({ start: 0, count: 3, width: 4000 }, video)
+    expect(Math.max(...plan.timestamps)).toBeLessThan(60)
+    expect(plan.width).toBe(1920)
+    expect(planFrames({ width: 640 }, video)).toMatchObject({ width: 640, height: 360 })
+  })
+
+  it('rejects bad input with a clear message', () => {
+    expect(() => planFrames({ count: 0 }, video)).toThrow('at least one')
+    expect(() => planFrames({ count: FRAMES_MAX + 1 }, video)).toThrow('more than')
+    expect(() => planFrames({ everySeconds: 0.01 }, video)).toThrow('every 0.1')
+    expect(() => planFrames({ everySeconds: 0.1, start: 0, end: 50 }, video)).toThrow('more than')
+    expect(() => planFrames({ start: 70 }, video)).toThrow('after the end')
+    expect(() => planFrames({ width: 4 }, video)).toThrow('16 pixels')
+  })
+})
+
+describe('frameName', () => {
+  it('numbers pictures so they sort', () => {
+    expect(frameName('clip', 6, 120)).toBe('clip-frame-007')
+    expect(frameName('clip', 0, 1500)).toBe('clip-frame-0001')
   })
 })

@@ -15,6 +15,17 @@ describe('parsePageRanges', () => {
     expect(parsePageRanges('2 - 3', 3)).toEqual([1, 2])
   })
 
+  it('picks the odd or even pages', () => {
+    expect(parsePageRanges('odd', 5)).toEqual([0, 2, 4])
+    expect(parsePageRanges('even', 5)).toEqual([1, 3])
+    expect(parsePageGroups('odd, even', 1)).toEqual([[0]])
+    expect(() => parsePageRanges('even', 1)).toThrow(ToolError)
+    expect(parsePageGroups('odd, even', 4)).toEqual([
+      [0, 2],
+      [1, 3],
+    ])
+  })
+
   it('groups by comma', () => {
     expect(parsePageGroups('1-2,4', 4)).toEqual([[0, 1], [3]])
   })

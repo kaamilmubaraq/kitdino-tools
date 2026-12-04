@@ -3,7 +3,7 @@
 import { type BatchItem, runBatch } from '../shared/batch'
 import { IMAGE_FORMATS } from '../shared/formats'
 import { fitInside } from '../shared/geometry'
-import { type EncodeFormat, encodeCanvas, encodeIco, renderBitmap, withDecoded } from '../shared/web'
+import { type EncodeFormat, encodeIco, encodeImage, renderBitmap, withDecoded } from '../shared/web'
 import { type ConvertOptions, type ConvertResult, convertedName, resolveConvertOptions } from './index'
 
 /** Converts one picture. HEIC and AVIF inputs work even where the browser cannot open them. */
@@ -32,12 +32,20 @@ export const convertImage = async (file: Blob | File, input: ConvertOptions): Pr
         })
         signal?.throwIfAborted()
         input.onProgress?.(0.5)
-        blob = await encodeCanvas(canvas, {
+        let tries = 0
+        const saved = await encodeImage(canvas, {
           format: options.to as EncodeFormat,
           engine: options.engine,
           lossless: options.lossless,
           ...(options.quality !== undefined && { quality: options.quality }),
+          ...(options.targetBytes !== undefined && {
+            targetBytes: options.targetBytes,
+            onTry: () => input.onProgress?.(Math.min(0.95, 0.5 + ++tries / 16)),
+          }),
+          ...(options.keepMetadata && { keepMetadataFrom: file }),
+          ...(signal && { signal }),
         })
+        blob = saved.blob
       }
       input.onProgress?.(1)
       return {

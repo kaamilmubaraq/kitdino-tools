@@ -10,11 +10,14 @@ import type {
   ConversionAudioOptions,
   ConversionCopyOptions,
   ConversionVideoOptions,
+  CropRectangle,
   Input,
   OutputFormat,
+  VideoSample,
 } from 'mediabunny'
 import { ToolError } from '../../shared/errors'
 import type { RunOptions } from '../../shared/options'
+import { peakOf, readChunk } from './audio'
 import { MEDIA_FORMATS, type MediaFormatId } from './formats'
 import { type DiscardReason, explainDiscards, hasWebCodecs, WEBCODECS_MESSAGE } from './support'
 
@@ -36,14 +39,26 @@ export interface VideoSettings {
   forceTranscode?: boolean
   /** Drop the picture. */
   discard?: boolean
+  /** Extra clockwise turn in degrees (0, 90, 180, 270), applied before flip, crop and resize. */
+  rotate?: 0 | 90 | 180 | 270
+  /** Mirror left to right, after the turn. */
+  flip?: boolean
+  /** Part of the (turned) picture to keep, in pixels. */
+  crop?: CropRectangle
+  /** Most frames per second to write. */
+  frameRate?: number
+  /** Changes each frame on the way through; a result with new timestamps changes the speed. */
+  process?: (sample: VideoSample) => VideoSample
 }
 
 export interface AudioSettings {
   quality?: QualityLevel
   bitrate?: number
   discard?: boolean
-  /** Changes sound as it passes through (fades). Forces re-encoding. */
+  /** Changes sound as it passes through (fades, volume, speed). Forces re-encoding. */
   process?: (sample: AudioSample) => AudioSample | null
+  /** 1 mixes down to mono. */
+  numberOfChannels?: number
 }
 
 export interface ConversionJob extends RunOptions {
@@ -178,6 +193,11 @@ const toVideoOptions = (mb: Mediabunny, settings: VideoSettings = {}): Conversio
     ...(settings.height !== undefined && { height: settings.height }),
     ...(sized && { fit: 'fill' as const }),
     ...(settings.forceTranscode && { forceTranscode: true }),
+    ...(settings.rotate && { rotate: settings.rotate }),
+    ...(settings.flip && { flip: true }),
+    ...(settings.crop && { crop: settings.crop }),
+    ...(settings.frameRate !== undefined && { frameRate: settings.frameRate }),
+    ...(settings.process && { process: settings.process }),
   }
 }
 
@@ -187,6 +207,7 @@ const toAudioOptions = (mb: Mediabunny, settings: AudioSettings = {}): Conversio
     ...(settings.discard && { discard: true }),
     ...(quality && { quality }),
     ...(settings.process && { process: settings.process }),
+    ...(settings.numberOfChannels !== undefined && { numberOfChannels: settings.numberOfChannels }),
   }
 }
 
@@ -277,3 +298,29 @@ const isProblem = (reason: DiscardReason, wanted: boolean): boolean =>
     reason === 'unknown_source_codec' ||
     reason === 'no_encodable_target_codec' ||
     reason === 'cannot_copy')
+
+/**
+ * Finds the loudest sample of a file's sound (0 to 1 and above), by decoding it once. Pass `range` to look at
+ * only the part that will be kept. Needs nothing but the sound track, so it also works for WAV in Node.
+ */
+export const scanAudioPeak = async (
+  file: Blob,
+  range: { start?: number; end?: number } = {},
+  signal?: AbortSignal,
+): Promise<number> => {
+  const { mb, input } = await openInput(file)
+  try {
+    const track = await input.getPrimaryAudioTrack()
+    if (!track) return 0
+    const sink = new mb.AudioSampleSink(track)
+    let peak = 0
+    for await (const sample of sink.samples(range.start, range.end)) {
+      signal?.throwIfAborted()
+      peak = Math.max(peak, peakOf(readChunk(sample).planes))
+      sample.close()
+    }
+    return peak
+  } finally {
+    input.dispose()
+  }
+}

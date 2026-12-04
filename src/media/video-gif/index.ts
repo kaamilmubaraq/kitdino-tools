@@ -96,3 +96,96 @@ export interface GifResult {
   frames: number
   bytes: number
 }
+
+// ---------------------------------------------------------------------------------------------
+// Video frames as pictures
+// ---------------------------------------------------------------------------------------------
+
+export const FRAME_FORMATS = ['png', 'jpeg', 'webp'] as const
+export type FrameFormat = (typeof FRAME_FORMATS)[number]
+
+/** Most pictures in one go. Each is saved straight away, so this limits the ZIP, not memory. */
+export const FRAMES_MAX = 200
+
+export interface FramesOptions extends RunOptions {
+  /** Seconds into the video. Default 0. */
+  start?: number
+  /** Seconds. Default the end of the video. */
+  end?: number
+  /** How many pictures, spread evenly from `start` to `end`. 1 takes the picture at `start`. Default 1. */
+  count?: number
+  /** A picture every this many seconds instead of `count`. */
+  everySeconds?: number
+  /** Default `png`. */
+  format?: FrameFormat
+  /** JPG and WebP quality from 0 to 1. Default 0.92. */
+  quality?: number
+  /** Width in pixels; the height follows. Never larger than the video. Default: the video's own size. */
+  width?: number
+}
+
+export interface FramesPlan {
+  /** Seconds in the video to take a picture at. */
+  timestamps: number[]
+  width: number
+  height: number
+}
+
+/** Works out which moments to take pictures at. Throws when the choice makes no sense or is too big. */
+export const planFrames = (
+  options: Pick<FramesOptions, 'start' | 'end' | 'count' | 'everySeconds' | 'width'>,
+  video: { duration: number; width: number; height: number },
+): FramesPlan => {
+  const range = resolveRange(
+    { start: options.start ?? 0, end: options.end ?? video.duration },
+    video.duration,
+    (message) => fail(message, 'frames-range'),
+    0.01,
+  )
+  const width = Math.min(Math.floor(options.width ?? video.width), video.width)
+  if (!(width >= 16)) throw fail('The pictures must be at least 16 pixels wide.', 'frames-width')
+  const height = Math.max(2, Math.round((width * video.height) / video.width))
+
+  const lastMoment = video.duration - 0.001
+  let moments: number[]
+  if (options.everySeconds !== undefined) {
+    if (!(options.everySeconds >= 0.1)) throw fail('Take a picture at most every 0.1 seconds.', 'frames-step')
+    const total = Math.floor((range.end - range.start) / options.everySeconds) + 1
+    if (total > FRAMES_MAX) throw tooMany()
+    moments = Array.from({ length: total }, (_, index) => range.start + index * (options.everySeconds ?? 1))
+  } else {
+    const count = Math.floor(options.count ?? 1)
+    if (!(count >= 1)) throw fail('Ask for at least one picture.', 'frames-count')
+    if (count > FRAMES_MAX) throw tooMany()
+    moments = Array.from({ length: count }, (_, index) =>
+      count === 1 ? range.start : range.start + (index * (range.end - range.start)) / (count - 1),
+    )
+  }
+  return { timestamps: moments.map((moment) => Math.min(moment, lastMoment)), width, height }
+}
+
+const tooMany = () =>
+  fail(
+    `That would be more than ${FRAMES_MAX} pictures. Choose fewer, or a longer gap between them.`,
+    'frames-too-many',
+  )
+
+export interface FrameResult {
+  blob: Blob
+  /** For example `holiday-frame-007.png`. */
+  name: string
+  /** Where in the video the picture was taken, in seconds. */
+  time: number
+}
+
+/** `holiday` and 7 of 120 give `holiday-frame-007`. */
+export const frameName = (base: string, index: number, total: number): string =>
+  `${base}-frame-${String(index + 1).padStart(Math.max(3, String(total).length), '0')}`
+
+/** Bundles pictures into one ZIP. Pictures are already compressed, so they are stored as they are. */
+export const zipFrames = async (frames: readonly FrameResult[]): Promise<Uint8Array> => {
+  const { zipSync } = await import('fflate')
+  const files: Record<string, Uint8Array> = {}
+  for (const frame of frames) files[frame.name] = new Uint8Array(await frame.blob.arrayBuffer())
+  return zipSync(files, { level: 0 })
+}

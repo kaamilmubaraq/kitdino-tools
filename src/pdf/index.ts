@@ -3,7 +3,9 @@
  * import them by path so pages that do not need them never download them.
  */
 
+export * from './pdf-compare'
 export * from './pdf-compress'
+export * from './pdf-editor'
 export * from './pdf-images'
 export * from './pdf-info'
 export * from './pdf-pages'

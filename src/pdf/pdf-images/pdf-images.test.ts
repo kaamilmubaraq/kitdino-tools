@@ -28,6 +28,14 @@ describe('imagesToPdf', () => {
     expect(await pageSizes(pdf)).toEqual([[792, 612]])
   })
 
+  it('supports A3, A5 and Legal pages', async () => {
+    const sizes: Record<string, number[]> = { a3: [842, 1191], a5: [420, 595], legal: [612, 1008] }
+    for (const [pageSize, expected] of Object.entries(sizes)) {
+      const pdf = await imagesToPdf([makePng(40, 80)], { pageSize: pageSize as 'a3' })
+      expect(await pageSizes(pdf)).toEqual([expected])
+    }
+  })
+
   it('fits the page to the picture', async () => {
     const pdf = await imagesToPdf([makePng(200, 100)], { pageSize: 'fit', margin: 10 })
     expect(await pageSizes(pdf)).toEqual([[170, 95]])

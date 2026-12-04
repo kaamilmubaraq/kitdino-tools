@@ -8,12 +8,16 @@
   "exports": {
     "./shared/*": "./src/shared/*.ts",
     "./registry": "./src/registry/index.ts",
+    "./registry/i18n": "./src/registry/i18n/index.ts",
     "./pdf/client": "./src/pdf/client.ts",
     "./pdf/*/worker": "./src/pdf/*/worker.ts",
     "./pdf/*/web": "./src/pdf/*/web.ts",
+    "./image/shared/*": "./src/image/shared/*.ts",
+    "./pdf/shared/*": "./src/pdf/shared/*.ts",
     "./image/*/worker": "./src/image/*/worker.ts",
     "./convert/*/worker": "./src/convert/*/worker.ts",
-    "./*": "./src/*/index.ts"
+    "./*": "./src/*/index.ts",
+    "./pdf/testing/*": "./src/pdf/testing/*.ts"
   },
   "scripts": {
     "test": "vitest run",

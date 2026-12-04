@@ -14,7 +14,7 @@ describe('convertUnit', () => {
     [1, 'gb', 'mb', 1000],
     [1, 'atm', 'psi', 14.6959487755],
     [1, 'kwh', 'kcal', 860.420650096],
-    [180, 'deg', 'rad', 3.14159265359],
+    [180, 'deg', 'rad', Math.PI],
     [2, 'h', 'min', 120],
     [1, 'ha', 'ac', 2.47105381467],
   ])('%s %s = %s %s', (value, from, to, expected) => {

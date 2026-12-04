@@ -2,6 +2,7 @@ import { ToolError } from '../../shared/errors'
 import { type RunOptions, throwIfAborted } from '../../shared/options'
 import { pdfInput } from '../shared/load'
 import { openPdfjs } from '../shared/pdfjs'
+import { parsePageRanges } from '../shared/ranges'
 import { planRender, type RenderedPage } from './index'
 
 /** Browser-only code: canvas drawing. Works in a Web Worker (OffscreenCanvas) and on the main thread. */
@@ -11,6 +12,8 @@ export interface RenderOptions extends RunOptions {
   password?: string
   /** One-based page numbers to render. Default: every page. */
   pageNumbers?: readonly number[]
+  /** Pages to render as text, like `"1-3, odd"`. Used when `pageNumbers` is not given. */
+  pages?: string
   format?: 'png' | 'jpeg' | 'webp'
   /** Resolution. 72 is the PDF's own size, 150 is good for screens, 300 for print. Default 150. */
   dpi?: number
@@ -57,7 +60,11 @@ export async function renderPdfPages(
     CanvasFactory: OffscreenCanvasFactory,
   })
   try {
-    const numbers = options.pageNumbers ?? Array.from({ length: doc.numPages }, (_, index) => index + 1)
+    const numbers =
+      options.pageNumbers ??
+      (options.pages?.trim()
+        ? parsePageRanges(options.pages, doc.numPages).map((index) => index + 1)
+        : Array.from({ length: doc.numPages }, (_, index) => index + 1))
     const rendered: RenderedPage[] = []
     for (const [position, pageNumber] of numbers.entries()) {
       throwIfAborted(options.signal)

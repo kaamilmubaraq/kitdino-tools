@@ -7,7 +7,13 @@ describe('resolveCompressOptions', () => {
       preset: 'balanced',
       targetBytes: undefined,
       format: 'mp4',
+      maxFrameRate: 0,
     })
+  })
+
+  it('takes a frame rate limit and rejects a bad one', () => {
+    expect(resolveCompressOptions({ maxFrameRate: 24 }).maxFrameRate).toBe(24)
+    expect(() => resolveCompressOptions({ maxFrameRate: -1 })).toThrow('frame rate')
   })
 
   it('needs a sensible target size in target-size mode', () => {

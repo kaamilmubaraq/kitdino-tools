@@ -14,3 +14,6 @@ WebAssembly decoders when the browser cannot read them. The HEIC decoder (libhei
 `../shared/lgpl/` and loaded only when needed. Transparent pictures get a background colour when saved as JPG or BMP.
 
 Limits: 100 megapixels or 16384 px a side; animated GIF/WebP keep only the first frame; AVIF encoding is slow.
+
+Options: `targetBytes` (JPG, WebP, AVIF) finds the best quality that fits a size, using the same bisection as
+image-compress; `keepMetadata` (JPG to JPG) keeps EXIF and the colour profile, see `../shared/keep-metadata.ts`.

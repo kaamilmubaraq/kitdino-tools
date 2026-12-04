@@ -146,7 +146,7 @@ export const TYPE_SCALE_RATIOS: Record<string, number> = {
   'minor third': 1.2,
   'major third': 1.25,
   'perfect fourth': 1.333,
-  'augmented fourth': 1.414,
+  'augmented fourth': Math.SQRT2,
   'perfect fifth': 1.5,
   'golden ratio': 1.618,
 }

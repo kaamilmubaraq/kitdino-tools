@@ -45,6 +45,10 @@ export interface ConvertOptions extends RunOptions {
   maxSide?: number
   /** Sizes inside an ICO file, each 1 to 256 px. */
   icoSizes?: readonly number[]
+  /** JPG, WebP or AVIF only: stay under this many bytes by finding the best quality that fits. */
+  targetBytes?: number
+  /** JPG to JPG only: keep the camera, date, location and colour profile. Default false. */
+  keepMetadata?: boolean
 }
 
 export interface ResolvedConvertOptions {
@@ -56,6 +60,8 @@ export interface ResolvedConvertOptions {
   lossless: boolean
   maxSide: number | undefined
   icoSizes: readonly number[]
+  targetBytes: number | undefined
+  keepMetadata: boolean
 }
 
 /** Checks the options, fills in defaults and throws a friendly `ToolError` for bad values. */
@@ -74,6 +80,17 @@ export const resolveConvertOptions = (options: ConvertOptions): ResolvedConvertO
   if (icoSizes.some((size) => !Number.isInteger(size) || size < 1 || size > 256)) {
     throw new ToolError('Icon sizes must be whole numbers from 1 to 256.', 'convert-ico-sizes')
   }
+  if (options.targetBytes !== undefined) {
+    if (!(options.targetBytes >= 1024)) {
+      throw new ToolError('Enter a target size of at least 1 KB.', 'convert-target')
+    }
+    if (!(['jpeg', 'webp', 'avif'] as const).includes(options.to as 'jpeg')) {
+      throw new ToolError(
+        'Only JPG, WebP and AVIF can aim for a size. PNG, BMP and ICO have no quality setting.',
+        'convert-target-format',
+      )
+    }
+  }
   return {
     to: options.to,
     quality: options.quality === undefined ? undefined : normalizeQuality(options.quality, 0.92),
@@ -82,6 +99,8 @@ export const resolveConvertOptions = (options: ConvertOptions): ResolvedConvertO
     lossless: options.lossless ?? false,
     maxSide: options.maxSide,
     icoSizes,
+    targetBytes: options.targetBytes,
+    keepMetadata: options.keepMetadata ?? false,
   }
 }
 

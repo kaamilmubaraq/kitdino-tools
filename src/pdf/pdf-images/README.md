@@ -2,9 +2,9 @@
 
 Images to PDF and PDF to images.
 
-- `imagesToPdf(images, { pageSize: 'a4' | 'letter' | 'fit', orientation, margin })` (`@cantoo/pdf-lib`, MIT).
+- `imagesToPdf(images, { pageSize: 'a3' | 'a4' | 'a5' | 'letter' | 'legal' | 'fit', orientation, margin })` (`@cantoo/pdf-lib`, MIT).
   Takes JPG and PNG bytes. JPEG photos stored sideways (EXIF orientation 3, 6, 8) are turned upright.
-- `renderPdfPages(bytes, { format, dpi, quality, pageNumbers })` in `web.ts` (`pdfjs-dist`, Apache-2.0).
+- `renderPdfPages(bytes, { format, dpi, quality, pageNumbers, pages })` (`pages` is text such as `1-3, odd`) in `web.ts` (`pdfjs-dist`, Apache-2.0).
   Needs `OffscreenCanvas`; draws inside a Web Worker. Pages bigger than `maxPixels` are scaled down.
 - `toSupportedImage(blob)` in `web.ts` converts WebP, AVIF, GIF and others to PNG for `imagesToPdf`.
 - `zipRenderedPages(pages, baseName)` bundles the pictures with `fflate` (MIT).

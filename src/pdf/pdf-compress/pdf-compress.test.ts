@@ -97,3 +97,44 @@ describe('compressPdf strong', () => {
     expect(progress.at(-1)).toBe(1)
   })
 })
+
+describe('compressPdf target size and fast web view', () => {
+  /** A recoder whose output size follows the quality, like a real JPEG encoder. */
+  const sizedRecoder =
+    (calls: number[] = []): JpegRecoder =>
+    async (_jpeg, { quality }) => {
+      calls.push(quality)
+      return { bytes: new Uint8Array(Math.round(quality * 30_000)), width: 1000, height: 500 }
+    }
+
+  it('finds the best photo quality that fits the target', async () => {
+    const result = await compressPdf(await photoPdf(), { targetBytes: 15_000, recode: sizedRecoder() })
+    expect(result.reachedTarget).toBe(true)
+    expect(result.after).toBeLessThanOrEqual(15_000)
+    expect(result.quality).toBeGreaterThan(0.2)
+    expect(result.quality).toBeLessThan(0.55)
+  })
+
+  it('says so when even the lowest quality is too big', async () => {
+    const result = await compressPdf(await photoPdf(), { targetBytes: 1000, recode: sizedRecoder() })
+    expect(result.reachedTarget).toBe(false)
+    expect(result.quality).toBeCloseTo(0.2)
+  })
+
+  it('leaves photos alone when the file is already under the target', async () => {
+    const calls: number[] = []
+    const original = await photoPdf()
+    const result = await compressPdf(original, {
+      targetBytes: original.length + 1,
+      recode: sizedRecoder(calls),
+    })
+    expect(calls).toEqual([])
+    expect(result.reachedTarget).toBe(true)
+  })
+
+  it('lays the file out for fast web view when asked', async () => {
+    const result = await compressPdf(await bulkyPdf(), { linearize: true })
+    const text = new TextDecoder('latin1').decode(result.bytes.slice(0, 2000))
+    expect(text).toContain('/Linearized')
+  })
+})

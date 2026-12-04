@@ -4,7 +4,7 @@ import { ToolError } from '../../shared/errors'
 import { type BatchItem, runBatch } from '../shared/batch'
 import { IMAGE_FORMATS } from '../shared/formats'
 import { fitInside } from '../shared/geometry'
-import { encodeCanvas, renderBitmap, withDecoded } from '../shared/web'
+import { encodeImage, renderBitmap, withDecoded } from '../shared/web'
 import {
   type CompressFormat,
   type CompressOptions,
@@ -12,7 +12,6 @@ import {
   outputFormatFor,
   resolveCompressOptions,
   savedFraction,
-  searchQuality,
 } from './index'
 
 export interface CompressResult {
@@ -52,39 +51,26 @@ export const compressImage = async (file: Blob | File, input: CompressOptions): 
         ...(!IMAGE_FORMATS[format].alpha && { background: options.background }),
       })
 
-      let blob: Blob
-      let quality: number | undefined
-      let reachedTarget = true
-
-      if (format === 'png') {
-        if (options.mode === 'target-size') {
-          throw new ToolError(
-            'PNG has no quality setting, so we cannot aim for a size. Choose WebP or JPG for a target size.',
-            'compress-png-target',
-          )
-        }
-        blob = await encodeCanvas(canvas, { format, engine: 'smallest' })
-      } else if (options.mode === 'target-size') {
-        let done = 0
-        const found = await searchQuality(
-          async (q) => {
-            const output = await encodeCanvas(canvas, { format, quality: q, engine: 'smallest' })
-            return { output, size: output.size }
-          },
-          {
-            targetBytes: options.targetBytes as number,
-            precision: format === 'avif' ? 0.04 : 0.01,
-            ...(signal && { signal }),
-            onTry: () => input.onProgress?.(Math.min(0.95, ++done / 8)),
-          },
+      if (format === 'png' && options.mode === 'target-size') {
+        throw new ToolError(
+          'PNG has no quality setting, so we cannot aim for a size. Choose WebP or JPG for a target size.',
+          'compress-png-target',
         )
-        blob = found.output
-        quality = found.quality
-        reachedTarget = found.reachedTarget
-      } else {
-        quality = options.quality
-        blob = await encodeCanvas(canvas, { format, quality, engine: 'smallest' })
       }
+      let done = 0
+      const saved = await encodeImage(canvas, {
+        format,
+        engine: 'smallest',
+        ...(format !== 'png' && { quality: options.quality }),
+        ...(options.mode === 'target-size' && {
+          targetBytes: options.targetBytes as number,
+          onTry: () => input.onProgress?.(Math.min(0.95, ++done / 8)),
+        }),
+        ...(input.keepMetadata && { keepMetadataFrom: file }),
+        ...(signal && { signal }),
+      })
+      const { blob, reachedTarget } = saved
+      const quality = format === 'png' ? undefined : saved.quality
 
       const sameFormat = from === format
       const keepOriginal = options.mode === 'quality' && sameFormat && !resized && blob.size >= file.size

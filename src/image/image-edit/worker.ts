@@ -14,6 +14,8 @@ import {
   stripImagesMetadata,
   transformImage,
   transformImages,
+  watermarkImage,
+  watermarkImages,
 } from './web'
 
 const api = {
@@ -23,6 +25,8 @@ const api = {
   cropImages: withProgressArg(cropImages),
   transformImage: withProgressArg(transformImage),
   transformImages: withProgressArg(transformImages),
+  watermarkImage: withProgressArg(watermarkImage),
+  watermarkImages: withProgressArg(watermarkImages),
   stripImageMetadata: withProgressArg(stripImageMetadata),
   stripImagesMetadata: withProgressArg(stripImagesMetadata),
 }

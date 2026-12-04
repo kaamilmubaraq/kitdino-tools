@@ -1,7 +1,7 @@
-import type { PDFDocument } from '@cantoo/pdf-lib'
+import type { PDFDocument, PDFPage } from '@cantoo/pdf-lib'
 import { ToolError } from '../../shared/errors'
 import { type RunOptions, throwIfAborted } from '../../shared/options'
-import { createPdf, loadPdf, loadPdfLib, type PdfInput, pdfInput, savePdf } from '../shared/load'
+import { createPdf, loadPdf, loadPdfLib, pdfInput, savePdf } from '../shared/load'
 import { allPages, parsePageGroups, parsePageRanges } from '../shared/ranges'
 
 export interface PagesOptions extends RunOptions {
@@ -77,23 +77,63 @@ async function buildFromPlan(
   return savePdf(out)
 }
 
-/** Joins PDFs into one, in the order given. */
-export async function mergePdfs(inputs: readonly PdfInput[], options: RunOptions = {}): Promise<Uint8Array> {
+/** One file to merge, with the pages to take from it (all of them when `pages` is missing). */
+export interface MergeSource {
+  bytes: Uint8Array
+  password?: string | undefined
+  /** Pages to take, like `"1-3, 7"`. Written order is kept. Default: every page. */
+  pages?: string | undefined
+}
+
+export interface MergeOptions extends RunOptions {
+  /** Put an empty page after each file except the last, so every file starts on a fresh sheet when printed. */
+  blankBetween?: boolean
+  /** Take one page from each file in turn (A1, B1, A2, B2...) instead of file after file. Useful to join odd and even scans. */
+  interleave?: boolean
+}
+
+/** Joins PDFs into one, in the order given. Each file may contribute only some of its pages. */
+export async function mergePdfs(
+  inputs: readonly (Uint8Array | MergeSource)[],
+  options: MergeOptions = {},
+): Promise<Uint8Array> {
   if (inputs.length === 0) throw new ToolError('Add at least one PDF to merge.', 'pdf-nothing-to-merge')
   const out = await createPdf()
+  const taken: PDFPage[][] = []
   for (const [position, input] of inputs.entries()) {
     throwIfAborted(options.signal)
+    const { bytes, password, pages } = input instanceof Uint8Array ? { bytes: input } : input
     let source: PDFDocument
     try {
-      source = await loadPdf(input)
+      source = await loadPdf(pdfInput(bytes, password))
+      const wanted = pages?.trim() ? parsePageRanges(pages, source.getPageCount()) : source.getPageIndices()
+      taken.push(await out.copyPages(source, wanted))
     } catch (error) {
       if (error instanceof ToolError && inputs.length > 1) {
         throw new ToolError(`File ${position + 1}: ${error.message}`, error.code, { cause: error })
       }
       throw error
     }
-    for (const page of await out.copyPages(source, source.getPageIndices())) out.addPage(page)
     options.onProgress?.((position + 1) / inputs.length)
+  }
+
+  if (options.interleave) {
+    const longest = Math.max(...taken.map((pages) => pages.length))
+    for (let round = 0; round < longest; round++) {
+      for (const pages of taken) {
+        const page = pages[round]
+        if (page) out.addPage(page)
+      }
+    }
+  } else {
+    for (const [position, pages] of taken.entries()) {
+      for (const page of pages) out.addPage(page)
+      const last = pages.at(-1)
+      if (options.blankBetween && last && position < taken.length - 1) {
+        const { width, height } = last.getSize()
+        out.addPage([width, height])
+      }
+    }
   }
   return savePdf(out)
 }
@@ -130,7 +170,11 @@ function groupsFor(mode: SplitMode, pageCount: number): number[][] {
 const labelFor = (group: readonly number[]) => {
   const first = group[0]! + 1
   const last = group[group.length - 1]! + 1
-  return group.length === 1 ? `page-${first}` : `pages-${first}-${last}`
+  if (group.length === 1) return `page-${first}`
+  const steps = new Set(group.slice(1).map((page, index) => page - group[index]!))
+  if (steps.size === 1 && (steps.has(1) || steps.has(-1))) return `pages-${first}-${last}`
+  if (steps.size === 1 && steps.has(2)) return first % 2 === 1 ? 'odd-pages' : 'even-pages'
+  return `pages-${first}-${last}-picked`
 }
 
 /** Cuts a PDF into several PDFs by ranges, every N pages, or one per page. */
@@ -167,6 +211,17 @@ export async function organizePdf(
   if (plan.length === 0) throw new ToolError('Keep at least one page in the PDF.', 'pdf-no-pages')
   const source = await loadPdf(pdfInput(bytes, options.password))
   return buildFromPlan(source, plan, options)
+}
+
+/** Flips the page order: the last page comes first. Handy for pages scanned back to front. */
+export async function reversePdf(bytes: Uint8Array, options: PagesOptions = {}): Promise<Uint8Array> {
+  const source = await loadPdf(pdfInput(bytes, options.password))
+  const pages = allPages(source.getPageCount()).reverse()
+  return buildFromPlan(
+    source,
+    pages.map((page) => ({ source: page })),
+    options,
+  )
 }
 
 export interface RotateOptions extends PagesOptions {

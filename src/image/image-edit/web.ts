@@ -8,7 +8,8 @@ import {
   createCanvas,
   DEFAULT_QUALITY,
   type Drawable,
-  encodeCanvas,
+  decodeImage,
+  encodeImage,
   renderBitmap,
   withDecoded,
 } from '../shared/web'
@@ -22,11 +23,14 @@ import {
   planCrop,
   planResize,
   planTransform,
+  planWatermark,
   type ResizeOptions,
+  resolveWatermark,
   type StripImageOptions,
   type StripImageResult,
   stripMetadata,
   type TransformOptions,
+  type WatermarkOptions,
 } from './index'
 
 const nameOf = (file: Blob | File) => ('name' in file ? file.name : 'image')
@@ -35,13 +39,19 @@ const saveCanvas = async (
   canvas: OffscreenCanvas,
   file: Blob | File,
   from: ImageFormat | undefined,
-  output: EditOutput,
+  output: EditOutput & { signal?: AbortSignal },
   suffix: string,
 ): Promise<EditResult> => {
   const format = editFormatFor(from, output.format)
   const quality =
     output.quality ?? (format === 'png' || format === 'bmp' ? undefined : DEFAULT_QUALITY[format])
-  const blob = await encodeCanvas(canvas, { format, ...(quality !== undefined && { quality }) })
+  const { blob } = await encodeImage(canvas, {
+    format,
+    ...(quality !== undefined && { quality }),
+    ...(output.targetBytes !== undefined && { targetBytes: output.targetBytes }),
+    ...(output.keepMetadata && from === 'jpeg' && { keepMetadataFrom: file }),
+    ...(output.signal && { signal: output.signal }),
+  })
   return {
     blob,
     name: renameForFormat(nameOf(file), format, suffix),
@@ -115,6 +125,51 @@ export const transformImage = (file: Blob | File, options: TransformOptions): Pr
     options.signal,
   )
 
+/** Puts text or a logo on a picture: one mark in a corner, or a pattern across the whole picture. */
+export const watermarkImage = (file: Blob | File, options: WatermarkOptions): Promise<EditResult> =>
+  withDecoded(
+    file,
+    async ({ bitmap, width, height, format: from }) => {
+      const { text, size, opacity, color } = resolveWatermark(options)
+      const short = Math.min(width, height)
+      const logo = options.image ? (await decodeImage(options.image, options.signal)).bitmap : undefined
+      try {
+        const format = editFormatFor(from, options.format)
+        const canvas = await renderBitmap(bitmap, backgroundFor(format, options))
+        const context = context2d(canvas)
+
+        const fontSize = Math.max(8, Math.round((short * size) / 100))
+        context.font = `700 ${fontSize}px system-ui, "Segoe UI", Helvetica, Arial, sans-serif`
+        const mark = logo
+          ? { width: (short * size) / 100, height: ((short * size) / 100) * (logo.height / logo.width) }
+          : { width: context.measureText(text).width, height: fontSize * 1.2 }
+
+        const plan = planWatermark({ width, height }, mark, options)
+        context.globalAlpha = opacity
+        context.fillStyle = color
+        context.textAlign = 'center'
+        context.textBaseline = 'middle'
+        context.translate(width / 2, height / 2)
+        context.rotate((plan.angle * Math.PI) / 180)
+        for (const center of plan.centers) {
+          if (logo)
+            context.drawImage(
+              logo,
+              center.x - mark.width / 2,
+              center.y - mark.height / 2,
+              mark.width,
+              mark.height,
+            )
+          else context.fillText(text, center.x, center.y)
+        }
+        return saveCanvas(canvas, file, from, options, '-watermarked')
+      } finally {
+        logo?.close()
+      }
+    },
+    options.signal,
+  )
+
 /**
  * Removes EXIF, GPS and other hidden data. By default edits the file bytes (JPG, PNG, WebP), so the
  * picture is not re-compressed. Other formats are redrawn, which also removes everything.
@@ -182,5 +237,7 @@ export const resizeImages = (files: readonly File[], options: ResizeOptions) =>
 export const cropImages = (files: readonly File[], options: CropOptions) => batch(files, options, cropImage)
 export const transformImages = (files: readonly File[], options: TransformOptions) =>
   batch(files, options, transformImage)
+export const watermarkImages = (files: readonly File[], options: WatermarkOptions) =>
+  batch(files, options, watermarkImage)
 export const stripImagesMetadata = (files: readonly File[], options: StripImageOptions = {}) =>
   batch(files, options, stripImageMetadata)

@@ -38,3 +38,27 @@ export function toPagePlacement(page: PDFPage, point: VisualPoint): PagePlacemen
       return { x: point.x, y: point.y, angle: 0 }
   }
 }
+
+/** Clockwise turn a viewer applies to a drawing, in degrees. */
+export type Turn = 0 | 90 | 180 | 270
+
+/**
+ * Where to start drawing a picture or page that must be turned clockwise by `turn` to look upright.
+ * pdf-lib turns around the bottom-left corner, so the corner moves with the turn. `box` is the area it fills
+ * as displayed; the returned `width` and `height` are the unturned size to draw with.
+ */
+export function cornerForTurn(
+  box: { x: number; y: number; width: number; height: number },
+  turn: Turn,
+): { x: number; y: number; width: number; height: number } {
+  const sideways = turn === 90 || turn === 270
+  const width = sideways ? box.height : box.width
+  const height = sideways ? box.width : box.height
+  const corner = {
+    0: { x: box.x, y: box.y },
+    90: { x: box.x, y: box.y + width },
+    180: { x: box.x + width, y: box.y + height },
+    270: { x: box.x + height, y: box.y },
+  }[turn]
+  return { ...corner, width, height }
+}
