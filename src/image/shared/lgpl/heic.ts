@@ -32,9 +32,16 @@ export interface DecodedPixels {
   data: Uint8ClampedArray
 }
 
+const loadLibheif = () => import('libheif-js/libheif-wasm/libheif-bundle.mjs')
+
+/** Fetches the decoder (about 2 MB) without decoding anything, so a page can do it ahead of time. */
+export const preloadHeic = async (): Promise<void> => {
+  await loadLibheif()
+}
+
 /** Decodes the first image of a HEIC/HEIF file to RGBA pixels. */
 export const decodeHeic = async (file: Uint8Array): Promise<DecodedPixels> => {
-  const factory = (await import('libheif-js/libheif-wasm/libheif-bundle.mjs')).default as () => LibheifModule
+  const factory = (await loadLibheif()).default as () => LibheifModule
   const libheif = factory()
 
   let images: HeifImage[]

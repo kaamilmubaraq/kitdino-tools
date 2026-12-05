@@ -1,0 +1,2187 @@
+import type { RegistryTranslation } from './types'
+
+export const lt: RegistryTranslation = {
+  categories: {
+    pdf: { name: 'PDF', blurb: 'Sujunkite, padalykite, suspauskite ir pasirašykite PDF' },
+    image: { name: 'Vaizdai', blurb: 'Konvertuokite, suspauskite, keiskite dydį ir tvarkykite nuotraukas' },
+    media: {
+      name: 'Vaizdo ir garso įrašai',
+      blurb: 'Karpykite, konvertuokite ir suspauskite vaizdo bei garso įrašus',
+    },
+    convert: {
+      name: 'Konvertavimas ir archyvai',
+      blurb: 'Keiskite formatus, kurkite ir atidarykite ZIP archyvus',
+    },
+    writing: {
+      name: 'Tekstas',
+      blurb: 'Skaičiuokite, lyginkite, formatuokite tekstą ir kurkite šaltinių nuorodas',
+    },
+    latex: { name: 'LaTeX', blurb: 'Rašykite, kompiliuokite ir peržiūrėkite LaTeX naršyklėje' },
+    study: { name: 'Mokymasis', blurb: 'Pažymiai, mokymosi kortelės ir kiti mokymosi įrankiai' },
+    calc: { name: 'Skaičiuoklės', blurb: 'Matematika, vienetai, procentai ir datos' },
+    dev: { name: 'Kūrėjams ir duomenims', blurb: 'JSON, kodavimas, maišos ir dar daugiau' },
+    color: { name: 'Spalvos ir dizainas', blurb: 'Pasirinkite, konvertuokite ir tikrinkite spalvas' },
+    generate: { name: 'QR ir generatoriai', blurb: 'QR kodai, sąskaitos faktūros ir atsitiktinės atrankos' },
+    privacy: { name: 'Privatumas ir sauga', blurb: 'Slaptažodžiai ir privatūs failai' },
+    time: { name: 'Laikas ir dėmesys', blurb: 'Laikmačiai, laiko juostos ir užrašai' },
+  },
+  tools: {
+    // PDF
+    'merge-pdf': {
+      name: 'Sujungti PDF',
+      summary: 'Sujunkite kelis PDF į vieną failą bet kokia tvarka.',
+      keywords: [
+        'sujungti pdf',
+        'apjungti pdf',
+        'pdf sujungimas',
+        'sujungti pdf failus',
+        'sujungti pdf nemokamai',
+      ],
+    },
+    'split-pdf': {
+      name: 'Padalyti PDF',
+      summary: 'Supjaustykite PDF pagal puslapių intervalus, kas N puslapių arba po vieną puslapį.',
+      keywords: [
+        'skaidyti pdf',
+        'dalinti pdf',
+        'atskirti pdf puslapius',
+        'pdf padalijimas',
+        'supjaustyti pdf',
+      ],
+    },
+    'organize-pdf': {
+      name: 'Tvarkyti PDF puslapius',
+      summary: 'Keiskite puslapių tvarką, sukite, trinkite ir dubliuokite juos puslapių tinklelyje.',
+      keywords: [
+        'pdf puslapių tvarkymas',
+        'dubliuoti pdf puslapius',
+        'rūšiuoti pdf puslapius',
+        'ištrinti pdf puslapius',
+        'pasukti pdf puslapius',
+      ],
+    },
+    'reorder-pdf-pages': {
+      name: 'Keisti PDF puslapių eilę',
+      summary: 'Vilkite PDF puslapius į naują vietą ir pakeiskite jų tvarką.',
+      keywords: [
+        'pakeisti pdf puslapių tvarką',
+        'perkelti pdf puslapius',
+        'pdf puslapių eilė',
+        'sukeisti pdf puslapius',
+      ],
+    },
+    'rotate-pdf': {
+      name: 'Pasukti PDF',
+      summary: 'Pasukite visus arba pasirinktus PDF puslapius 90, 180 arba 270 laipsnių.',
+      keywords: ['pasukti pdf puslapį', 'apversti pdf', 'pdf pasukimas', 'apverstas pdf'],
+    },
+    'delete-pdf-pages': {
+      name: 'Ištrinti PDF puslapius',
+      summary: 'Pašalinkite nereikalingus puslapius iš PDF.',
+      keywords: [
+        'pašalinti pdf puslapius',
+        'išimti pdf puslapį',
+        'pdf puslapių trynimas',
+        'ištrinti puslapį iš pdf',
+      ],
+    },
+    'extract-pdf-pages': {
+      name: 'Išskirti PDF puslapius',
+      summary: 'Išsaugokite tik pasirinktus puslapius kaip naują PDF.',
+      keywords: [
+        'išgauti pdf puslapius',
+        'išimti puslapius iš pdf',
+        'pasirinkti pdf puslapius',
+        'išsaugoti pdf puslapį',
+      ],
+    },
+    'add-page-numbers-to-pdf': {
+      name: 'Pridėti puslapių numerius į PDF',
+      summary: 'Sunumeruokite PDF puslapius kaip 3 / 10, i, ii, iii arba A, B, C bet kurioje vietoje.',
+      keywords: [
+        'pdf puslapių numeracija',
+        'sunumeruoti pdf puslapius',
+        'pdf puslapių numeriai',
+        'romėniški skaičiai',
+        'poraštė',
+      ],
+    },
+    'watermark-pdf': {
+      name: 'PDF vandens ženklas',
+      summary: 'Uždėkite tekstą ar logotipą ant PDF puslapių vieną kartą ar kartojamą, su skaidrumu.',
+      keywords: [
+        'pdf vandens ženklas',
+        'pridėti vandens ženklą į pdf',
+        'pdf antspaudas',
+        'konfidencialu',
+        'juodraštis',
+        'logotipas pdf',
+      ],
+    },
+    'reverse-pdf-pages': {
+      name: 'Apversti PDF puslapių eilę',
+      summary: 'Apverskite PDF puslapių tvarką, kad paskutinis puslapis būtų pirmas.',
+      keywords: [
+        'pdf puslapių tvarka atvirkščiai',
+        'apversti puslapių tvarką',
+        'atvirkštinė pdf tvarka',
+        'paskutinis puslapis pirmas',
+      ],
+    },
+    'n-up-pdf': {
+      name: 'Keli PDF puslapiai viename lape',
+      summary: 'Atspausdinkite 2, 4, 6 ar 9 PDF puslapius viename lape ir sutaupykite popieriaus.',
+      keywords: [
+        'keli puslapiai viename lape',
+        'pdf n-up',
+        '2 puslapiai viename lape',
+        'sutaupyti popieriaus',
+        'spausdinti kelis puslapius',
+      ],
+    },
+    'pdf-to-booklet': {
+      name: 'PDF į brošiūrą',
+      summary: 'Perrikiuokite puslapius, kad dvipusis spaudinys susilankstytų į brošiūrą.',
+      keywords: [
+        'pdf brošiūra',
+        'brošiūros spausdinimas',
+        'dvipusis spausdinimas',
+        'lankstinukas',
+        'sulankstoma brošiūra',
+      ],
+    },
+    'flatten-pdf': {
+      name: 'Suplokštinti PDF',
+      summary: 'Paverskite formos laukus paprastu puslapio turiniu, kad niekas jų nebegalėtų keisti.',
+      keywords: [
+        'suplokštinti pdf',
+        'užrakinti pdf formą',
+        'pdf formos suplokštinimas',
+        'neredaguojamas pdf',
+        'pdf forma į paprastą tekstą',
+      ],
+    },
+    'split-pdf-odd-even': {
+      name: 'Padalyti PDF į nelyginius ir lyginius puslapius',
+      summary: 'Išsaugokite nelyginius ir lyginius PDF puslapius kaip du failus.',
+      keywords: [
+        'nelyginiai puslapiai',
+        'lyginiai puslapiai',
+        'pdf nelyginiai ir lyginiai',
+        'dvipusis spausdinimas',
+        'atskirti lyginius puslapius',
+      ],
+    },
+    'bates-numbering-pdf': {
+      name: 'PDF Bates numeracija',
+      summary: 'Uždėkite nuoseklius dokumentų numerius, pavyzdžiui DOC-000123, ant kiekvieno puslapio.',
+      keywords: [
+        'bates numeravimas',
+        'dokumentų numeracija',
+        'pdf dokumento numeris',
+        'teisinė numeracija',
+        'įrodymų numeriai',
+      ],
+    },
+    'image-to-pdf': {
+      name: 'Vaizdai į PDF',
+      summary: 'Sujunkite JPG, PNG ir WebP paveikslėlius į vieną PDF.',
+      keywords: [
+        'nuotraukos į pdf',
+        'paveikslėlis į pdf',
+        'konvertuoti vaizdą į pdf',
+        'vaizdai į pdf',
+        'kelios nuotraukos į vieną pdf',
+      ],
+    },
+    'jpg-to-pdf': {
+      name: 'JPG į PDF',
+      summary: 'Paverskite JPG nuotraukas į PDF, pasirinkdami puslapio dydį ir paraštes.',
+      keywords: ['jpeg į pdf', 'nuotrauka į pdf', 'konvertuoti jpg į pdf', 'jpg i pdf'],
+    },
+    'png-to-pdf': {
+      name: 'PNG į PDF',
+      summary: 'Paverskite PNG paveikslėlius į PDF, pasirinkdami puslapio dydį ir paraštes.',
+      keywords: ['ekrano nuotrauka į pdf', 'konvertuoti png į pdf', 'png i pdf', 'paveikslėlis į pdf'],
+    },
+    'pdf-to-jpg': {
+      name: 'PDF į JPG',
+      summary: 'Išsaugokite kiekvieną PDF puslapį kaip JPG paveikslėlį ZIP archyve.',
+      keywords: ['pdf į jpeg', 'pdf į paveikslėlį', 'pdf į nuotrauką', 'konvertuoti pdf į jpg', 'pdf i jpg'],
+    },
+    'pdf-to-png': {
+      name: 'PDF į PNG',
+      summary: 'Išsaugokite kiekvieną PDF puslapį kaip ryškų PNG paveikslėlį ZIP archyve.',
+      keywords: ['pdf į paveikslėlį', 'pdf ekrano nuotrauka', 'konvertuoti pdf į png', 'pdf i png'],
+    },
+    'pdf-to-webp': {
+      name: 'PDF į WebP',
+      summary: 'Išsaugokite kiekvieną PDF puslapį kaip mažą WebP paveikslėlį ZIP archyve.',
+      keywords: ['pdf į paveikslėlį', 'pdf į nuotrauką', 'konvertuoti pdf į webp', 'pdf i webp'],
+    },
+    'unlock-pdf': {
+      name: 'Atrakinti PDF',
+      summary: 'Pašalinkite PDF slaptažodį arba spausdinimo ir kopijavimo apribojimus.',
+      keywords: [
+        'pašalinti pdf slaptažodį',
+        'atrakinti pdf failą',
+        'pdf iššifravimas',
+        'pašalinti pdf apribojimus',
+        'atidaryti apsaugotą pdf',
+      ],
+    },
+    'protect-pdf': {
+      name: 'Apsaugoti PDF',
+      summary: 'Užrakinkite PDF slaptažodžiu su AES-256 šifravimu.',
+      keywords: [
+        'pdf slaptažodis',
+        'užšifruoti pdf',
+        'užrakinti pdf',
+        'pridėti slaptažodį prie pdf',
+        'apsaugoti pdf slaptažodžiu',
+      ],
+    },
+    'compress-pdf': {
+      name: 'Suspausti PDF',
+      summary: 'Sumažinkite PDF dydį: be nuostolių, stipriau suspaudžiant nuotraukas arba iki dydžio.',
+      keywords: [
+        'sumažinti pdf dydį',
+        'pdf suspaudimas',
+        'mažesnis pdf',
+        'optimizuoti pdf',
+        'pdf el. paštui',
+      ],
+    },
+    'compress-pdf-to-1mb': {
+      name: 'Suspausti PDF iki 1 MB',
+      summary: 'Sumažinkite PDF, kad jis tilptų iki 1 MB, formoms ir įkėlimui.',
+      keywords: ['pdf iki 1 mb', 'sumažinti pdf iki 1 mb', 'pdf įkėlimo riba', 'pdf dydis el. paštui'],
+    },
+    'compress-pdf-to-200kb': {
+      name: 'Suspausti PDF iki 200 KB',
+      summary: 'Sumažinkite PDF, kad jis tilptų iki 200 KB, kai įkėlimo riba griežta.',
+      keywords: ['pdf iki 200 kb', 'sumažinti pdf iki 200 kb', 'pdf paraiškai', 'pdf įkėlimo riba'],
+    },
+    'pdf-to-text': {
+      name: 'PDF į tekstą',
+      summary: 'Nukopijuokite pažymimą PDF tekstą, puslapis po puslapio.',
+      keywords: [
+        'išgauti tekstą iš pdf',
+        'pdf į txt',
+        'kopijuoti pdf tekstą',
+        'skaityti pdf',
+        'pdf i teksta',
+      ],
+    },
+    'sign-pdf': {
+      name: 'Pasirašyti PDF',
+      summary: 'Nupieškite arba įkelkite parašą ir uždėkite jį ant PDF puslapio.',
+      keywords: [
+        'pdf parašas',
+        'elektroninis parašas',
+        'pridėti parašą į pdf',
+        'pasirašyti dokumentą',
+        'pasirašyti pdf internetu',
+      ],
+    },
+    'edit-pdf-metadata': {
+      name: 'Redaguoti PDF metaduomenis',
+      summary: 'Peržiūrėkite ir pakeiskite PDF pavadinimą, autorių ir temą.',
+      keywords: [
+        'pdf savybės',
+        'pdf autorius',
+        'pdf pavadinimas',
+        'dokumento informacija',
+        'keisti pdf metaduomenis',
+      ],
+    },
+    'remove-pdf-metadata': {
+      name: 'Pašalinti PDF metaduomenis',
+      summary: 'Prieš dalindamiesi ištrinkite iš PDF autorių, programą ir datas.',
+      keywords: [
+        'išvalyti metaduomenis',
+        'pašalinti pdf autorių',
+        'anonimizuoti pdf',
+        'pdf privatumas',
+        'pdf metaduomenų valymas',
+      ],
+    },
+    'pdf-page-counter': {
+      name: 'PDF puslapių skaičius',
+      summary: 'Suskaičiuokite PDF puslapius ir sužinokite puslapio dydį.',
+      keywords: ['kiek puslapių pdf', 'pdf puslapių skaičius', 'pdf dydis', 'pdf informacija'],
+    },
+    'pdf-to-word': {
+      name: 'PDF į Word',
+      summary: 'Paverskite PDF redaguojamu Word dokumentu (tekstas ir paprastas išdėstymas).',
+      keywords: ['pdf į docx', 'konvertuoti pdf į word', 'pdf į doc', 'redaguojamas pdf', 'pdf i word'],
+    },
+    'word-to-pdf': {
+      name: 'Word į PDF',
+      summary: 'Paverskite Word dokumentą PDF su antraštėmis, sąrašais, lentelėmis ir paveikslėliais.',
+      keywords: [
+        'docx į pdf',
+        'doc į pdf',
+        'konvertuoti word į pdf',
+        'word dokumentas į pdf',
+        'išsaugoti word kaip pdf',
+      ],
+    },
+    'document-scanner': {
+      name: 'Dokumentų skaitytuvas',
+      summary: 'Nuskaitykite popierių kamera: ištiesinkite puslapius, sutvarkykite, išsaugokite PDF.',
+      keywords: [
+        'nuskaityti dokumentą',
+        'skaitytuvas telefonu',
+        'nuskaityti į pdf',
+        'nuotrauka į pdf',
+        'nuskaityti čekį',
+        'kamera skaitytuvas',
+      ],
+    },
+    'ocr-pdf': {
+      name: 'PDF OCR',
+      summary: 'Padarykite nuskaitytą PDF tinkamą paieškai ir kopijavimui. Atpažįsta 17 kalbų.',
+      keywords: [
+        'ieškomas pdf',
+        'nuskaitytas pdf',
+        'teksto atpažinimas',
+        'ocr pdf',
+        'pdf į tekstą ocr',
+        'kopijuoti tekstą iš nuskaityto pdf',
+      ],
+    },
+    'pdf-editor': {
+      name: 'PDF redaktorius',
+      summary: 'Redaguokite PDF žodžius, žymėkite, pasirašykite, užjuodinkite ir pertvarkykite puslapius.',
+      keywords: [
+        'redaguoti pdf',
+        'redaguoti pdf tekstą',
+        'pdf anotacijos',
+        'piešti ant pdf',
+        'pridėti tekstą į pdf',
+        'užjuodinti pdf',
+      ],
+    },
+    'crop-pdf': {
+      name: 'Apkarpyti PDF',
+      summary: 'Apkirpkite PDF puslapių paraštes.',
+      keywords: ['pdf apkarpymas', 'apkirpti pdf paraštes', 'sumažinti pdf paraštes', 'pdf puslapio dydis'],
+    },
+    'redact-pdf': {
+      name: 'Užjuodinti PDF',
+      summary: 'Visam laikui užjuodinkite privatų tekstą ir sritis PDF faile.',
+      keywords: [
+        'užtamsinti tekstą pdf',
+        'paslėpti tekstą pdf',
+        'cenzūruoti pdf',
+        'pašalinti tekstą iš pdf',
+        'pdf redagavimas privatumui',
+      ],
+    },
+    'compare-pdfs': {
+      name: 'Palyginti PDF',
+      summary: 'Pamatykite žodžių ir puslapių skirtumus tarp dviejų PDF versijų.',
+      keywords: ['pdf palyginimas', 'pdf skirtumai', 'palyginti du pdf', 'pdf pakeitimai', 'pdf diff'],
+    },
+    // Image
+    'image-converter': {
+      name: 'Vaizdų keitiklis',
+      summary: 'Konvertuokite tarp JPG, PNG, WebP, AVIF, BMP ir ICO. Nieko neįkeliama į serverį.',
+      keywords: ['konvertuoti vaizdą', 'pakeisti formatą', 'nuotraukų keitiklis', 'jpeg', 'png', 'webp'],
+    },
+    'heic-to-jpg': {
+      name: 'HEIC į JPG',
+      summary: 'Paverskite iPhone HEIC nuotraukas į JPG, kurios atsidaro bet kur.',
+      keywords: ['heic į jpeg', 'iphone nuotrauka', 'heif', 'konvertuoti heic', 'heic i jpg'],
+    },
+    'heic-to-png': {
+      name: 'HEIC į PNG',
+      summary: 'Paverskite iPhone HEIC nuotraukas į PNG be kokybės nuostolių.',
+      keywords: ['heif į png', 'iphone nuotrauka', 'konvertuoti heic į png', 'heic i png'],
+    },
+    'png-to-jpg': {
+      name: 'PNG į JPG',
+      summary: 'Paverskite PNG į mažesnį JPG, o skaidrumui pasirinkite foną.',
+      keywords: ['png į jpeg', 'konvertuoti png į jpg', 'png i jpg'],
+    },
+    'jpg-to-png': {
+      name: 'JPG į PNG',
+      summary: 'Paverskite JPG nuotraukas į PNG be kokybės nuostolių.',
+      keywords: ['jpeg į png', 'konvertuoti jpg į png', 'jpg i png'],
+    },
+    'webp-to-jpg': {
+      name: 'WebP į JPG',
+      summary: 'Paverskite WebP vaizdus į JPG, kuris veikia visose programose.',
+      keywords: ['webp į jpeg', 'konvertuoti webp į jpg', 'webp i jpg'],
+    },
+    'webp-to-png': {
+      name: 'WebP į PNG',
+      summary: 'Paverskite WebP vaizdus į PNG ir išsaugokite skaidrumą.',
+      keywords: ['konvertuoti webp į png', 'webp i png', 'webp skaidrumas'],
+    },
+    'png-to-webp': {
+      name: 'PNG į WebP',
+      summary: 'Gerokai sumažinkite PNG failus paversdami juos WebP, skaidrumas išlieka.',
+      keywords: ['konvertuoti png į webp', 'mažesnis png', 'png i webp'],
+    },
+    'jpg-to-webp': {
+      name: 'JPG į WebP',
+      summary: 'Paverskite JPG nuotraukas į mažesnius WebP failus.',
+      keywords: ['jpeg į webp', 'konvertuoti jpg į webp', 'jpg i webp'],
+    },
+    'avif-to-jpg': {
+      name: 'AVIF į JPG',
+      summary: 'Paverskite AVIF vaizdus į JPG, kuris atsidaro bet kur.',
+      keywords: ['avif į jpeg', 'konvertuoti avif į jpg', 'avif i jpg'],
+    },
+    'avif-to-png': {
+      name: 'AVIF į PNG',
+      summary: 'Paverskite AVIF vaizdus į PNG.',
+      keywords: ['konvertuoti avif į png', 'avif i png', 'avif keitiklis'],
+    },
+    'jpg-to-avif': {
+      name: 'JPG į AVIF',
+      summary: 'Sumažinkite nuotraukas su AVIF, mažiausiu interneto vaizdų formatu.',
+      keywords: ['png į avif', 'konvertuoti į avif', 'jpg i avif'],
+    },
+    'gif-to-png': {
+      name: 'GIF į PNG',
+      summary: 'Išsaugokite pirmą GIF kadrą kaip PNG.',
+      keywords: ['gif į jpg', 'gif kadras', 'konvertuoti gif į png', 'gif i png'],
+    },
+    'bmp-to-png': {
+      name: 'BMP į PNG',
+      summary: 'Paverskite senus BMP vaizdus į kompaktišką PNG.',
+      keywords: ['bmp į jpg', 'bitmap', 'konvertuoti bmp į png', 'bmp i png'],
+    },
+    'image-to-bmp': {
+      name: 'Vaizdas į BMP',
+      summary: 'Paverskite bet kokį paveikslėlį į 24 bitų BMP failą.',
+      keywords: ['png į bmp', 'jpg į bmp', 'konvertuoti į bmp', 'jpg i bmp'],
+    },
+    'image-to-ico': {
+      name: 'Vaizdas į ICO',
+      summary: 'Sukurkite Windows ar naršyklės piktogramą (ICO) iš bet kokio paveikslėlio.',
+      keywords: ['png į ico', 'jpg į ico', 'ikonų kūrėjas', 'piktograma ico', 'png i ico'],
+    },
+    'compress-image': {
+      name: 'Suspausti vaizdą',
+      summary: 'Sumažinkite JPG, PNG, WebP ir AVIF failus ir pamatykite dydį prieš ir po.',
+      keywords: [
+        'vaizdų suspaudimas',
+        'sumažinti vaizdo dydį',
+        'optimizuoti vaizdą',
+        'nuotraukų suspaudimas',
+        'suspausti nuotrauką',
+      ],
+    },
+    'batch-compress-images': {
+      name: 'Suspausti kelis vaizdus',
+      summary: 'Sumažinkite daug nuotraukų iš karto ir atsisiųskite jas kartu ZIP archyve.',
+      keywords: [
+        'suspausti kelis vaizdus',
+        'masinis vaizdų suspaudimas',
+        'suspausti nuotraukas iš karto',
+        'kelių nuotraukų suspaudimas',
+      ],
+    },
+    'compress-jpg': {
+      name: 'Suspausti JPG',
+      summary: 'Sumažinkite JPG nuotraukas su MozJPEG ir išlaikykite ryškumą.',
+      keywords: ['suspausti jpeg', 'sumažinti jpg dydį', 'jpg suspaudimas', 'nuotraukos dydžio mažinimas'],
+    },
+    'compress-png': {
+      name: 'Suspausti PNG',
+      summary: 'PNG optimizavimas be nuostolių: mažesni failai, tie patys pikseliai.',
+      keywords: ['sumažinti png dydį', 'optimizuoti png', 'png suspaudimas', 'suspausti png nemokamai'],
+    },
+    'compress-webp': {
+      name: 'Suspausti WebP',
+      summary: 'Sumažinkite WebP vaizdus ir palyginkite dydį.',
+      keywords: ['sumažinti webp dydį', 'webp suspaudimas', 'optimizuoti webp'],
+    },
+    'compress-image-to-100kb': {
+      name: 'Suspausti vaizdą iki 100 KB',
+      summary: 'Sumažinkite paveikslėlį iki 100 KB su geriausia kokybe, kuri dar tilpsta.',
+      keywords: [
+        'vaizdas iki 100 kb',
+        'sumažinti nuotrauką iki 100 kb',
+        'nuotrauka iki 100kb',
+        'sumažinti kb',
+      ],
+    },
+    'compress-image-to-200kb': {
+      name: 'Suspausti vaizdą iki 200 KB',
+      summary: 'Sumažinkite paveikslėlį iki 200 KB su geriausia kokybe, kuri dar tilpsta.',
+      keywords: [
+        'vaizdas iki 200 kb',
+        'sumažinti nuotrauką iki 200 kb',
+        'nuotrauka iki 200kb',
+        'sumažinti kb',
+      ],
+    },
+    'resize-image': {
+      name: 'Keisti vaizdo dydį',
+      summary: 'Keiskite nuotraukų dydį pikseliais, procentais ar pagal šabloną, vieną ar daug iš karto.',
+      keywords: [
+        'vaizdo dydžio keitimas',
+        'pakeisti nuotraukos dydį',
+        'sumažinti paveikslėlį',
+        'keisti nuotraukos matmenis',
+        'pikseliai',
+      ],
+    },
+    'batch-resize-images': {
+      name: 'Keisti kelių vaizdų dydį',
+      summary: 'Pakeiskite daugelio nuotraukų dydį iš karto ir atsisiųskite jas ZIP archyve.',
+      keywords: [
+        'masinis dydžio keitimas',
+        'pakeisti kelių nuotraukų dydį',
+        'keisti nuotraukų dydį iš karto',
+        'masinis vaizdų dydžio keitimas',
+      ],
+    },
+    'watermark-image': {
+      name: 'Vaizdo vandens ženklas',
+      summary: 'Pridėkite tekstą ar logotipą ant nuotraukų kampe arba kartojamą, su skaidrumu.',
+      keywords: [
+        'vandens ženklas nuotraukai',
+        'pridėti vandens ženklą',
+        'tekstas ant nuotraukos',
+        'logotipas ant nuotraukos',
+        'antspaudas',
+      ],
+    },
+    'social-image-resizer': {
+      name: 'Vaizdų dydis socialiniams tinklams',
+      summary: 'Vienu paspaudimu pritaikykite dydį Instagram, Story, YouTube, X ir LinkedIn.',
+      keywords: [
+        'instagram dydis',
+        'youtube miniatiūros dydis',
+        'story dydis',
+        'og vaizdo dydis',
+        'socialinių tinklų nuotraukos',
+      ],
+    },
+    'crop-image': {
+      name: 'Apkarpyti vaizdą',
+      summary: 'Apkarpykite paveikslėlį pagal bet kokią sritį ar santykį, pavyzdžiui 1:1, 4:5 ar 16:9.',
+      keywords: ['nuotraukos apkarpymas', 'apkirpti nuotrauką', 'vaizdo apkirpimas', 'kraštinių santykis'],
+    },
+    'passport-photo-maker': {
+      name: 'Pasų nuotraukų kūrėjas',
+      summary: 'Apkarpykite nuotrauką pagal paso ir vizos dydžius, paruoštą spausdinti.',
+      keywords: [
+        'paso nuotraukos dydis',
+        'nuotrauka dokumentams',
+        'vizos nuotrauka',
+        'nuotrauka pasui',
+        'asmens dokumento nuotrauka',
+      ],
+    },
+    'rotate-image': {
+      name: 'Pasukti vaizdą',
+      summary: 'Pasukite paveikslėlį 90 laipsnių arba bet kokiu kampu.',
+      keywords: [
+        'pasukti nuotrauką',
+        'pasukti paveikslėlį',
+        'nuotraukos pasukimas',
+        'pasukti vaizdą 90 laipsnių',
+      ],
+    },
+    'flip-image': {
+      name: 'Apversti vaizdą',
+      summary: 'Atspindėkite paveikslėlį horizontaliai arba vertikaliai.',
+      keywords: ['atspindėti vaizdą', 'apversti nuotrauką', 'veidrodinis vaizdas'],
+    },
+    'exif-remover': {
+      name: 'EXIF šalinimas',
+      summary: 'Pašalinkite vietą, kamerą ir kitus paslėptus duomenis iš nuotraukų, jų neperkodavę.',
+      keywords: [
+        'pašalinti metaduomenis',
+        'pašalinti exif',
+        'pašalinti gps iš nuotraukos',
+        'pašalinti vietą',
+        'nuotraukų privatumas',
+      ],
+    },
+    'exif-viewer': {
+      name: 'EXIF peržiūra',
+      summary: 'Pamatykite kamerą, datą, nustatymus ir GPS vietą, paslėptus nuotraukoje.',
+      keywords: [
+        'nuotraukos metaduomenys',
+        'vaizdo metaduomenys',
+        'exif duomenys',
+        'nuotraukos gps vieta',
+        'kur daryta nuotrauka',
+      ],
+    },
+    'svg-to-png': {
+      name: 'SVG į PNG',
+      summary: 'Paverskite SVG į PNG bet kokio dydžio ir su skaidrumu.',
+      keywords: ['konvertuoti svg', 'svg į paveikslėlį', 'svg rastras', 'svg i png'],
+    },
+    'svg-to-jpg': {
+      name: 'SVG į JPG',
+      summary: 'Paverskite SVG į JPG bet kokio dydžio.',
+      keywords: ['svg į jpeg', 'konvertuoti svg į jpg', 'svg i jpg'],
+    },
+    'favicon-generator': {
+      name: 'Favicon generatorius',
+      summary: 'Sukurkite visą favicon rinkinį iš vieno paveikslėlio: ICO, PNG, manifestą ir HTML.',
+      keywords: [
+        'favicon kūrimas',
+        'png į favicon',
+        'apple touch icon',
+        'svetainės piktograma',
+        'favicon.ico',
+      ],
+    },
+    'remove-background': {
+      name: 'Fono šalinimas',
+      summary: 'Pašalinkite foną dirbtiniu intelektu įrenginyje: skaidrus PNG, spalva ar suliejimas.',
+      keywords: [
+        'pašalinti foną',
+        'skaidrus fonas',
+        'iškirpti objektą',
+        'fono trintukas',
+        'pakeisti foną',
+        'suliedinti foną',
+      ],
+    },
+    'image-to-text': {
+      name: 'Vaizdas į tekstą (OCR)',
+      summary: 'Nukopijuokite tekstą iš nuotraukų ir ekrano nuotraukų 17 kalbų, jūsų įrenginyje.',
+      keywords: [
+        'ocr',
+        'nuskaityti tekstą',
+        'nuotrauka į tekstą',
+        'ekrano nuotrauka į tekstą',
+        'teksto atpažinimas',
+        'išgauti tekstą iš paveikslėlio',
+      ],
+    },
+    'image-upscaler': {
+      name: 'Vaizdo didinimas',
+      summary: 'Padidinkite paveikslėlius 2 ar 4 kartus dirbtiniu intelektu savo įrenginyje.',
+      keywords: [
+        'padidinti vaizdą',
+        'pagerinti nuotrauką',
+        'dirbtinio intelekto didinimas',
+        'padidinti nuotrauką',
+      ],
+    },
+    // Video & Audio
+    'video-converter': {
+      name: 'Vaizdo įrašų keitiklis',
+      summary: 'Konvertuokite vaizdo įrašą į MP4, WebM, MOV ar MKV naršyklėje. Nieko neįkeliama.',
+      keywords: [
+        'konvertuoti vaizdo įrašą',
+        'keisti vaizdo formatą',
+        'video keitiklis',
+        'mp4',
+        'webm',
+        'mov',
+      ],
+    },
+    'mov-to-mp4': {
+      name: 'MOV į MP4',
+      summary: 'Paverskite iPhone ir QuickTime MOV vaizdo įrašus į MP4, kuris groja visur.',
+      keywords: ['konvertuoti mov', 'iphone vaizdo įrašas į mp4', 'quicktime į mp4', 'mov i mp4'],
+    },
+    'mp4-to-webm': {
+      name: 'MP4 į WebM',
+      summary: 'Konvertuokite MP4 į WebM, mažą vaizdo formatą, sukurtą svetainėms.',
+      keywords: ['konvertuoti mp4 į webm', 'webm keitiklis', 'mp4 i webm'],
+    },
+    'webm-to-mp4': {
+      name: 'WebM į MP4',
+      summary: 'Paverskite WebM vaizdo įrašus ir ekrano įrašus į MP4 bet kuriam grotuvui.',
+      keywords: ['konvertuoti webm', 'webm į mp4 keitiklis', 'webm i mp4'],
+    },
+    'mkv-to-mp4': {
+      name: 'MKV į MP4',
+      summary: 'Konvertuokite MKV vaizdo įrašus į MP4, kad juos atkurtų telefonai ir televizoriai.',
+      keywords: ['konvertuoti mkv', 'matroska į mp4', 'mkv i mp4'],
+    },
+    'mute-video': {
+      name: 'Nutildyti vaizdo įrašą',
+      summary: 'Pašalinkite garsą iš vaizdo įrašo, vaizdas lieka nepakeistas.',
+      keywords: [
+        'pašalinti garsą iš vaizdo įrašo',
+        'vaizdo įrašas be garso',
+        'išjungti garsą',
+        'nutildyti video',
+      ],
+    },
+    'extract-audio': {
+      name: 'Išskirti garsą iš vaizdo įrašo',
+      summary: 'Išsaugokite vaizdo įrašo garsą kaip M4A, WAV ar OGG.',
+      keywords: [
+        'vaizdo įrašas į garsą',
+        'išgauti garsą',
+        'mp4 į mp3',
+        'garsas iš vaizdo įrašo',
+        'video į garsą',
+      ],
+    },
+    'mp4-to-wav': {
+      name: 'MP4 į WAV',
+      summary: 'Išsaugokite MP4 vaizdo įrašo garsą kaip nesuspaustą WAV failą.',
+      keywords: ['vaizdo įrašas į wav', 'išgauti wav', 'mov į wav', 'mp4 i wav'],
+    },
+    'audio-converter': {
+      name: 'Garso keitiklis',
+      summary: 'Konvertuokite garsą tarp M4A, WAV, OGG ir WebM audio formatų.',
+      keywords: ['konvertuoti garsą', 'garso formato keitimas', 'wav keitiklis', 'garso failų keitiklis'],
+    },
+    'm4a-to-wav': {
+      name: 'M4A į WAV',
+      summary: 'Konvertuokite M4A ir AAC garsą į WAV redagavimui.',
+      keywords: ['konvertuoti m4a', 'aac į wav', 'm4a i wav'],
+    },
+    'wav-to-m4a': {
+      name: 'WAV į M4A',
+      summary: 'Sumažinkite WAV įrašus į mažus M4A failus.',
+      keywords: ['konvertuoti wav', 'suspausti wav', 'wav į aac', 'wav i m4a'],
+    },
+    'rotate-video': {
+      name: 'Pasukti vaizdo įrašą',
+      summary: 'Pasukite vaizdo įrašą 90, 180 ar 270 laipsnių arba apverskite jį naršyklėje.',
+      keywords: [
+        'pasukti mp4',
+        'apversti vaizdo įrašą',
+        'ištaisyti šoninį vaizdo įrašą',
+        'atspindėti vaizdo įrašą',
+        'pasukti video',
+      ],
+    },
+    'crop-video': {
+      name: 'Apkarpyti vaizdo įrašą',
+      summary: 'Apkarpykite vaizdo įrašą į kvadratą, vertikalų 9:16, 16:9 ar 4:5 socialiniams įrašams.',
+      keywords: [
+        'video apkarpymas',
+        'kvadratinis vaizdo įrašas',
+        'apkarpyti vaizdo įrašą instagramui',
+        'vertikalus vaizdo įrašas',
+        '9:16',
+      ],
+    },
+    'resize-video': {
+      name: 'Keisti vaizdo įrašo dydį',
+      summary: 'Sumažinkite vaizdo įrašą iki 1080p, 720p ar 480p, kad failas būtų mažesnis.',
+      keywords: [
+        'keisti vaizdo raišką',
+        'vaizdo įrašo dydžio keitimas',
+        'sumažinti vaizdo raišką',
+        '720p',
+        '1080p',
+      ],
+    },
+    'change-video-speed': {
+      name: 'Keisti vaizdo įrašo greitį',
+      summary: 'Pagreitinkite arba sulėtinkite vaizdo įrašą nuo pusės greičio iki 4 kartų.',
+      keywords: [
+        'pagreitinti vaizdo įrašą',
+        'sulėtinti vaizdo įrašą',
+        'vaizdo greičio keitimas',
+        'lėtas judesys',
+        'pagreitintas video',
+      ],
+    },
+    'normalize-audio': {
+      name: 'Normalizuoti garsą',
+      summary: 'Išlyginkite garso ar vaizdo įrašo garsumą, kad smailė būtų ties viršutine riba.',
+      keywords: ['garso normalizavimas', 'padaryti garsą garsesnį', 'garsumas', 'smailės normalizavimas'],
+    },
+    'change-audio-volume': {
+      name: 'Keisti garso stiprumą',
+      summary: 'Padarykite garsą ar vaizdo įrašą garsesnį arba tylesnį, nuo tylos iki 300 %.',
+      keywords: [
+        'padidinti garsą',
+        'garso stiprinimas',
+        'padaryti vaizdo įrašą garsesnį',
+        'sumažinti garsą',
+        'garso stiprumas',
+      ],
+    },
+    'stereo-to-mono': {
+      name: 'Stereo į mono',
+      summary: 'Sumaišykite stereo garsą į vieną kanalą.',
+      keywords: ['konvertuoti stereo į mono', 'mono garsas', 'sujungti kanalus', 'stereo i mono'],
+    },
+    'compress-video': {
+      name: 'Suspausti vaizdo įrašą',
+      summary: 'Gerokai sumažinkite vaizdo įrašą su kokybės šablonu tiesiog naršyklėje.',
+      keywords: [
+        'vaizdo įrašų suspaudimas',
+        'sumažinti vaizdo įrašo dydį',
+        'suspausti video',
+        'mažesnis vaizdo įrašas',
+      ],
+    },
+    'compress-video-to-size': {
+      name: 'Suspausti vaizdo įrašą iki dydžio',
+      summary: 'Pasirinkite failo dydį, pavyzdžiui 25 MB, ir sumažinsime vaizdo įrašą, kad tilptų.',
+      keywords: [
+        'vaizdo įrašas iki tikslaus dydžio',
+        'sumažinti vaizdo įrašą iki mb',
+        'norimo dydžio vaizdo įrašas',
+      ],
+    },
+    'compress-video-to-10mb': {
+      name: 'Suspausti vaizdo įrašą iki 10 MB',
+      summary: 'Sumažinkite vaizdo įrašą iki 10 MB, kad jį būtų galima siųsti pokalbiuose ir forumuose.',
+      keywords: ['vaizdo įrašas iki 10 mb', 'discord vaizdo įrašo dydis', 'sumažinti vaizdo įrašą iki 10 mb'],
+    },
+    'compress-video-to-25mb': {
+      name: 'Suspausti vaizdo įrašą iki 25 MB',
+      summary: 'Sumažinkite vaizdo įrašą iki 25 MB, kad jis tilptų į el. laišką.',
+      keywords: [
+        'vaizdo įrašas iki 25 mb',
+        'vaizdo įrašas el. paštu',
+        'gmail vaizdo įrašas',
+        'sumažinti vaizdo įrašą iki 25 mb',
+      ],
+    },
+    'trim-video': {
+      name: 'Karpyti vaizdo įrašą',
+      summary: 'Nukirpkite vaizdo įrašo pradžią ir pabaigą, jei įmanoma, be kokybės nuostolių.',
+      keywords: [
+        'vaizdo įrašo karpymas',
+        'video karpyklė',
+        'nukirpti vaizdo įrašą',
+        'iškirpti vaizdo įrašo dalį',
+        'sutrumpinti vaizdo įrašą',
+      ],
+    },
+    'video-to-gif': {
+      name: 'Vaizdo įrašas į GIF',
+      summary: 'Paverskite klipą į animuotą GIF. Pasirinkite pradžią, trukmę, greitį ir dydį.',
+      keywords: [
+        'gif kūrimas',
+        'konvertuoti vaizdo įrašą į gif',
+        'sukurti gif',
+        'klipas į gif',
+        'video i gif',
+      ],
+    },
+    'mp4-to-gif': {
+      name: 'MP4 į GIF',
+      summary: 'Konvertuokite MP4 vaizdo įrašą į animuotą GIF naršyklėje.',
+      keywords: ['konvertuoti mp4 į gif', 'mp4 gif kūrimas', 'mp4 i gif'],
+    },
+    'mov-to-gif': {
+      name: 'MOV į GIF',
+      summary: 'Paverskite iPhone MOV klipą į animuotą GIF.',
+      keywords: ['konvertuoti mov į gif', 'iphone vaizdo įrašas į gif', 'mov i gif'],
+    },
+    'webm-to-gif': {
+      name: 'WebM į GIF',
+      summary: 'Paverskite WebM vaizdo įrašą ar ekrano įrašą į animuotą GIF.',
+      keywords: ['konvertuoti webm į gif', 'webm i gif', 'ekrano įrašas į gif'],
+    },
+    'video-to-images': {
+      name: 'Vaizdo įrašas į paveikslėlius',
+      summary: 'Išsaugokite kadrus kaip PNG, JPG ar WebP: vieną, kelis ar kas kelias sekundes.',
+      keywords: [
+        'išgauti kadrus',
+        'vaizdo įrašo kadrai',
+        'video į jpg',
+        'vaizdo įrašo ekrano nuotrauka',
+        'video į png',
+      ],
+    },
+    'audio-trimmer': {
+      name: 'Garso karpyklė',
+      summary: 'Karpykite garsą pagal bangos formą, pridėkite įsiliejimą ir išsiliejimą. Nieko neįkeliama.',
+      keywords: [
+        'garso karpymas',
+        'karpyti garsą',
+        'mp3 karpyklė',
+        'skambučio melodijos kūrimas',
+        'garso redaktorius',
+      ],
+    },
+    'audio-fade': {
+      name: 'Garso įsiliejimas ir išsiliejimas',
+      summary: 'Pridėkite garso įsiliejimą pradžioje ir išsiliejimą pabaigoje, padedant bangos formai.',
+      keywords: ['garso išsiliejimas', 'muzikos įsiliejimas', 'garso užtemdymas', 'fade in fade out'],
+    },
+    'speech-to-text': {
+      name: 'Kalba į tekstą',
+      summary: 'Paverskite paskaitas, balso žinutes ir vaizdo įrašus tekstu su laiko žymomis, įrenginyje.',
+      keywords: [
+        'transkribuoti garsą',
+        'garsas į tekstą',
+        'vaizdo įrašas į tekstą',
+        'paskaitos transkripcija',
+        'balsas į tekstą',
+        'subtitrai',
+      ],
+    },
+    'voice-recorder': {
+      name: 'Balso įrašymas',
+      summary: 'Įrašykite balsą mikrofonu ir atsisiųskite. Nieko neįkeliama į serverį.',
+      keywords: ['garso įrašymas', 'įrašyti garsą', 'mikrofono įrašymas internetu', 'diktofonas'],
+    },
+    'screen-recorder': {
+      name: 'Ekrano įrašymas',
+      summary: 'Įrašykite ekraną, langą ar skirtuką, jei norite, su garsu.',
+      keywords: [
+        'įrašyti ekraną',
+        'ekrano vaizdo įrašas',
+        'įrašyti naršyklės skirtuką',
+        'darbalaukio įrašymas',
+      ],
+    },
+    'webcam-recorder': {
+      name: 'Internetinės kameros įrašymas',
+      summary: 'Įrašykite vaizdo įrašą kamera ir mikrofonu ir atsisiųskite.',
+      keywords: ['kameros įrašymas', 'įrašyti internetinę kamerą', 'vaizdo įrašymas internetu'],
+    },
+    // Convert & Archive
+    'zip-files': {
+      name: 'Sukurti ZIP',
+      summary: 'Sudėkite failus ir aplankus į ZIP archyvą tiesiog naršyklėje.',
+      keywords: ['sukurti zip', 'zip kūrimas', 'suspausti failus', 'suarchyvuoti aplanką', 'zip archyvas'],
+    },
+    'unzip-files': {
+      name: 'Išarchyvuoti ZIP',
+      summary: 'Atidarykite ZIP, peržiūrėkite turinį ir išsaugokite tik reikalingus failus.',
+      keywords: [
+        'išpakuoti zip',
+        'atidaryti zip',
+        'zip peržiūra',
+        'išarchyvuoti internetu',
+        'zip atidarymas',
+      ],
+    },
+    'gzip-compress': {
+      name: 'Gzip suspaudimas',
+      summary: 'Suspauskite bet kokį failą į .gz naršyklės integruotu gzip.',
+      keywords: ['gzip internetu', 'gz suspaudimas', 'sukurti gz'],
+    },
+    'gunzip-file': {
+      name: 'Gunzip (atidaryti .gz)',
+      summary: 'Išpakuokite .gz failus naršyklėje.',
+      keywords: ['gz išpakavimas', 'atidaryti gz', 'ungzip', 'gz į failą'],
+    },
+    // Writing
+    'word-counter': {
+      name: 'Žodžių skaičiuoklė',
+      summary: 'Skaičiuokite žodžius, simbolius, sakinius ir skaitymo laiką rašydami.',
+      keywords: [
+        'žodžių skaičius',
+        'žodžių skaičiavimas',
+        'skaitymo laikas',
+        'pastraipų skaičiuoklė',
+        'sakinių skaičiuoklė',
+      ],
+    },
+    'character-counter': {
+      name: 'Simbolių skaičiuoklė',
+      summary: 'Skaičiuokite simbolius su tarpais ir be jų ir tikrinkite platformų ribas.',
+      keywords: [
+        'simbolių skaičius',
+        'raidžių skaičiuoklė',
+        'twitter riba',
+        'instagram aprašymo riba',
+        'sms ilgis',
+      ],
+    },
+    'readability-score': {
+      name: 'Skaitomumo įvertis',
+      summary: 'Flesch skaitomumo indeksas, klasės lygis ir neveikiamosios rūšies patarimai jūsų tekstui.',
+      keywords: ['flesch', 'flesch kincaid', 'teksto lygis', 'skaitymo lygis', 'gunning fog'],
+    },
+    'keyword-density-checker': {
+      name: 'Raktažodžių tankio tikrintuvas',
+      summary: 'Pamatykite, kurie žodžiai ir frazės tekste kartojasi dažniausiai ir kiek kartų.',
+      keywords: ['raktažodžių skaičiuoklė', 'žodžių dažnis', 'seo', 'frazių dažnis', 'raktažodžių tankis'],
+    },
+    'reading-time-calculator': {
+      name: 'Skaitymo laiko skaičiuoklė',
+      summary: 'Kiek laiko užtrunka perskaityti tekstą tyliai ir garsiai.',
+      keywords: ['kalbėjimo trukmė', 'skaitymo trukmė', 'kalbos ilgis', 'kiek laiko skaityti'],
+    },
+    'case-converter': {
+      name: 'Raidžių dydžio keitiklis',
+      summary: 'DIDŽIOSIOS, mažosios, Antraštės, Sakinio, camelCase, snake_case ir kiti vienoje vietoje.',
+      keywords: [
+        'didžiosios raidės',
+        'keisti raidžių dydį',
+        'teksto raidės',
+        'didžiosios ir mažosios raidės',
+        'didžiųjų raidžių keitimas',
+      ],
+    },
+    'uppercase-converter': {
+      name: 'Didžiųjų raidžių keitiklis',
+      summary: 'Paverskite bet kokį tekstą DIDŽIOSIOMIS RAIDĖMIS.',
+      keywords: ['į didžiąsias raides', 'didžiosios raidės', 'visos didžiosios', 'caps lock'],
+    },
+    'lowercase-converter': {
+      name: 'Mažųjų raidžių keitiklis',
+      summary: 'Paverskite bet kokį tekstą mažosiomis raidėmis.',
+      keywords: ['į mažąsias raides', 'mažosios raidės', 'visos mažosios', 'be didžiųjų raidžių'],
+    },
+    'title-case-converter': {
+      name: 'Antraštės raidžių keitiklis',
+      summary: 'Antraštės žodžius pradėkite didžiosiomis raidėmis, kaip reikalauja stiliaus gairės.',
+      keywords: [
+        'antraštės didžiosios raidės',
+        'didžiosios raidės antraštėje',
+        'antraštės formatas',
+        'title case',
+      ],
+    },
+    'sentence-case-converter': {
+      name: 'Sakinio raidžių keitiklis',
+      summary: 'Sutvarkykite tekstą, kad didžiąja raide prasidėtų tik kiekvieno sakinio pirmas žodis.',
+      keywords: ['pataisyti caps lock', 'didžioji raidė sakinio pradžioje', 'sakinių didžiosios raidės'],
+    },
+    'camel-case-converter': {
+      name: 'camelCase keitiklis',
+      summary: 'Paverskite žodžius ar identifikatorius į camelCase.',
+      keywords: ['camelcase', 'pascal case', 'kintamojo pavadinimas'],
+    },
+    'snake-case-converter': {
+      name: 'snake_case keitiklis',
+      summary: 'Paverskite žodžius ar identifikatorius į snake_case arba CONSTANT_CASE.',
+      keywords: ['snake_case', 'pabraukimas', 'constant case'],
+    },
+    'kebab-case-converter': {
+      name: 'kebab-case keitiklis',
+      summary: 'Paverskite žodžius ar identifikatorius į kebab-case.',
+      keywords: ['kebab-case', 'brūkšnelio formatas', 'dash case'],
+    },
+    'text-diff-checker': {
+      name: 'Tekstų palyginimas',
+      summary: 'Palyginkite du tekstus greta ir pamatykite kiekvieną pridėtą ir pašalintą eilutę.',
+      keywords: ['palyginti tekstą', 'skirtumai', 'diff', 'rasti skirtumus', 'palyginti dokumentus'],
+    },
+    'lorem-ipsum-generator': {
+      name: 'Lorem Ipsum generatorius',
+      summary: 'Sukurkite pavyzdines pastraipas, sakinius, žodžius ar sąrašus vienu paspaudimu.',
+      keywords: ['pavyzdinis tekstas', 'užpildomasis tekstas', 'tekstas maketui', 'lipsum', 'lorem ipsum'],
+    },
+    'markdown-editor': {
+      name: 'Markdown redaktorius',
+      summary: 'Rašykite markdown su gyva peržiūra ir nukopijuokite ar atsisiųskite švarų HTML.',
+      keywords: ['markdown peržiūra', 'md redaktorius', 'markdown internetu', 'gyva peržiūra'],
+    },
+    'markdown-to-html': {
+      name: 'Markdown į HTML',
+      summary: 'Paverskite markdown į saugų, švarų HTML, kurį galite įklijuoti bet kur.',
+      keywords: ['md į html', 'konvertuoti markdown', 'markdown i html'],
+    },
+    'markdown-toc-generator': {
+      name: 'Markdown turinys',
+      summary: 'Sukurkite turinį su nuorodomis iš markdown antraščių.',
+      keywords: ['toc', 'turinys', 'readme turinys', 'turinio generatorius'],
+    },
+    'citation-generator': {
+      name: 'Citavimo generatorius',
+      summary: 'Cituokite knygą, svetainę, straipsnį ar vaizdo įrašą APA, MLA, Chicago ar Harvard.',
+      keywords: ['bibliografija', 'literatūros sąrašas', 'cituoti', 'šaltinių sąrašas', 'citavimas'],
+    },
+    'apa-citation-generator': {
+      name: 'APA citavimo generatorius',
+      summary: 'Sukurkite APA 7 leidimo nuorodas ir citavimą tekste.',
+      keywords: ['apa 7', 'apa formatas', 'apa nuoroda', 'apa citavimas'],
+    },
+    'mla-citation-generator': {
+      name: 'MLA citavimo generatorius',
+      summary: 'Sukurkite MLA 9 leidimo šaltinių sąrašo įrašus ir citavimą tekste.',
+      keywords: ['mla 9', 'mla formatas', 'mla šaltiniai'],
+    },
+    'chicago-citation-generator': {
+      name: 'Chicago citavimo generatorius',
+      summary: 'Sukurkite Chicago 17 leidimo bibliografijos įrašus ir pastabas.',
+      keywords: ['chicago stilius', 'turabian', 'išnašos'],
+    },
+    'harvard-referencing-generator': {
+      name: 'Harvard nuorodų generatorius',
+      summary: 'Sukurkite Harvard stiliaus nuorodas ir citavimą tekste.',
+      keywords: ['harvard stilius', 'harvard nuoroda', 'harvard citavimas'],
+    },
+    'bibliography-manager': {
+      name: 'Bibliografijos tvarkyklė',
+      summary: 'Saugokite citatas savo įrenginyje, rūšiuokite jas ir eksportuokite BibTeX ar RIS.',
+      keywords: ['bibtex', 'ris', 'zotero importas', 'nuorodų tvarkyklė', 'literatūros tvarkyklė'],
+    },
+    'remove-duplicate-lines': {
+      name: 'Šalinti pasikartojančias eilutes',
+      summary: 'Ištrinkite pasikartojančias sąrašo eilutes ir palikite pirmąją iš kiekvienos.',
+      keywords: [
+        'pašalinti dublikatus',
+        'unikalios eilutės',
+        'pasikartojančios eilutės',
+        'dublikatų šalinimas',
+      ],
+    },
+    'sort-lines': {
+      name: 'Rūšiuoti eilutes',
+      summary: 'Rūšiuokite eilutes A–Z, pagal skaičių ar ilgį, didėjimo ar mažėjimo tvarka.',
+      keywords: ['abėcėlės tvarka', 'rūšiuoti sąrašą', 'išdėstyti eilutes', 'rūšiuoti pagal abėcėlę'],
+    },
+    'shuffle-lines': {
+      name: 'Maišyti eilutes',
+      summary: 'Sumaišykite sąrašo eilutes atsitiktine tvarka.',
+      keywords: ['sumaišyti sąrašą', 'atsitiktinė tvarka', 'maišyti eilutes'],
+    },
+    'reverse-lines': {
+      name: 'Apversti eilutes',
+      summary: 'Apverskite sąrašą taip, kad paskutinė eilutė būtų pirma.',
+      keywords: ['apversti sąrašą', 'atvirkštinė tvarka', 'eilučių apvertimas'],
+    },
+    'remove-empty-lines': {
+      name: 'Šalinti tuščias eilutes',
+      summary: 'Ištrinkite tuščias eilutes iš bet kokio teksto.',
+      keywords: ['pašalinti tuščias eilutes', 'ištrinti tuščias eilutes', 'tuščių eilučių šalinimas'],
+    },
+    'add-line-numbers': {
+      name: 'Pridėti eilučių numerius',
+      summary: 'Pridėkite numerį prieš kiekvieną teksto eilutę.',
+      keywords: ['sunumeruoti eilutes', 'numeruotas sąrašas', 'eilučių numeracija'],
+    },
+    'find-and-replace': {
+      name: 'Rasti ir pakeisti',
+      summary: 'Pakeiskite tekstą masiškai, pasirinktinai su reguliariosiomis išraiškomis.',
+      keywords: ['ieškoti ir pakeisti', 'masinis keitimas', 'regex keitimas', 'pakeisti tekstą'],
+    },
+    'text-cleaner': {
+      name: 'Teksto valymas',
+      summary: 'Pašalinkite papildomus tarpus, tuščias eilutes ir HTML žymes, pataisykite kabutes.',
+      keywords: [
+        'išvalyti tekstą',
+        'pašalinti papildomus tarpus',
+        'pašalinti html žymes',
+        'išmaniosios kabutės',
+        'tarpų šalinimas',
+      ],
+    },
+    'email-extractor': {
+      name: 'Išgauti el. pašto adresus',
+      summary: 'Išgaukite visus el. pašto adresus iš bet kokio teksto.',
+      keywords: ['išgauti el. paštus', 'rasti el. pašto adresus', 'el. pašto adresų paieška'],
+    },
+    'url-extractor': {
+      name: 'Išgauti URL',
+      summary: 'Išgaukite visas nuorodas iš bet kokio teksto.',
+      keywords: ['išgauti url', 'išgauti nuorodas', 'rasti nuorodas'],
+    },
+    'number-extractor': {
+      name: 'Išgauti skaičius',
+      summary: 'Išgaukite visus skaičius iš bet kokio teksto.',
+      keywords: ['išgauti skaičius', 'rasti skaičius', 'skaičių paieška'],
+    },
+    'hashtag-extractor': {
+      name: 'Išgauti grotažymes',
+      summary: 'Išgaukite visas grotažymes iš bet kokio teksto.',
+      keywords: ['išgauti grotažymes', 'rasti grotažymes', 'hashtag', 'grotažymių paieška'],
+    },
+    'phone-number-extractor': {
+      name: 'Išgauti telefono numerius',
+      summary: 'Išgaukite visus telefono numerius iš bet kokio teksto.',
+      keywords: ['išgauti telefono numerius', 'rasti telefono numerius', 'telefonų paieška'],
+    },
+    'fancy-text-generator': {
+      name: 'Stilingo teksto generatorius',
+      summary: 'Pakeiskite teksto stilių pusjuodžiu, rašytiniu, burbulų ir kitais Unicode šriftais.',
+      keywords: [
+        'gražūs šriftai',
+        'unicode tekstas',
+        'instagram šriftai',
+        'šriftų generatorius',
+        'stilingas tekstas',
+      ],
+    },
+    'bold-text-generator': {
+      name: 'Pusjuodžio teksto generatorius',
+      summary: 'Sukurkite pusjuodį tekstą, kurį galite įklijuoti į bet kokį aprašymą ar įrašą.',
+      keywords: ['pusjuodis šriftas', 'unicode pusjuodis', 'paryškintas tekstas', 'bold tekstas'],
+    },
+    'upside-down-text': {
+      name: 'Apverstas tekstas',
+      summary: 'Apverskite tekstą aukštyn kojom naudodami Unicode simbolius.',
+      keywords: ['apversti tekstą', 'tekstas aukštyn kojomis', 'atvirkštinis tekstas', 'apverstas tekstas'],
+    },
+    'strikethrough-text-generator': {
+      name: 'Perbraukto teksto generatorius',
+      summary: 'Perbraukite tekstą linija, kuri veikia bet kur.',
+      keywords: ['perbrauktas tekstas', 'perbraukti tekstą', 'užbraukti tekstą'],
+    },
+    'slug-generator': {
+      name: 'Slug generatorius',
+      summary: 'Paverskite pavadinimą švaria URL nuoroda.',
+      keywords: ['url slug', 'nuolatinė nuoroda', 'slugify', 'seo url', 'nuorodos pavadinimas'],
+    },
+    'number-to-words': {
+      name: 'Skaičius žodžiais',
+      summary: 'Užrašykite bet kokį skaičių angliškais žodžiais, su kelintiniais.',
+      keywords: [
+        'skaičius į tekstą',
+        'skaičius žodžiais angliškai',
+        'skaičių užrašymas',
+        'skaičiai angliškai',
+      ],
+    },
+    'amount-in-words': {
+      name: 'Suma žodžiais',
+      summary: 'Užrašykite pinigų sumą žodžiais čekiams ir sąskaitoms faktūroms.',
+      keywords: ['čekio suma', 'suma žodžiais', 'valiuta žodžiais', 'sumos užrašymas'],
+    },
+    'text-summarizer': {
+      name: 'Teksto santrauka',
+      summary: 'Išrinkite pagrindinius ilgo teksto sakinius, neprisijungus ir be dirbtinio intelekto.',
+      keywords: ['apibendrinti tekstą', 'santrauka', 'trumpinti tekstą', 'teksto santraukos kūrimas'],
+    },
+    'spell-checker': {
+      name: 'Rašybos ir gramatikos tikrinimas',
+      summary: 'Raskite rašybos ir paprastas gramatikos klaidas, tekstą niekur nesiųsdami.',
+      keywords: ['rašybos tikrinimas', 'gramatikos tikrinimas', 'taisyti klaidas', 'teksto korektūra'],
+    },
+    'text-to-handwriting': {
+      name: 'Tekstas į rašyseną',
+      summary: 'Paverskite surinktą tekstą ranka rašytais sąsiuvinio puslapiais ir išsaugokite kaip PDF.',
+      keywords: [
+        'rašysenos generatorius',
+        'tekstas į rašyseną',
+        'ranka rašytas tekstas',
+        'užduoties rašymas',
+        'sąsiuvinio lapas',
+      ],
+    },
+    // LaTeX
+    'latex-editor': {
+      name: 'LaTeX redaktorius',
+      summary: 'Rašykite LaTeX ir kompiliuokite tikrus PDF naršyklėje, nieko neįkeldami.',
+      keywords: [
+        'latex internetu',
+        'overleaf alternatyva',
+        'kompiliuoti latex',
+        'xelatex',
+        'pdflatex',
+        'tex redaktorius',
+      ],
+    },
+    'latex-equation-editor': {
+      name: 'LaTeX ir lygčių redaktorius',
+      summary: 'Rašykite lygtis su gyva peržiūra ir eksportuokite PNG ar SVG.',
+      keywords: ['katex', 'matematinė lygtis', 'latex peržiūra', 'lygčių redaktorius'],
+    },
+    // Study
+    'gpa-calculator': {
+      name: 'GPA skaičiuoklė',
+      summary: 'Apskaičiuokite semestro GPA pagal kreditus 4,0, 5,0 ar JK skalėje.',
+      keywords: ['pažymių vidurkis', 'vidurkio skaičiuoklė', 'semestro vidurkis', 'studijų vidurkis', 'gpa'],
+    },
+    'grade-calculator': {
+      name: 'Pažymio skaičiuoklė',
+      summary: 'Raskite kurso pažymį pagal svertines užduotis, testus ir egzaminus.',
+      keywords: ['svertinis pažymys', 'kurso pažymys', 'svertinis vidurkis', 'pažymio skaičiavimas'],
+    },
+    'final-grade-calculator': {
+      name: 'Egzamino pažymio skaičiuoklė',
+      summary: 'Sužinokite, kokio balo reikia per baigiamąjį egzaminą norimam pažymiui gauti.',
+      keywords: [
+        'egzamino skaičiuoklė',
+        'kiek reikia gauti egzamine',
+        'reikiamas egzamino balas',
+        'galutinio pažymio skaičiuoklė',
+      ],
+    },
+    'cumulative-gpa-calculator': {
+      name: 'Bendrojo GPA skaičiuoklė',
+      summary: 'Sujunkite ankstesnį GPA su šio semestro, kad gautumėte naują bendrąjį GPA.',
+      keywords: ['cgpa', 'bendras vidurkis', 'visas gpa', 'kaupiamasis vidurkis'],
+    },
+    'weighted-gpa-calculator': {
+      name: 'Svertinio GPA skaičiuoklė',
+      summary: 'Įskaičiuokite Honors ir AP kursus 5,0 skalėje.',
+      keywords: ['ap gpa', 'honors gpa', '5,0 skalė', 'svertinis vidurkis'],
+    },
+    'percentage-to-gpa-converter': {
+      name: 'Procentai į GPA',
+      summary: 'Paverskite procentinį balą raidiniu pažymiu ir 4,0 skalės balais.',
+      keywords: ['procentai į gpa', 'pažymių konvertavimas', 'procentai į raidinį pažymį', 'balai į gpa'],
+    },
+    'cgpa-to-percentage-calculator': {
+      name: 'CGPA į procentus',
+      summary: 'Paverskite 10 balų CGPA procentais ir atvirkščiai.',
+      keywords: ['cgpa į procentus', 'procentai į cgpa', 'cgpa skaičiuoklė', 'cbse cgpa'],
+    },
+    flashcards: {
+      name: 'Mokymosi kortelės',
+      summary: 'Kurkite rinkinius ir mokykitės su intervaliniu kartojimu. Kortelės lieka jūsų įrenginyje.',
+      keywords: ['intervalinis kartojimas', 'anki alternatyva', 'mokymosi kortelės', 'fsrs', 'įsiminti'],
+    },
+    'words-to-pages-calculator': {
+      name: 'Žodžiai į puslapius',
+      summary: 'Kiek puslapių užima žodžių skaičius, pagal šriftą ir eilučių intervalą.',
+      keywords: [
+        'puslapiai pagal žodžius',
+        'kiek puslapių yra 1000 žodžių',
+        'rašinio ilgis',
+        'puslapių skaičius',
+      ],
+    },
+    'typing-speed-test': {
+      name: 'Spausdinimo greičio testas',
+      summary: 'Išmatuokite spausdinimo greitį žodžiais per minutę ir tikslumą.',
+      keywords: [
+        'wpm testas',
+        'spausdinimo testas',
+        'žodžiai per minutę',
+        'spausdinimo treniruotė',
+        'greitas rašymas',
+      ],
+    },
+    'resume-builder': {
+      name: 'CV kūrėjas',
+      summary: 'Sukurkite CV iš šablonų su gyva peržiūra ir išsaugokite kaip PDF.',
+      keywords: ['cv kūrimas', 'gyvenimo aprašymas', 'cv šablonas', 'sukurti cv', 'cv pdf'],
+    },
+    'class-timetable-maker': {
+      name: 'Tvarkaraščio kūrėjas',
+      summary: 'Sudarykite savaitės tvarkaraštį ir eksportuokite kaip paveikslėlį ar PDF.',
+      keywords: [
+        'pamokų tvarkaraštis',
+        'paskaitų tvarkaraštis',
+        'savaitės planuoklis',
+        'tvarkaraščio kūrimas',
+      ],
+    },
+    'assignment-tracker': {
+      name: 'Užduočių ir terminų sekimas',
+      summary: 'Sekite užduotis ir terminus savo įrenginyje.',
+      keywords: ['namų darbų planuoklis', 'terminų sekimas', 'mokinio planuoklis', 'užduočių sąrašas'],
+    },
+    'cover-letter-builder': {
+      name: 'Motyvacinio laiško kūrėjas',
+      summary: 'Užpildykite šabloną ir išsaugokite motyvacinį laišką kaip PDF.',
+      keywords: ['motyvacinis laiškas', 'motyvacinio laiško šablonas', 'sukurti motyvacinį laišką'],
+    },
+    'chemical-equation-balancer': {
+      name: 'Cheminių lygčių lyginimas',
+      summary: 'Sulyginkite chemines lygtis ir apskaičiuokite molinę masę.',
+      keywords: [
+        'cheminių lygčių lyginimas',
+        'cheminių lygčių balansavimas',
+        'sulyginti reakcijos lygtį',
+        'molinės masės skaičiuoklė',
+        'stechiometrija',
+      ],
+    },
+    'periodic-table': {
+      name: 'Periodinė lentelė',
+      summary: 'Interaktyvi periodinė lentelė su faktais, kurių ieško mokiniai.',
+      keywords: ['elementai', 'atominė masė', 'chemijos žinynas', 'mendelejevo lentelė'],
+    },
+    // Calculators
+    'unit-converter': {
+      name: 'Vienetų keitiklis',
+      summary: 'Konvertuokite ilgį, svorį, temperatūrą, plotą, tūrį, greitį, duomenų dydį ir dar daugiau.',
+      keywords: [
+        'matavimo vienetų keitiklis',
+        'metrinė į imperinę',
+        'konvertuoti vienetus',
+        'vienetų konvertavimas',
+      ],
+    },
+    'length-converter': {
+      name: 'Ilgio keitiklis',
+      summary: 'Konvertuokite metrus, pėdas, colius, mylias, kilometrus ir kitus vienetus.',
+      keywords: ['atstumo keitiklis', 'km į mylias', 'pėdos į metrus', 'cm į colius', 'coliai į cm'],
+    },
+    'weight-converter': {
+      name: 'Svorio keitiklis',
+      summary: 'Konvertuokite kilogramus, svarus, uncijas, stonus ir tonas.',
+      keywords: ['masės keitiklis', 'kg į svarus', 'svarai į kg', 'uncijos į gramus', 'stonai į kg'],
+    },
+    'temperature-converter': {
+      name: 'Temperatūros keitiklis',
+      summary: 'Konvertuokite Celsijaus, Farenheito, Kelvino ir Rankine laipsnius.',
+      keywords: ['celsijus į farenheitą', 'farenheitas į celsijų', 'kelvinai', 'laipsniai į farenheitą'],
+    },
+    'area-converter': {
+      name: 'Ploto keitiklis',
+      summary: 'Konvertuokite kvadratinius metrus, akrus, hektarus ir kvadratines pėdas.',
+      keywords: ['kvadratinės pėdos į kvadratinius metrus', 'akrai į hektarus', 'hektarai į arus', 'm2 į ha'],
+    },
+    'volume-converter': {
+      name: 'Tūrio keitiklis',
+      summary: 'Konvertuokite litrus, galonus, puodelius, mililitrus ir kitus vienetus.',
+      keywords: ['skysčių keitiklis', 'puodeliai į ml', 'galonai į litrus', 'virtuvės matai'],
+    },
+    'speed-converter': {
+      name: 'Greičio keitiklis',
+      summary: 'Konvertuokite km/h, mph, m/s, mazgus ir Macho skaičių.',
+      keywords: ['kmh į mph', 'mph į kmh', 'mazgai', 'km/h į m/s'],
+    },
+    'data-size-converter': {
+      name: 'Duomenų dydžio keitiklis',
+      summary: 'Konvertuokite bitus, baitus, KB, MB, GB, TB ir dvejetainius KiB, MiB, GiB.',
+      keywords: [
+        'mb į gb',
+        'gb į mb',
+        'failo dydžio keitiklis',
+        'atminties keitiklis',
+        'baitai į megabaitus',
+      ],
+    },
+    'pressure-converter': {
+      name: 'Slėgio keitiklis',
+      summary: 'Konvertuokite paskalius, barus, psi, atmosferas ir mmHg.',
+      keywords: ['psi į bar', 'bar į psi', 'slėgio vienetai', 'atmosferos į paskalius'],
+    },
+    'energy-converter': {
+      name: 'Energijos keitiklis',
+      summary: 'Konvertuokite džaulius, kalorijas, kWh ir BTU.',
+      keywords: ['kalorijos į džaulius', 'kwh į džaulius', 'energijos vienetai', 'kcal į kj'],
+    },
+    'time-converter': {
+      name: 'Laiko vienetų keitiklis',
+      summary: 'Konvertuokite sekundes, minutes, valandas, dienas, savaites ir metus.',
+      keywords: ['valandos į minutes', 'dienos į valandas', 'sekundžių keitiklis', 'minutės į sekundes'],
+    },
+    'angle-converter': {
+      name: 'Kampų keitiklis',
+      summary: 'Konvertuokite laipsnius, radianus, gradus ir apsisukimus.',
+      keywords: ['laipsniai į radianus', 'radianai į laipsnius', 'kampo vienetai'],
+    },
+    'power-converter': {
+      name: 'Galios keitiklis',
+      summary: 'Konvertuokite vatus, kilovatus ir arklio galias.',
+      keywords: ['ag į kw', 'kw į ag', 'arklio galios', 'vatai į kilovatus'],
+    },
+    'scientific-calculator': {
+      name: 'Inžinerinis skaičiuotuvas',
+      summary: 'Trigonometrija, logaritmai, laipsniai ir atmintis skaičiuotuve, į kurį galima rašyti.',
+      keywords: [
+        'skaičiuotuvas',
+        'mokslinis skaičiuotuvas',
+        'sin cos tan',
+        'matematikos skaičiuotuvas',
+        'kalkuliatorius',
+      ],
+    },
+    'graphing-calculator': {
+      name: 'Grafikų skaičiuotuvas',
+      summary: 'Braižykite funkcijas, pridėkite slankiklius ir skaitykite reikšmes iš grafiko.',
+      keywords: [
+        'funkcijų braižymas',
+        'lygties grafikas',
+        'nubraižyti funkciją',
+        'desmos alternatyva',
+        'funkcijų grafikai',
+      ],
+    },
+    'percentage-calculator': {
+      name: 'Procentų skaičiuoklė',
+      summary: 'X % nuo Y, kiek procentų, procentinis pokytis ir dar daugiau viename puslapyje.',
+      keywords: ['procentai', 'kiek procentų yra', 'skaičiaus procentas', 'procentų skaičiavimas'],
+    },
+    'percentage-change-calculator': {
+      name: 'Procentinio pokyčio skaičiuoklė',
+      summary: 'Raskite procentinį padidėjimą ar sumažėjimą nuo vieno skaičiaus iki kito.',
+      keywords: [
+        'procentinis pokytis',
+        'procentinis padidėjimas',
+        'procentinis sumažėjimas',
+        'kiek procentų pakito',
+      ],
+    },
+    'percentage-increase-calculator': {
+      name: 'Procentinio padidinimo skaičiuoklė',
+      summary: 'Pridėkite procentą prie skaičiaus.',
+      keywords: ['pridėti procentą', 'padidinti procentais', 'antkainis', 'pridėti pvm'],
+    },
+    'percentage-decrease-calculator': {
+      name: 'Procentinio sumažinimo skaičiuoklė',
+      summary: 'Atimkite procentą iš skaičiaus.',
+      keywords: ['atimti procentą', 'sumažinti procentais', 'atimti procentus'],
+    },
+    'percentage-difference-calculator': {
+      name: 'Procentinio skirtumo skaičiuoklė',
+      summary: 'Sužinokite, kiek du skaičiai skiriasi procentais.',
+      keywords: ['procentinis skirtumas', 'santykinis skirtumas', 'skirtumas procentais'],
+    },
+    'age-calculator': {
+      name: 'Amžiaus skaičiuoklė',
+      summary: 'Jūsų tikslus amžius metais, mėnesiais ir dienomis bei kitas gimtadienis.',
+      keywords: ['kiek man metų', 'gimimo datos skaičiuoklė', 'iki gimtadienio', 'amžiaus apskaičiavimas'],
+    },
+    'date-difference-calculator': {
+      name: 'Datų skirtumo skaičiuoklė',
+      summary: 'Dienos, savaitės, mėnesiai ir metai tarp dviejų datų.',
+      keywords: ['dienos tarp datų', 'datų skaičiuoklė', 'kiek dienų iki', 'dienų skaičiavimas'],
+    },
+    'add-days-to-date': {
+      name: 'Pridėti dienų prie datos',
+      summary: 'Pridėkite arba atimkite dienas, savaites, mėnesius ar metus iš datos.',
+      keywords: ['datų skaičiuoklė', 'dienos nuo datos', 'kokia data po 90 dienų', 'pridėti dienas'],
+    },
+    'working-days-calculator': {
+      name: 'Darbo dienų skaičiuoklė',
+      summary: 'Suskaičiuokite darbo dienas tarp datų arba pridėkite jų, atsižvelgiant į šventes.',
+      keywords: ['darbo dienos', 'darbo dienų skaičius', 'kiek darbo dienų', 'darbo dienų skaičiavimas'],
+    },
+    'week-number-calculator': {
+      name: 'Savaitės numerio skaičiuoklė',
+      summary: 'Raskite ISO savaitės numerį ir metų dienos numerį bet kuriai datai.',
+      keywords: ['kelinta savaitė', 'iso savaitė', 'metų diena', 'savaitės numeris'],
+    },
+    'bmi-calculator': {
+      name: 'KMI skaičiuoklė',
+      summary: 'Apskaičiuokite kūno masės indeksą ir sveiko svorio intervalą pagal ūgį.',
+      keywords: ['kūno masės indeksas', 'bmi', 'sveikas svoris', 'kmi skaičiuoklė'],
+    },
+    'loan-calculator': {
+      name: 'Paskolos skaičiuoklė',
+      summary: 'Mėnesio įmoka, bendros palūkanos ir visas grąžinimo grafikas.',
+      keywords: [
+        'paskolos įmoka',
+        'amortizacija',
+        'grąžinimo skaičiuoklė',
+        'paskolos palūkanos',
+        'kredito skaičiuoklė',
+      ],
+    },
+    'emi-calculator': {
+      name: 'EMI skaičiuoklė',
+      summary: 'Apskaičiuokite mėnesio paskolos įmoką ir pamatykite palūkanų dalį.',
+      keywords: ['mėnesio įmoka', 'automobilio paskola', 'būsto paskola', 'emi'],
+    },
+    'mortgage-calculator': {
+      name: 'Būsto paskolos skaičiuoklė',
+      summary: 'Mėnesio būsto paskolos įmoka su nekilnojamojo turto mokesčiu, draudimu ir mokesčiais.',
+      keywords: ['hipoteka', 'būsto paskola', 'būsto kreditas', 'hipotekos įmoka', 'paskola būstui'],
+    },
+    'compound-interest-calculator': {
+      name: 'Sudėtinių palūkanų skaičiuoklė',
+      summary: 'Pažiūrėkite, kaip auga santaupos su palūkanomis ir reguliariais įnašais.',
+      keywords: [
+        'santaupų skaičiuoklė',
+        'investicijų augimas',
+        'palūkanų skaičiuoklė',
+        'sudėtinės palūkanos',
+      ],
+    },
+    'discount-calculator': {
+      name: 'Nuolaidų skaičiuoklė',
+      summary: 'Kaina po nuolaidos, prireikus su mokesčiu.',
+      keywords: ['kaina su nuolaida', 'procentai nuo kainos', 'nuolaidos apskaičiavimas', 'akcijos kaina'],
+    },
+    'tip-calculator': {
+      name: 'Arbatpinigių skaičiuoklė',
+      summary: 'Apskaičiuokite arbatpinigius ir padalykite sąskaitą draugams.',
+      keywords: ['padalyti sąskaitą', 'arbatpinigiai', 'sąskaitos dalijimas', 'kiek palikti arbatpinigių'],
+    },
+    'salary-converter': {
+      name: 'Atlyginimo ir valandinio įkainio keitiklis',
+      summary: 'Paverskite valandinį atlygį metiniu atlyginimu ir atvirkščiai, su apytiksle suma į rankas.',
+      keywords: [
+        'valandinis atlygis',
+        'metinis atlyginimas',
+        'atlyginimas į valandą',
+        'valandinis įkainis',
+        'atlyginimas ant popieriaus',
+      ],
+    },
+    'profit-margin-calculator': {
+      name: 'Pelno maržos skaičiuoklė',
+      summary: 'Pelnas, marža ir antkainis pagal savikainą ir kainą.',
+      keywords: ['antkainio skaičiuoklė', 'bendroji marža', 'pardavimo kaina', 'marža'],
+    },
+    'break-even-calculator': {
+      name: 'Pelningumo ribos skaičiuoklė',
+      summary: 'Kiek vienetų reikia parduoti, kad padengtumėte išlaidas.',
+      keywords: [
+        'pelningumo riba',
+        'atsipirkimo taškas',
+        'lūžio taškas',
+        'nuostolių ir pelno riba',
+        'break even',
+      ],
+    },
+    'roi-calculator': {
+      name: 'ROI skaičiuoklė',
+      summary: 'Investicijų grąža procentais.',
+      keywords: ['investicijų grąža', 'roi', 'grąžos skaičiuoklė'],
+    },
+    'fraction-calculator': {
+      name: 'Trupmenų skaičiuoklė',
+      summary: 'Sudėkite, atimkite, dauginkite ir dalykite trupmenas bei mišrius skaičius.',
+      keywords: ['suprastinti trupmeną', 'mišrūs skaičiai', 'trupmena į dešimtainę', 'trupmenų skaičiavimas'],
+    },
+    'quadratic-equation-solver': {
+      name: 'Kvadratinių lygčių sprendimas',
+      summary: 'Išspręskite ax² + bx + c = 0 žingsnis po žingsnio, su kompleksinėmis šaknimis.',
+      keywords: [
+        'kvadratinė lygtis',
+        'diskriminantas',
+        'šaknų skaičiuoklė',
+        'parabolės viršūnė',
+        'kvadratinės lygties sprendimas',
+      ],
+    },
+    'linear-equation-solver': {
+      name: 'Tiesinių lygčių sistemų sprendimas',
+      summary: 'Išspręskite tiesinių lygčių sistemas su 2–6 nežinomaisiais.',
+      keywords: ['lygčių sistema', 'tiesinių lygčių sistema', 'lygčių sistemos sprendimas'],
+    },
+    'matrix-calculator': {
+      name: 'Matricų skaičiuoklė',
+      summary: 'Sudėkite, sudauginkite, transponuokite, apverskite matricas ir raskite determinantus.',
+      keywords: ['determinantas', 'atvirkštinė matrica', 'matricų daugyba', 'matricos'],
+    },
+    'permutation-combination-calculator': {
+      name: 'Kėlinių ir derinių skaičiuoklė',
+      summary: 'nPr, nCr ir faktorialai, tikslūs bet kokio dydžio.',
+      keywords: ['ncr', 'npr', 'faktorialo skaičiuoklė', 'deriniai', 'kėliniai'],
+    },
+    'prime-factorization-calculator': {
+      name: 'Skaidymas pirminiais dauginamaisiais',
+      summary: 'Išskaidykite skaičių pirminiais dauginamaisiais ir patikrinkite, ar jis pirminis.',
+      keywords: [
+        'pirminis skaičius',
+        'ar skaičius pirminis',
+        'pirminiai dauginamieji',
+        'skaidymas dauginamaisiais',
+      ],
+    },
+    'statistics-calculator': {
+      name: 'Statistikos skaičiuoklė',
+      summary: 'Vidurkis, mediana, moda, kvartiliai ir standartinis nuokrypis bet kokiems duomenims.',
+      keywords: [
+        'aprašomoji statistika',
+        'vidurkio skaičiuoklė',
+        'medianos skaičiuoklė',
+        'duomenų intervalas',
+      ],
+    },
+    'standard-deviation-calculator': {
+      name: 'Standartinio nuokrypio skaičiuoklė',
+      summary: 'Imties ir populiacijos standartinis nuokrypis ir dispersija, su skaičiavimu.',
+      keywords: ['dispersijos skaičiuoklė', 'standartinis nuokrypis', 'dispersija'],
+    },
+    'number-base-converter': {
+      name: 'Skaičių sistemų keitiklis',
+      summary: 'Konvertuokite tarp dvejetainės, aštuntainės, dešimtainės, šešioliktainės ir kitų sistemų.',
+      keywords: [
+        'dvejetainis į dešimtainį',
+        'hex į dešimtainį',
+        'dešimtainis į dvejetainį',
+        'skaičiavimo sistemos',
+      ],
+    },
+    'currency-converter': {
+      name: 'Valiutų keitiklis',
+      summary: 'Konvertuokite pinigus pagal kasdienius valiutų kursus, išsaugotus naudoti neprisijungus.',
+      keywords: ['valiutų kursai', 'valiutos konvertavimas', 'užsienio valiuta', 'eurai į dolerius'],
+    },
+    // Dev & Data
+    'json-formatter': {
+      name: 'JSON formatuotojas',
+      summary: 'Gražiai suformatuokite JSON, nurodant tikslią klaidos eilutę ir stulpelį.',
+      keywords: ['json tvarkymas', 'json grožinimas', 'json formatavimas', 'json peržiūra'],
+    },
+    'json-validator': {
+      name: 'JSON tikrintuvas',
+      summary: 'Patikrinkite JSON ir pamatykite, kur tiksliai jis sugenda, paprastais žodžiais.',
+      keywords: ['json patikra', 'json sintaksė', 'tikrinti json', 'json klaida'],
+    },
+    'json-minifier': {
+      name: 'JSON mažinimas',
+      summary: 'Pašalinkite tarpus iš JSON, kad jis būtų kuo mažesnis.',
+      keywords: ['suspausti json', 'json minify', 'sutrumpinti json'],
+    },
+    'json-to-csv': {
+      name: 'JSON į CSV',
+      summary: 'Paverskite JSON sąrašą į CSV failą, kurį atidaro Excel ar Sheets.',
+      keywords: ['konvertuoti json į csv', 'json į excel', 'json į lentelę', 'json i csv'],
+    },
+    'csv-to-json': {
+      name: 'CSV į JSON',
+      summary: 'Paverskite CSV eilutes į JSON masyvą, automatiškai aptinkant skirtuką.',
+      keywords: ['konvertuoti csv į json', 'excel į json', 'tsv', 'csv i json'],
+    },
+    'json-to-yaml': {
+      name: 'JSON į YAML',
+      summary: 'Paverskite JSON į švarų YAML vienu paspaudimu.',
+      keywords: ['konvertuoti json į yaml', 'yml', 'json i yaml'],
+    },
+    'yaml-to-json': {
+      name: 'YAML į JSON',
+      summary: 'Paverskite YAML (taip pat kelių dokumentų YAML) į suformatuotą JSON.',
+      keywords: ['konvertuoti yaml į json', 'yml į json', 'yaml i json'],
+    },
+    'json-to-typescript': {
+      name: 'JSON į TypeScript',
+      summary: 'Sukurkite TypeScript tipus iš JSON pavyzdžio.',
+      keywords: ['interface', 'tipai', 'ts', 'quicktype', 'json i typescript'],
+    },
+    'json-sort-keys': {
+      name: 'JSON raktų rūšiavimas',
+      summary: 'Surūšiuokite visus JSON failo raktus abėcėlės tvarka.',
+      keywords: ['rūšiuoti json', 'abėcėlės tvarka', 'rūšiuoti raktus'],
+    },
+    'base64-encode': {
+      name: 'Base64 kodavimas',
+      summary: 'Užkoduokite tekstą ar bet kokį failą į Base64, standartinį arba saugų URL.',
+      keywords: ['base64 koduotė', 'base64 paveikslėlis', 'data uri', 'kodavimas base64'],
+    },
+    'base64-decode': {
+      name: 'Base64 dekodavimas',
+      summary: 'Atkoduokite Base64 atgal į tekstą arba atsisiųskite kaip failą.',
+      keywords: ['base64 į tekstą', 'base64 į failą', 'dekoduoti base64', 'atkoduoti base64'],
+    },
+    'url-encode': {
+      name: 'URL kodavimas',
+      summary: 'Užkoduokite tekstą procentiniu kodavimu, kad jis būtų saugus nuorodoje.',
+      keywords: ['procentinis kodavimas', 'urlencode', 'užkoduoti url', 'url simboliai'],
+    },
+    'url-decode': {
+      name: 'URL dekodavimas',
+      summary: 'Atkoduokite %20 ir kitą procentais užkoduotą tekstą.',
+      keywords: ['procentinis dekodavimas', 'urldecode', 'atkoduoti url', 'dekoduoti url'],
+    },
+    'html-entities-encoder': {
+      name: 'HTML esybių kodavimas',
+      summary: 'Užkoduokite < > & ir kabutes, kad tekstas būtų saugus HTML viduje.',
+      keywords: ['html simboliai', 'html escape', 'html esybės', 'užkoduoti html'],
+    },
+    'html-entities-decoder': {
+      name: 'HTML esybių dekodavimas',
+      summary: 'Paverskite &amp; &lt; &#39; ir kitas esybes atgal į tekstą.',
+      keywords: ['html simbolių dekodavimas', 'html unescape', 'atkoduoti html esybes'],
+    },
+    'jwt-decoder': {
+      name: 'JWT dekoderis',
+      summary: 'Perskaitykite JSON Web Token antraštę ir turinį niekur jo nesiųsdami.',
+      keywords: ['jwt', 'žetonas', 'bearer', 'dekoduoti jwt', 'jwt turinys'],
+    },
+    'hash-generator': {
+      name: 'Maišos generatorius',
+      summary: 'MD5, SHA-1, SHA-256, SHA-512, SHA-3 ir BLAKE3 maišos iš bet kokio teksto.',
+      keywords: ['kontrolinė suma', 'hash generatorius', 'md5', 'sha256', 'maišos funkcija'],
+    },
+    'md5-hash-generator': {
+      name: 'MD5 maišos generatorius',
+      summary: 'Gaukite teksto ar failo MD5 maišą.',
+      keywords: ['md5 kontrolinė suma', 'md5 internetu', 'md5 hash'],
+    },
+    'sha256-hash-generator': {
+      name: 'SHA-256 maišos generatorius',
+      summary: 'Gaukite teksto ar failo SHA-256 maišą.',
+      keywords: ['sha256 kontrolinė suma', 'sha-256', 'sha256 hash'],
+    },
+    'hmac-generator': {
+      name: 'HMAC generatorius',
+      summary: 'Pasirašykite pranešimą slaptu raktu naudodami HMAC-SHA256 ir kitus.',
+      keywords: ['hmac sha256', 'parašas', 'maiša su raktu', 'hmac'],
+    },
+    'file-checksum': {
+      name: 'Failo kontrolinė suma',
+      summary: 'Apskaičiuokite ir patikrinkite bet kokio failo maišą, net kelių gigabaitų.',
+      keywords: ['failo maiša', 'patikrinti atsisiuntimą', 'sha256 failo', 'md5 failo', 'kontrolinė suma'],
+    },
+    'uuid-generator': {
+      name: 'UUID generatorius',
+      summary: 'Sugeneruokite UUID v4 ir v7, vieną ar tūkstančius iš karto.',
+      keywords: ['guid', 'uuid v4', 'uuid v7', 'daug uuid'],
+    },
+    'nanoid-generator': {
+      name: 'NanoID generatorius',
+      summary: 'Sugeneruokite trumpus, URL saugius atsitiktinius ID su savo ilgiu ir abėcėle.',
+      keywords: ['nano id', 'trumpas id', 'atsitiktinė eilutė', 'atsitiktinis id'],
+    },
+    'ulid-generator': {
+      name: 'ULID generatorius',
+      summary: 'Sugeneruokite rūšiuojamus ULID ir perskaitykite jame užkoduotą laiką.',
+      keywords: ['ulid', 'rūšiuojamas id', 'ulid laikas'],
+    },
+    'unix-timestamp-converter': {
+      name: 'Unix laiko keitiklis',
+      summary: 'Konvertuokite Unix laiką į datą ir atgal bet kurioje laiko juostoje.',
+      keywords: ['epocha', 'laiko žymė', 'timestamp', 'epoch keitiklis', 'milisekundės'],
+    },
+    'regex-tester': {
+      name: 'Regex testeris',
+      summary: 'Testuokite reguliariąsias išraiškas gyvai, su grupėmis, paaiškinimais ir keitimu.',
+      keywords: ['regexp', 'reguliarioji išraiška', 'regex paaiškinimas', 'regex tikrinimas'],
+    },
+    'cron-expression-explainer': {
+      name: 'Cron išraiškų aiškintuvas',
+      summary: 'Paaiškinkite cron tvarkaraštį žodžiais ir parodykite kitus vykdymo laikus.',
+      keywords: ['crontab', 'cron pagalbininkas', 'cron generatorius', 'tvarkaraštis'],
+    },
+    'api-tester': {
+      name: 'API testeris',
+      summary: 'Siųskite HTTP užklausas ir skaitykite atsakymą: parametrai, antraštės, turinys, cURL.',
+      keywords: [
+        'rest klientas',
+        'http klientas',
+        'rest api testeris',
+        'curl',
+        'api užklausa',
+        'testuoti api internetu',
+      ],
+    },
+    'xml-formatter': {
+      name: 'XML formatuotojas',
+      summary: 'Suformatuokite ir patikrinkite XML.',
+      keywords: ['xml tikrintuvas', 'xml formatavimas', 'gražus xml'],
+    },
+    'sql-formatter': {
+      name: 'SQL formatuotojas',
+      summary: 'Suformatuokite ir sumažinkite SQL užklausas.',
+      keywords: ['sql grožinimas', 'sql formatavimas', 'sql tvarkymas'],
+    },
+    'code-beautifier': {
+      name: 'HTML, CSS ir JS formatuotojas',
+      summary: 'Suformatuokite ir sumažinkite HTML, CSS ir JavaScript.',
+      keywords: ['html formatuotojas', 'css formatuotojas', 'js mažinimas', 'kodo formatavimas'],
+    },
+    'csv-viewer': {
+      name: 'CSV peržiūra ir redaktorius',
+      summary: 'Atidarykite, rūšiuokite, filtruokite ir redaguokite CSV failus.',
+      keywords: ['csv redaktorius', 'csv atidarymas', 'csv peržiūra', 'csv valymas'],
+    },
+    'csv-charts': {
+      name: 'CSV diagramos',
+      summary: 'Greitai sukurkite diagramą iš CSV failo.',
+      keywords: ['diagrama iš csv', 'csv grafikas', 'csv diagramos kūrimas'],
+    },
+    'mock-data-generator': {
+      name: 'Testinių duomenų generatorius',
+      summary: 'Sugeneruokite išgalvotus vardus, adresus ir eilutes kaip JSON ar CSV.',
+      keywords: [
+        'netikri duomenys',
+        'testiniai duomenys',
+        'bandomieji duomenys',
+        'faker',
+        'atsitiktiniai duomenys',
+      ],
+    },
+    'http-status-codes': {
+      name: 'HTTP būsenos kodai',
+      summary: 'Visų HTTP būsenos kodų žinynas su paieška.',
+      keywords: ['404', '500', 'http klaidos', 'http kodai'],
+    },
+    'curl-to-code': {
+      name: 'cURL į kodą',
+      summary: 'Paverskite cURL komandą į fetch, axios ar Python.',
+      keywords: ['curl į fetch', 'curl į python', 'curl keitiklis', 'curl i kodą'],
+    },
+    // Color & Design
+    'color-picker': {
+      name: 'Spalvų parinkiklis ir keitiklis',
+      summary: 'Pasirinkite spalvą ir gaukite HEX, RGB, HSL, OKLCH ir kitus kodus.',
+      keywords: ['spalvų keitiklis', 'spalvų parinkiklis', 'pipetė', 'hex spalva', 'spalvos kodas'],
+    },
+    'hex-to-rgb': {
+      name: 'HEX į RGB',
+      summary: 'Paverskite HEX spalvos kodą į RGB.',
+      keywords: ['hex į rgb keitiklis', 'rgb', 'spalvos kodas rgb', 'hex i rgb'],
+    },
+    'rgb-to-hex': {
+      name: 'RGB į HEX',
+      summary: 'Paverskite RGB reikšmes į HEX spalvos kodą.',
+      keywords: ['rgb į hex keitiklis', 'hex kodas', 'spalvos kodas hex', 'rgb i hex'],
+    },
+    'hex-to-hsl': {
+      name: 'HEX į HSL',
+      summary: 'Paverskite HEX spalvos kodą į HSL.',
+      keywords: ['hsl', 'hex į hsl keitiklis', 'hex i hsl'],
+    },
+    'oklch-converter': {
+      name: 'OKLCH spalvų keitiklis',
+      summary: 'Paverskite bet kurią spalvą į OKLCH, OKLAB ir LCH.',
+      keywords: ['oklab', 'oklch', 'lch', 'css color 4'],
+    },
+    'palette-generator': {
+      name: 'Spalvų paletės generatorius',
+      summary: 'Sukurkite derančių spalvų paletes iš vienos spalvos.',
+      keywords: ['spalvų schema', 'papildomos spalvos', 'triada', 'analoginės spalvos', 'spalvų derinys'],
+    },
+    'color-palette-from-image': {
+      name: 'Spalvų paletė iš paveikslėlio',
+      summary: 'Išgaukite pagrindines spalvas iš bet kokios nuotraukos.',
+      keywords: ['vaizdo spalvos', 'spalvų ištraukimas', 'vyraujanti spalva', 'spalvos iš nuotraukos'],
+    },
+    'gradient-generator': {
+      name: 'CSS gradiento generatorius',
+      summary: 'Sukurkite tiesinius, radialinius ir kūginius gradientus ir nukopijuokite CSS.',
+      keywords: ['css gradientas', 'tiesinis gradientas', 'kūginis gradientas', 'fonas', 'gradiento kūrimas'],
+    },
+    'contrast-checker': {
+      name: 'Kontrasto tikrintuvas',
+      summary: 'Patikrinkite teksto ir fono spalvas pagal WCAG AA ir AAA.',
+      keywords: ['wcag', 'prieinamumas', 'spalvų kontrastas', 'a11y', 'kontrasto patikra'],
+    },
+    'color-shades-generator': {
+      name: 'Spalvų atspalvių generatorius',
+      summary: 'Sukurkite nuo 50 iki 950 atspalvių skalę iš bet kokios spalvos.',
+      keywords: ['atspalviai', 'tailwind spalvos', 'spalvų skalė', 'šviesesni ir tamsesni atspalviai'],
+    },
+    'random-color-generator': {
+      name: 'Atsitiktinių spalvų generatorius',
+      summary: 'Sugeneruokite malonias atsitiktines spalvas.',
+      keywords: ['atsitiktinis hex', 'atsitiktinė spalva', 'spalvų generatorius'],
+    },
+    'box-shadow-generator': {
+      name: 'CSS šešėlio generatorius',
+      summary: 'Sukurkite sluoksniuotus, švelnius šešėlius ir nukopijuokite CSS.',
+      keywords: ['css šešėlis', 'box shadow', 'sluoksniuotas šešėlis', 'šešėlio generatorius'],
+    },
+    'glassmorphism-generator': {
+      name: 'Glassmorphism CSS generatorius',
+      summary: 'Sukurkite matinio stiklo efektus su fono suliejimu.',
+      keywords: ['matinis stiklas', 'backdrop filter', 'stiklo efektas', 'glass ui'],
+    },
+    'px-to-rem': {
+      name: 'PX į REM keitiklis',
+      summary: 'Paverskite pikselius į rem ir rem į pikselius.',
+      keywords: ['rem į px', 'css vienetai', 'em', 'px i rem'],
+    },
+    'type-scale-calculator': {
+      name: 'Šriftų skalės skaičiuoklė',
+      summary: 'Sukurkite modulinę šrifto dydžių skalę iš bazinio dydžio ir santykio.',
+      keywords: ['šrifto dydžių skalė', 'modulinė skalė', 'tipografija', 'šrifto dydis'],
+    },
+    // QR & Generators
+    'qr-code-generator': {
+      name: 'QR kodų generatorius',
+      summary: 'Sukurkite QR kodus nuorodoms, tekstui, Wi-Fi, kontaktams ir kt. Atsisiųskite kaip SVG.',
+      keywords: ['qr kodas', 'sukurti qr', 'qr kūrimas', 'nemokamas qr kodas', 'qr kodo generatorius'],
+    },
+    'url-qr-code': {
+      name: 'URL QR kodų generatorius',
+      summary: 'Paverskite bet kokį interneto adresą QR kodu.',
+      keywords: ['nuorodos qr kodas', 'svetainės qr', 'qr kodas nuorodai'],
+    },
+    'wifi-qr-code': {
+      name: 'Wi-Fi QR kodų generatorius',
+      summary: 'Leiskite svečiams prisijungti prie Wi-Fi nuskaitant QR kodą.',
+      keywords: ['wifi qr', 'belaidis qr', 'tinklo qr', 'wi-fi qr kodas'],
+    },
+    'vcard-qr-code': {
+      name: 'vCard QR kodų generatorius',
+      summary: 'Pasidalykite kontaktine informacija su QR kodu.',
+      keywords: ['kontakto qr', 'vizitinės kortelės qr', 'vcard qr'],
+    },
+    'email-qr-code': {
+      name: 'El. pašto QR kodų generatorius',
+      summary: 'Sukurkite QR kodą, kuris atidaro paruoštą siųsti el. laišką.',
+      keywords: ['mailto qr', 'el. laiško qr', 'el. pašto qr kodas'],
+    },
+    'sms-qr-code': {
+      name: 'SMS QR kodų generatorius',
+      summary: 'Sukurkite QR kodą, kuris atidaro SMS žinutę.',
+      keywords: ['žinutės qr', 'sms qr kodas', 'tekstinės žinutės qr'],
+    },
+    'qr-code-scanner': {
+      name: 'QR kodų skaitytuvas',
+      summary: 'Nuskaitykite QR kodą kamera arba iš paveikslėlio.',
+      keywords: ['qr skaitytuvas', 'nuskaityti qr', 'qr kodo nuskaitymas', 'qr skaitymas'],
+    },
+    'invoice-generator': {
+      name: 'Sąskaitų faktūrų generatorius',
+      summary: 'Sukurkite sąskaitą faktūrą su pozicijomis, mokesčiu ir nuolaidomis, saugomą įrenginyje.',
+      keywords: [
+        'sąskaitos faktūros kūrimas',
+        'nemokama sąskaita faktūra',
+        'sąskaita faktūra internetu',
+        'sąskaitos šablonas',
+      ],
+    },
+    'receipt-generator': {
+      name: 'Kvito generatorius',
+      summary: 'Sukurkite paprastą kvitą.',
+      keywords: ['kvito kūrimas', 'kvito šablonas', 'čekio generatorius'],
+    },
+    'wheel-spinner': {
+      name: 'Sėkmės ratas',
+      summary: 'Sukite vardų ar variantų ratą ir gaukite sąžiningą atsitiktinį nugalėtoją.',
+      keywords: [
+        'atsitiktinės atrankos ratas',
+        'sukti ratą',
+        'vardų ratas',
+        'laimės ratas',
+        'ratas internetu',
+      ],
+    },
+    'random-name-picker': {
+      name: 'Atsitiktinių vardų parinkiklis',
+      summary: 'Atsitiktinai išrinkite vieną ar kelis vardus iš sąrašo.',
+      keywords: ['atsitiktinis parinkiklis', 'loterija', 'dovanų traukimas', 'traukimas burtų keliu'],
+    },
+    'random-number-generator': {
+      name: 'Atsitiktinių skaičių generatorius',
+      summary: 'Atsitiktiniai skaičiai bet kuriame intervale, su pasikartojimais arba be jų.',
+      keywords: ['rng', 'atsitiktinis skaičius', 'loterijos skaičiai', 'skaičių generatorius'],
+    },
+    'dice-roller': {
+      name: 'Kauliukų metimas',
+      summary: 'Metykite d6, d20 ar bet kokius kauliukus, pavyzdžiui 3d8+2.',
+      keywords: ['mesti kauliuką', 'd20', 'dnd kauliukai', 'kauliukai internetu'],
+    },
+    'coin-flip': {
+      name: 'Monetos metimas',
+      summary: 'Metykite sąžiningą monetą vieną ar daug kartų.',
+      keywords: ['herbas ar skaičius', 'mesti monetą', 'monetos metimas internetu'],
+    },
+    'team-generator': {
+      name: 'Atsitiktinių komandų generatorius',
+      summary: 'Padalykite vardų sąrašą į sąžiningas atsitiktines komandas.',
+      keywords: ['komandų parinkimas', 'grupių kūrimas', 'atsitiktinės grupės', 'komandų dalijimas'],
+    },
+    'utm-link-builder': {
+      name: 'UTM nuorodų kūrėjas',
+      summary: 'Pridėkite UTM sekimo parametrus prie bet kokios nuorodos.',
+      keywords: ['utm kūrėjas', 'kampanijos url', 'sekimo nuoroda', 'utm parametrai'],
+    },
+    'tracking-link-cleaner': {
+      name: 'Sekimo nuorodų valymas',
+      summary: 'Pašalinkite utm_, fbclid ir gclid sekimą iš nuorodų.',
+      keywords: ['pašalinti utm', 'išvalyti url', 'pašalinti sekimą', 'nuorodos valymas'],
+    },
+    'calendar-event-generator': {
+      name: 'Kalendoriaus įvykio (ICS) generatorius',
+      summary: 'Sukurkite .ics failą, kuris prideda įvykį į bet kokį kalendorių.',
+      keywords: ['ics failas', 'pridėti į kalendorių', 'icalendar', 'kalendoriaus įvykis'],
+    },
+    'barcode-generator': {
+      name: 'Brūkšninių kodų generatorius',
+      summary: 'Sukurkite Code 128, EAN ir UPC brūkšninius kodus.',
+      keywords: ['ean', 'upc', 'code128', 'brūkšninis kodas', 'barkodas'],
+    },
+    'signature-maker': {
+      name: 'Parašo kūrėjas',
+      summary: 'Nupieškite arba įrašykite parašą ir atsisiųskite skaidrų PNG.',
+      keywords: ['elektroninis parašas', 'parašo generatorius', 'parašas internetu', 'sukurti parašą'],
+    },
+    // Privacy & Security
+    'password-generator': {
+      name: 'Slaptažodžių generatorius',
+      summary: 'Sukurkite stiprius atsitiktinius slaptažodžius saugiu naršyklės generatoriumi.',
+      keywords: [
+        'atsitiktinis slaptažodis',
+        'stiprus slaptažodis',
+        'saugus slaptažodis',
+        'slaptažodžio kūrimas',
+      ],
+    },
+    'password-strength-checker': {
+      name: 'Slaptažodžio stiprumo tikrintuvas',
+      summary: 'Sužinokite, kiek laiko slaptažodis atsilaikytų, niekur jo nesiųsdami.',
+      keywords: ['slaptažodžio tikrinimas', 'slaptažodžio testas', 'zxcvbn', 'ar slaptažodis stiprus'],
+    },
+    'passphrase-generator': {
+      name: 'Slaptafrazių generatorius',
+      summary: 'Sukurkite lengvai įsimenamas slaptafrazes iš atsitiktinių žodžių.',
+      keywords: ['diceware', 'žodžių slaptažodis', 'įsimenamas slaptažodis', 'slaptafrazė'],
+    },
+    'api-key-generator': {
+      name: 'API raktų ir paslapčių generatorius',
+      summary: 'Sugeneruokite atsitiktinius žetonus hex, Base64 ar raidžių ir skaičių formatu.',
+      keywords: ['žetonų generatorius', 'slaptas raktas', 'atsitiktinis hex', 'api žetonas', 'api raktas'],
+    },
+    'text-encryptor': {
+      name: 'Teksto šifravimas ir iššifravimas',
+      summary: 'Užšifruokite žinutę slaptažodžiu su AES-256. Nieko nesiunčiama internetu.',
+      keywords: ['aes šifravimas', 'šifruoti tekstą', 'iššifruoti tekstą', 'saugi žinutė'],
+    },
+    'file-encryptor': {
+      name: 'Failų šifravimas ir iššifravimas',
+      summary: 'Užrakinkite bet kokį failą slaptažodžiu su AES-256 tiesiog naršyklėje.',
+      keywords: ['šifruoti failą', 'apsaugoti failą slaptažodžiu', 'iššifruoti failą', 'failo šifravimas'],
+    },
+    'metadata-cleaner': {
+      name: 'Metaduomenų valymas',
+      summary: 'Pašalinkite paslėptus metaduomenis iš paveikslėlių, PDF ir Office failų.',
+      keywords: ['pašalinti metaduomenis', 'išvalyti failą', 'metaduomenų šalinimas', 'failo metaduomenys'],
+    },
+    'browser-privacy-check': {
+      name: 'Naršyklės privatumo patikra',
+      summary: 'Pamatykite, ką jūsų naršyklė apie jus atskleidžia.',
+      keywords: [
+        'kokia mano naršyklė',
+        'pirštų atspaudas',
+        'naršyklės pirštų atspaudas',
+        'naršyklės informacija',
+      ],
+    },
+    'network-proof-badge': {
+      name: 'Tinklo įrodymas',
+      summary: 'Tiesioginis įrodymas, kad naudojant įrankį nieko neįkeliama į serverį.',
+      keywords: ['be įkėlimo', 'privatumo įrodymas', 'nieko nesiunčiama', 'tinklo patikra'],
+    },
+    // Time & Focus
+    'pomodoro-timer': {
+      name: 'Pomodoro laikmatis',
+      summary: 'Dėmesio ir pertraukų ciklai su garsu pabaigoje, jūsų naršyklėje.',
+      keywords: ['pomodoro metodas', 'mokymosi laikmatis', 'dėmesio laikmatis', '25 minučių laikmatis'],
+    },
+    'countdown-timer': {
+      name: 'Atgalinio skaičiavimo laikmatis',
+      summary: 'Skaičiuokite laiką iki datos ir pasidalykite nuoroda su įvykio pavadinimu.',
+      keywords: [
+        'atgalinis skaičiavimas iki datos',
+        'kiek dienų iki',
+        'įvykio atgalinis skaičiavimas',
+        'kalėdų atgalinis skaičiavimas',
+      ],
+    },
+    'online-timer': {
+      name: 'Laikmatis internetu',
+      summary: 'Nustatykite minučių ar valandų laikmatį su pauze ir žadintuvu.',
+      keywords: ['laikmatis', 'virtuvės laikmatis', 'žadintuvas', 'nustatyti laikmatį'],
+    },
+    'world-clock': {
+      name: 'Pasaulio laikrodis',
+      summary: 'Pamatykite laiką bet kuriame mieste vienu metu, vieną šalia kito.',
+      keywords: ['laikas miestuose', 'dabartinis laikas pasaulyje', 'laikrodis', 'pasaulio laikas'],
+    },
+    'time-zone-converter': {
+      name: 'Laiko juostų keitiklis',
+      summary: 'Paverskite laiką iš vienos juostos į kitą, atsižvelgiant į vasaros laiką.',
+      keywords: ['laiko juostos', 'laiko konvertavimas', 'est į pst', 'gmt keitiklis', 'laiko skirtumas'],
+    },
+    'meeting-planner': {
+      name: 'Susitikimų planuoklis',
+      summary: 'Raskite valandas, tinkančias visiems skirtingose laiko juostose.',
+      keywords: [
+        'geriausias laikas susitikti',
+        'sutampančios valandos',
+        'planuoti skirtingose laiko juostose',
+        'susitikimo laikas',
+      ],
+    },
+    stopwatch: {
+      name: 'Chronometras',
+      summary: 'Chronometras su ratais, kuris skaičiuoja ir fone.',
+      keywords: ['ratų laikmatis', 'chronometras internetu', 'laikmatis su ratais', 'sekundometras'],
+    },
+    'scratchpad-notes': {
+      name: 'Greiti užrašai',
+      summary: 'Užsirašykite pastabas, kurios išsaugomos rašant, su markdown. Jos nepalieka įrenginio.',
+      keywords: ['užrašų knygelė', 'užrašai internetu', 'greiti užrašai', 'teksto redaktorius'],
+    },
+    'todo-kanban-board': {
+      name: 'Darbų sąrašas ir Kanban lenta',
+      summary: 'Perkelkite užduotis tarp stulpelių lentoje, kuri laikoma jūsų įrenginyje.',
+      keywords: ['kanban', 'užduočių lenta', 'darbų sąrašas', 'trello alternatyva'],
+    },
+    'ambient-sounds': {
+      name: 'Garsai susikaupti',
+      summary: 'Lietus, triukšmas ir binauraliniai ritmai, padedantys susikaupti.',
+      keywords: ['baltasis triukšmas', 'lietaus garsai', 'muzika susikaupti', 'binauraliniai ritmai'],
+    },
+  },
+}

@@ -1,0 +1,2013 @@
+import type { RegistryTranslation } from './types'
+
+export const sk: RegistryTranslation = {
+  categories: {
+    pdf: { name: 'PDF', blurb: 'Zlučujte, rozdeľujte, komprimujte a podpisujte PDF' },
+    image: { name: 'Obrázky', blurb: 'Prevádzajte, komprimujte, zmenšujte a upravujte fotky' },
+    media: { name: 'Video a audio', blurb: 'Strihajte, prevádzajte a komprimujte video a zvuk' },
+    convert: { name: 'Prevody a archívy', blurb: 'Meňte formáty a baľte či rozbaľujte súbory' },
+    writing: { name: 'Písanie', blurb: 'Počítajte, porovnávajte, formátujte a citujte text' },
+    latex: { name: 'LaTeX', blurb: 'Píšte, kompilujte a prezerajte LaTeX v prehliadači' },
+    study: { name: 'Štúdium', blurb: 'Známky, kartičky a pomôcky na štúdium' },
+    calc: { name: 'Kalkulačky', blurb: 'Matematika, jednotky, percentá a dátumy' },
+    dev: { name: 'Vývoj a dáta', blurb: 'JSON, kódovanie, hashe a ďalšie' },
+    color: { name: 'Farby a dizajn', blurb: 'Vyberajte, prevádzajte a kontrolujte farby' },
+    generate: { name: 'QR a generátory', blurb: 'QR kódy, faktúry a náhodný výber' },
+    privacy: { name: 'Súkromie a bezpečnosť', blurb: 'Heslá a súkromné súbory' },
+    time: { name: 'Čas a sústredenie', blurb: 'Časovače, časové pásma a poznámky' },
+  },
+  tools: {
+    // PDF
+    'merge-pdf': {
+      name: 'Zlúčiť PDF',
+      summary: 'Spojte viaceré PDF do jedného súboru v ľubovoľnom poradí.',
+      keywords: [
+        'spojiť pdf',
+        'zlúčiť pdf online',
+        'zlučovanie pdf',
+        'pripojiť pdf',
+        'zlucit pdf',
+        'spojit pdf zadarmo',
+      ],
+    },
+    'split-pdf': {
+      name: 'Rozdeliť PDF',
+      summary: 'Rozdeľte PDF podľa rozsahov strán, po N stranách alebo na jednu stranu na súbor.',
+      keywords: [
+        'rozdelit pdf',
+        'rozrezať pdf',
+        'oddeliť strany pdf',
+        'rozdelenie pdf online',
+        'rozdeliť pdf zadarmo',
+      ],
+    },
+    'organize-pdf': {
+      name: 'Usporiadať PDF',
+      summary: 'Zmeňte poradie, otočte, odstráňte a duplikujte strany v mriežke strán.',
+      keywords: [
+        'upraviť poradie strán',
+        'zoradiť strany pdf',
+        'usporiadanie pdf',
+        'duplikovať strany',
+        'poradie strán',
+      ],
+    },
+    'reorder-pdf-pages': {
+      name: 'Zmeniť poradie strán PDF',
+      summary: 'Presuňte strany PDF myšou do nového poradia.',
+      keywords: ['preusporiadať strany pdf', 'presunúť strany', 'zmena poradia strán', 'prehodiť strany pdf'],
+    },
+    'rotate-pdf': {
+      name: 'Otočiť PDF',
+      summary: 'Otočte všetky alebo vybrané strany PDF o 90, 180 alebo 270 stupňov.',
+      keywords: ['otocit pdf', 'otočiť strany pdf', 'otočiť pdf online', 'prevrátiť pdf', 'pdf naležato'],
+    },
+    'delete-pdf-pages': {
+      name: 'Odstrániť strany z PDF',
+      summary: 'Odstráňte z PDF strany, ktoré nechcete.',
+      keywords: [
+        'vymazať strany z pdf',
+        'zmazať stranu pdf',
+        'odstranit strany pdf',
+        'vyrezať strany',
+        'odobrať stranu z pdf',
+      ],
+    },
+    'extract-pdf-pages': {
+      name: 'Extrahovať strany z PDF',
+      summary: 'Uložte len vybrané strany ako nové PDF.',
+      keywords: [
+        'vybrať strany z pdf',
+        'vybrať stranu z pdf',
+        'uložiť vybrané strany',
+        'vytiahnuť strany z pdf',
+        'extrahovat strany pdf',
+      ],
+    },
+    'add-page-numbers-to-pdf': {
+      name: 'Pridať čísla strán do PDF',
+      summary: 'Očíslujte strany PDF ako 3 / 10, i, ii, iii alebo A, B, C na ľubovoľnom mieste strany.',
+      keywords: [
+        'číslovanie strán pdf',
+        'očíslovať strany',
+        'pridať číslo strany',
+        'rímske číslice',
+        'päta strany',
+      ],
+    },
+    'watermark-pdf': {
+      name: 'Vodoznak do PDF',
+      summary: 'Pridajte na strany PDF text alebo logo: raz alebo opakovane, s priehľadnosťou a uhlom.',
+      keywords: [
+        'pridať vodoznak do pdf',
+        'pečiatka na pdf',
+        'dôverné',
+        'koncept',
+        'logo na pdf',
+        'vodotlač',
+      ],
+    },
+    'reverse-pdf-pages': {
+      name: 'Obrátiť poradie strán PDF',
+      summary: 'Obráťte poradie strán PDF tak, aby posledná strana bola prvá.',
+      keywords: ['otočiť poradie strán', 'opačné poradie', 'pdf odzadu', 'posledná strana prvá'],
+    },
+    'n-up-pdf': {
+      name: 'PDF viac strán na list',
+      summary: 'Vytlačte 2, 4, 6 alebo 9 strán PDF na jeden list a ušetrite papier.',
+      keywords: [
+        'viac strán na jeden list',
+        '2 strany na list',
+        '4 strany na list',
+        'tlač úspora papiera',
+        'n-up',
+      ],
+    },
+    'pdf-to-booklet': {
+      name: 'PDF na brožúru',
+      summary: 'Zmeňte poradie strán tak, aby sa obojstranná tlač dala zložiť do brožúry.',
+      keywords: ['tlač brožúry', 'brožúra z pdf', 'skladanie brožúry', 'impozícia', 'knižka z pdf'],
+    },
+    'flatten-pdf': {
+      name: 'Zploštiť PDF',
+      summary: 'Zmeňte polia formulára na obyčajný obsah strany, aby ich nikto nemohol upraviť.',
+      keywords: [
+        'zafixovať formulár',
+        'zamknúť polia formulára',
+        'odstrániť vyplniteľné polia',
+        'zlúčiť vrstvy pdf',
+        'flatten pdf',
+      ],
+    },
+    'split-pdf-odd-even': {
+      name: 'Rozdeliť PDF na nepárne a párne strany',
+      summary: 'Uložte nepárne a párne strany PDF ako dva súbory.',
+      keywords: [
+        'nepárne strany',
+        'párne strany',
+        'iba nepárne strany pdf',
+        'iba párne strany pdf',
+        'obojstranná tlač',
+      ],
+    },
+    'bates-numbering-pdf': {
+      name: 'Batesovo číslovanie PDF',
+      summary: 'Pridajte na každú stranu priebežné čísla dokumentu, napríklad DOC-000123.',
+      keywords: ['bates', 'číslo dokumentu', 'právne číslovanie', 'číslovanie príloh', 'batesove číslovanie'],
+    },
+    'image-to-pdf': {
+      name: 'Obrázok na PDF',
+      summary: 'Zmeňte obrázky JPG, PNG a WebP na jedno PDF.',
+      keywords: [
+        'obrázky do pdf',
+        'fotky do pdf',
+        'obrazok na pdf',
+        'previesť obrázok na pdf',
+        'vytvoriť pdf z fotiek',
+      ],
+    },
+    'jpg-to-pdf': {
+      name: 'JPG na PDF',
+      summary: 'Zmeňte fotky JPG na PDF s veľkosťou strany a okrajmi.',
+      keywords: ['jpeg na pdf', 'fotka na pdf', 'previesť jpg na pdf', 'jpg do pdf online', 'jpg do pdf'],
+    },
+    'png-to-pdf': {
+      name: 'PNG na PDF',
+      summary: 'Zmeňte obrázky PNG na PDF s veľkosťou strany a okrajmi.',
+      keywords: ['snímka obrazovky na pdf', 'previesť png na pdf', 'png do pdf', 'png do pdf online'],
+    },
+    'pdf-to-jpg': {
+      name: 'PDF na JPG',
+      summary: 'Uložte každú stranu PDF ako obrázok JPG v súbore ZIP.',
+      keywords: ['pdf na jpeg', 'pdf na obrázok', 'previesť pdf na jpg', 'pdf do jpg', 'pdf na fotku'],
+    },
+    'pdf-to-png': {
+      name: 'PDF na PNG',
+      summary: 'Uložte každú stranu PDF ako ostrý obrázok PNG v súbore ZIP.',
+      keywords: ['pdf na obrázok', 'snímka pdf', 'previesť pdf na png', 'pdf do png', 'pdf na obrazok'],
+    },
+    'pdf-to-webp': {
+      name: 'PDF na WebP',
+      summary: 'Uložte každú stranu PDF ako malý obrázok WebP v súbore ZIP.',
+      keywords: ['pdf na obrázok', 'previesť pdf na webp', 'pdf do webp', 'pdf na webp online'],
+    },
+    'unlock-pdf': {
+      name: 'Odomknúť PDF',
+      summary: 'Odstráňte z PDF heslo alebo obmedzenia tlače a kopírovania.',
+      keywords: [
+        'odstrániť heslo z pdf',
+        'zrušiť heslo pdf',
+        'dešifrovať pdf',
+        'odstrániť ochranu pdf',
+        'odomknutie pdf',
+        'odomknut pdf',
+      ],
+    },
+    'protect-pdf': {
+      name: 'Zamknúť PDF heslom',
+      summary: 'Zabezpečte PDF heslom a šifrovaním AES-256.',
+      keywords: ['heslo na pdf', 'zašifrovať pdf', 'zaheslovať pdf', 'zabezpečiť pdf', 'chránený pdf súbor'],
+    },
+    'compress-pdf': {
+      name: 'Komprimovať PDF',
+      summary: 'Zmenšite PDF: bezstratové zbalenie, silnejšie zmenšenie fotiek alebo na zadanú veľkosť.',
+      keywords: [
+        'zmenšiť pdf',
+        'zmensit pdf',
+        'zmenšiť veľkosť pdf',
+        'optimalizovať pdf',
+        'pdf na e-mail',
+        'kompresia pdf online',
+      ],
+    },
+    'compress-pdf-to-1mb': {
+      name: 'Komprimovať PDF na 1 MB',
+      summary: 'Zmenšite PDF pod 1 MB pre formuláre a nahrávanie.',
+      keywords: ['pdf pod 1 mb', 'zmenšiť pdf na 1 mb', 'limit nahrávania', 'veľkosť pdf do e-mailu'],
+    },
+    'compress-pdf-to-200kb': {
+      name: 'Komprimovať PDF na 200 kB',
+      summary: 'Zmenšite PDF pod 200 kB pre prísne limity nahrávania.',
+      keywords: ['pdf pod 200 kb', 'zmenšiť pdf na 200 kb', 'nahranie prihlášky', 'pdf do 200 kb'],
+    },
+    'pdf-to-text': {
+      name: 'PDF na text',
+      summary: 'Skopírujte z PDF označiteľný text, strana po strane.',
+      keywords: [
+        'extrahovať text z pdf',
+        'pdf do txt',
+        'skopírovať text z pdf',
+        'prečítať pdf',
+        'pdf na txt',
+      ],
+    },
+    'sign-pdf': {
+      name: 'Podpísať PDF',
+      summary: 'Nakreslite alebo nahrajte podpis a umiestnite ho na stranu PDF.',
+      keywords: [
+        'podpis na pdf',
+        'elektronický podpis',
+        'pridať podpis do pdf',
+        'podpísať dokument',
+        'podpisat pdf',
+      ],
+    },
+    'edit-pdf-metadata': {
+      name: 'Upraviť metadáta PDF',
+      summary: 'Zobrazte a zmeňte názov, autora a predmet PDF.',
+      keywords: [
+        'vlastnosti pdf',
+        'autor pdf',
+        'názov dokumentu',
+        'informácie o dokumente',
+        'zmeniť autora pdf',
+      ],
+    },
+    'remove-pdf-metadata': {
+      name: 'Odstrániť metadáta z PDF',
+      summary: 'Pred zdieľaním vymažte z PDF autora, softvér a dátumy.',
+      keywords: [
+        'vyčistiť metadáta',
+        'anonymizovať pdf',
+        'súkromie',
+        'odstrániť údaje o autorovi',
+        'odstranit metadata pdf',
+      ],
+    },
+    'pdf-page-counter': {
+      name: 'Počítadlo strán PDF',
+      summary: 'Spočítajte strany PDF a zistite veľkosť strany.',
+      keywords: [
+        'koľko strán má pdf',
+        'počet strán pdf',
+        'veľkosť pdf',
+        'informácie o pdf',
+        'spočítať strany',
+      ],
+    },
+    'pdf-to-word': {
+      name: 'PDF na Word',
+      summary: 'Zmeňte PDF na upraviteľný dokument Word (text a základné rozloženie).',
+      keywords: ['pdf do docx', 'previesť pdf na word', 'pdf do wordu', 'upraviteľný pdf', 'pdf na docx'],
+    },
+    'word-to-pdf': {
+      name: 'Word na PDF',
+      summary: 'Zmeňte dokument Word na PDF s nadpismi, zoznamami, tabuľkami a obrázkami.',
+      keywords: ['docx na pdf', 'doc na pdf', 'previesť word na pdf', 'word do pdf', 'uložiť word ako pdf'],
+    },
+    'document-scanner': {
+      name: 'Skener dokumentov',
+      summary: 'Naskenujte papier kamerou: vyrovnajte strany, upravte ich a uložte jedno PDF.',
+      keywords: [
+        'skenovať dokument',
+        'skener cez kameru',
+        'skenovanie do pdf',
+        'skener v mobile',
+        'naskenovať bloček',
+        'fotka do pdf',
+      ],
+    },
+    'ocr-pdf': {
+      name: 'OCR pre PDF',
+      summary: 'Vytvorte z naskenovaného PDF prehľadávateľné a kopírovateľné. Číta 17 jazykov v zariadení.',
+      keywords: [
+        'prehľadávateľné pdf',
+        'naskenované pdf',
+        'obrázok na text',
+        'rozpoznávanie textu',
+        'ocr',
+        'ocr online',
+      ],
+    },
+    'pdf-editor': {
+      name: 'Editor PDF',
+      summary: 'Upravujte text v PDF, robte poznámky, podpisujte, začierňujte a meňte poradie strán.',
+      keywords: [
+        'upraviť pdf',
+        'upraviť text v pdf',
+        'zvýrazniť pdf',
+        'pridať text do pdf',
+        'editovať pdf',
+        'anotácie',
+      ],
+    },
+    'crop-pdf': {
+      name: 'Orezať PDF',
+      summary: 'Orežte okraje strán PDF.',
+      keywords: ['orezanie pdf', 'orezať okraje', 'zmenšiť okraje', 'orezat pdf'],
+    },
+    'redact-pdf': {
+      name: 'Začierniť PDF',
+      summary: 'Natrvalo začiernite súkromný text a oblasti v PDF.',
+      keywords: [
+        'zakryť text v pdf',
+        'anonymizovať pdf',
+        'cenzúra',
+        'odstrániť text z pdf',
+        'začiernenie pdf',
+      ],
+    },
+    'compare-pdfs': {
+      name: 'Porovnať PDF',
+      summary: 'Nájdite rozdiely v slovách a stranách medzi dvoma verziami PDF.',
+      keywords: [
+        'rozdiely medzi pdf',
+        'porovnanie pdf súborov',
+        'zmeny v pdf',
+        'porovnať dva pdf',
+        'pdf diff',
+      ],
+    },
+    // Image
+    'image-converter': {
+      name: 'Prevodník obrázkov',
+      summary: 'Prevádzajte medzi JPG, PNG, WebP, AVIF, BMP a ICO. Nič sa nenahráva.',
+      keywords: ['previesť obrázok', 'zmeniť formát obrázka', 'prevodník fotiek', 'jpeg', 'png', 'webp'],
+    },
+    'heic-to-jpg': {
+      name: 'HEIC na JPG',
+      summary: 'Zmeňte fotky z iPhonu vo formáte HEIC na JPG, ktoré otvoríte kdekoľvek.',
+      keywords: ['heic na jpeg', 'fotka z iphonu', 'heif', 'previesť heic', 'heic do jpg'],
+    },
+    'heic-to-png': {
+      name: 'HEIC na PNG',
+      summary: 'Preveďte fotky z iPhonu vo formáte HEIC na bezstratové PNG.',
+      keywords: ['heif na png', 'fotka z iphonu', 'previesť heic na png', 'heic do png'],
+    },
+    'png-to-jpg': {
+      name: 'PNG na JPG',
+      summary: 'Preveďte PNG na menšie JPG, s pozadím namiesto priehľadnosti.',
+      keywords: ['png na jpeg', 'previesť png na jpg', 'png do jpg', 'png do jpeg'],
+    },
+    'jpg-to-png': {
+      name: 'JPG na PNG',
+      summary: 'Preveďte fotky JPG na bezstratové PNG.',
+      keywords: ['jpeg na png', 'previesť jpg na png', 'jpg do png'],
+    },
+    'webp-to-jpg': {
+      name: 'WebP na JPG',
+      summary: 'Preveďte obrázky WebP na JPG, ktoré funguje v každej aplikácii.',
+      keywords: ['webp na jpeg', 'previesť webp na jpg', 'webp do jpg'],
+    },
+    'webp-to-png': {
+      name: 'WebP na PNG',
+      summary: 'Preveďte obrázky WebP na PNG a zachovajte priehľadnosť.',
+      keywords: ['previesť webp na png', 'webp do png', 'webp png'],
+    },
+    'png-to-webp': {
+      name: 'PNG na WebP',
+      summary: 'Výrazne zmenšite súbory PNG ako WebP, priehľadnosť zostane zachovaná.',
+      keywords: ['previesť png na webp', 'menšie png', 'png do webp'],
+    },
+    'jpg-to-webp': {
+      name: 'JPG na WebP',
+      summary: 'Preveďte fotky JPG na menšie súbory WebP.',
+      keywords: ['jpeg na webp', 'previesť jpg na webp', 'jpg do webp'],
+    },
+    'avif-to-jpg': {
+      name: 'AVIF na JPG',
+      summary: 'Preveďte obrázky AVIF na JPG, ktoré sa otvorí všade.',
+      keywords: ['avif na jpeg', 'previesť avif na jpg', 'avif do jpg'],
+    },
+    'avif-to-png': {
+      name: 'AVIF na PNG',
+      summary: 'Preveďte obrázky AVIF na PNG.',
+      keywords: ['previesť avif na png', 'avif do png', 'avif png'],
+    },
+    'jpg-to-avif': {
+      name: 'JPG na AVIF',
+      summary: 'Zmenšite fotky pomocou AVIF, najmenšieho webového formátu obrázkov.',
+      keywords: ['png na avif', 'previesť na avif', 'jpg do avif', 'avif online'],
+    },
+    'gif-to-png': {
+      name: 'GIF na PNG',
+      summary: 'Uložte prvú snímku GIF ako PNG.',
+      keywords: ['gif na jpg', 'záber z gifu', 'snímka z gifu', 'gif do png'],
+    },
+    'bmp-to-png': {
+      name: 'BMP na PNG',
+      summary: 'Preveďte staré obrázky BMP na kompaktné PNG.',
+      keywords: ['bmp na jpg', 'bitmapa', 'bmp do png', 'previesť bmp'],
+    },
+    'image-to-bmp': {
+      name: 'Obrázok na BMP',
+      summary: 'Preveďte ľubovoľný obrázok na 24-bitový súbor BMP.',
+      keywords: ['png na bmp', 'jpg na bmp', 'previesť na bmp', 'obrazok do bmp'],
+    },
+    'image-to-ico': {
+      name: 'Obrázok na ICO',
+      summary: 'Vytvorte ikonu pre Windows alebo prehliadač (ICO) z ľubovoľného obrázka.',
+      keywords: ['png na ico', 'jpg na ico', 'tvorba ikon', 'vytvoriť ikonu', 'previesť na ico'],
+    },
+    'compress-image': {
+      name: 'Komprimovať obrázok',
+      summary: 'Zmenšite súbory JPG, PNG, WebP a AVIF a pozrite si veľkosti pred a po.',
+      keywords: [
+        'kompresia obrázkov',
+        'zmenšiť veľkosť obrázka',
+        'optimalizovať obrázok',
+        'zmenšiť fotku',
+        'komprimovať fotky online',
+      ],
+    },
+    'batch-compress-images': {
+      name: 'Hromadná kompresia obrázkov',
+      summary: 'Zmenšite naraz veľa fotiek a stiahnite ich spolu ako ZIP.',
+      keywords: [
+        'hromadne komprimovať obrázky',
+        'komprimovať viac obrázkov',
+        'zmenšiť viac fotiek naraz',
+        'dávková kompresia',
+      ],
+    },
+    'compress-jpg': {
+      name: 'Komprimovať JPG',
+      summary: 'Zmenšite fotky JPG pomocou MozJPEG a zachovajte ostrosť.',
+      keywords: ['komprimovať jpeg', 'zmenšiť jpg', 'kompresia jpg online', 'zmenšiť veľkosť jpg'],
+    },
+    'compress-png': {
+      name: 'Komprimovať PNG',
+      summary: 'Bezstratový optimalizátor PNG: menšie súbory, rovnaké pixely.',
+      keywords: ['zmenšiť png', 'optimalizovať png', 'kompresia png online', 'zmenšiť veľkosť png'],
+    },
+    'compress-webp': {
+      name: 'Komprimovať WebP',
+      summary: 'Zmenšite obrázky WebP a porovnajte veľkosť.',
+      keywords: ['zmenšiť webp', 'kompresia webp online', 'zmenšiť veľkosť webp'],
+    },
+    'compress-image-to-100kb': {
+      name: 'Komprimovať obrázok na 100 kB',
+      summary: 'Zmenšite obrázok pod 100 kB s najlepšou možnou kvalitou.',
+      keywords: ['obrázok pod 100 kb', 'zmenšiť obrázok na 100 kb', 'fotka do 100 kb', 'zmenšiť na kb'],
+    },
+    'compress-image-to-200kb': {
+      name: 'Komprimovať obrázok na 200 kB',
+      summary: 'Zmenšite obrázok pod 200 kB s najlepšou možnou kvalitou.',
+      keywords: ['obrázok pod 200 kb', 'zmenšiť obrázok na 200 kb', 'fotka do 200 kb'],
+    },
+    'resize-image': {
+      name: 'Zmeniť veľkosť obrázka',
+      summary: 'Zmeňte veľkosť fotiek v pixeloch, percentách alebo podľa predvoľby, po jednej či hromadne.',
+      keywords: [
+        'zmena veľkosti obrázka',
+        'zmenšiť obrázok',
+        'zväčšiť obrázok',
+        'škálovať obrázok',
+        'hromadná zmena veľkosti',
+      ],
+    },
+    'batch-resize-images': {
+      name: 'Hromadná zmena veľkosti obrázkov',
+      summary: 'Zmeňte naraz veľkosť veľa fotiek na jednu a stiahnite ich ako ZIP.',
+      keywords: [
+        'hromadne zmeniť veľkosť',
+        'zmeniť veľkosť viacerých obrázkov',
+        'zmenšiť viac fotiek',
+        'dávková zmena veľkosti',
+      ],
+    },
+    'watermark-image': {
+      name: 'Vodoznak do obrázka',
+      summary: 'Pridajte na fotky text alebo logo, do rohu alebo opakovane, s priehľadnosťou.',
+      keywords: [
+        'pridať vodoznak na fotku',
+        'vodoznak na obrázok',
+        'text do obrázka',
+        'logo na fotku',
+        'vodotlač',
+      ],
+    },
+    'social-image-resizer': {
+      name: 'Obrázky pre sociálne siete',
+      summary: 'Zmeňte veľkosť na rozmery pre Instagram, Story, YouTube, X a LinkedIn jedným kliknutím.',
+      keywords: [
+        'veľkosť pre instagram',
+        'veľkosť miniatúry youtube',
+        'veľkosť story',
+        'rozmer og obrázka',
+        'obrázok na sociálne siete',
+      ],
+    },
+    'crop-image': {
+      name: 'Orezať obrázok',
+      summary: 'Orežte obrázok na ľubovoľnú oblasť alebo pomer, napríklad 1:1, 4:5 či 16:9.',
+      keywords: ['orezanie obrázka', 'orezať fotku', 'pomer strán', 'orezat obrazok'],
+    },
+    'passport-photo-maker': {
+      name: 'Fotka na pas',
+      summary: 'Orežte fotku na rozmery pasu a víz, pripravenú na tlač.',
+      keywords: [
+        'rozmery fotky na pas',
+        'fotka na doklady',
+        'fotka na vízum',
+        'pasová fotka',
+        'fotka na občiansky preukaz',
+      ],
+    },
+    'rotate-image': {
+      name: 'Otočiť obrázok',
+      summary: 'Otočte obrázok o 90 stupňov alebo o ľubovoľný uhol.',
+      keywords: ['otočiť fotku', 'otočenie obrázka', 'otocit obrazok'],
+    },
+    'flip-image': {
+      name: 'Prevrátiť obrázok',
+      summary: 'Zrkadlovo prevráťte obrázok vodorovne alebo zvisle.',
+      keywords: ['zrkadliť obrázok', 'zrkadliť fotku', 'preklopiť obrázok'],
+    },
+    'exif-remover': {
+      name: 'Odstrániť EXIF z fotky',
+      summary: 'Odstráňte z fotiek polohu, údaje o fotoaparáte a skryté údaje, bez opätovného ukladania.',
+      keywords: [
+        'odstrániť metadáta',
+        'vymazať exif',
+        'odstrániť gps z fotky',
+        'odstrániť polohu',
+        'súkromie fotiek',
+      ],
+    },
+    'exif-viewer': {
+      name: 'Prehliadač EXIF',
+      summary: 'Pozrite si fotoaparát, dátum, nastavenia a polohu GPS ukryté vo fotke.',
+      keywords: [
+        'metadáta fotky',
+        'metadáta obrázka',
+        'exif údaje',
+        'gps poloha fotky',
+        'kde bola fotka urobená',
+      ],
+    },
+    'svg-to-png': {
+      name: 'SVG na PNG',
+      summary: 'Zmeňte SVG na PNG v ľubovoľnej veľkosti, s priehľadnosťou.',
+      keywords: ['previesť svg na png', 'svg do png', 'svg na obrázok', 'rasterizovať svg'],
+    },
+    'svg-to-jpg': {
+      name: 'SVG na JPG',
+      summary: 'Zmeňte SVG na JPG v ľubovoľnej veľkosti.',
+      keywords: ['svg na jpeg', 'previesť svg na jpg', 'svg do jpg'],
+    },
+    'favicon-generator': {
+      name: 'Generátor favicon',
+      summary: 'Vytvorte celú sadu favicon z jedného obrázka: ICO, PNG, manifest a HTML.',
+      keywords: ['tvorba favicon', 'png na favicon', 'apple touch icon', 'ikona stránky', 'favicon.ico'],
+    },
+    'remove-background': {
+      name: 'Odstránenie pozadia',
+      summary: 'Odstráňte pozadie fotky pomocou AI v zariadení. Priehľadné PNG, nová farba, rozmazanie.',
+      keywords: [
+        'odstrániť pozadie',
+        'priehľadné pozadie',
+        'vystrihnúť z obrázka',
+        'vymazať pozadie',
+        'zmeniť pozadie',
+        'rozmazať pozadie',
+      ],
+    },
+    'image-to-text': {
+      name: 'Obrázok na text (OCR)',
+      summary: 'Skopírujte text z fotiek a snímok obrazovky v 17 jazykoch, vo vašom zariadení.',
+      keywords: [
+        'ocr',
+        'fotka na text',
+        'obrázok na text',
+        'snímka obrazovky na text',
+        'rozpoznávanie textu',
+        'prepísať text z obrázka',
+      ],
+    },
+    'image-upscaler': {
+      name: 'Zväčšenie obrázkov',
+      summary: 'Zväčšite obrázky 2x alebo 4x pomocou AI vo vašom zariadení.',
+      keywords: [
+        'zväčšiť obrázok',
+        'vylepšiť fotku',
+        'ai zväčšenie',
+        'zvýšiť rozlíšenie',
+        'zlepšiť kvalitu fotky',
+      ],
+    },
+    // Video & Audio
+    'video-converter': {
+      name: 'Prevodník videa',
+      summary: 'Prevádzajte video na MP4, WebM, MOV alebo MKV v prehliadači. Nič sa nenahráva.',
+      keywords: ['previesť video', 'zmeniť formát videa', 'prevodník video formátov', 'mp4', 'webm', 'mov'],
+    },
+    'mov-to-mp4': {
+      name: 'MOV na MP4',
+      summary: 'Zmeňte videá MOV z iPhonu a QuickTime na MP4, ktoré sa prehrá všade.',
+      keywords: ['previesť mov', 'video z iphonu na mp4', 'quicktime na mp4', 'mov do mp4'],
+    },
+    'mp4-to-webm': {
+      name: 'MP4 na WebM',
+      summary: 'Preveďte MP4 na WebM, malý formát videa vytvorený pre weby.',
+      keywords: ['previesť mp4 na webm', 'prevodník webm', 'mp4 do webm'],
+    },
+    'webm-to-mp4': {
+      name: 'WebM na MP4',
+      summary: 'Zmeňte videá WebM a nahrávky obrazovky na MP4 pre každý prehrávač.',
+      keywords: ['previesť webm', 'prevodník webm na mp4', 'webm do mp4'],
+    },
+    'mkv-to-mp4': {
+      name: 'MKV na MP4',
+      summary: 'Preveďte videá MKV na MP4, aby ich zvládli telefóny a televízory.',
+      keywords: ['previesť mkv', 'matroska na mp4', 'mkv do mp4'],
+    },
+    'mute-video': {
+      name: 'Vypnúť zvuk vo videu',
+      summary: 'Odstráňte z videa zvuk a obraz nechajte bez zmeny.',
+      keywords: ['odstrániť zvuk z videa', 'video bez zvuku', 'stlmiť video', 'vymazať zvukovú stopu'],
+    },
+    'extract-audio': {
+      name: 'Extrahovať zvuk z videa',
+      summary: 'Uložte zvuk z videa ako M4A, WAV alebo OGG.',
+      keywords: [
+        'video na audio',
+        'získať zvuk z videa',
+        'mp4 na mp3',
+        'vytiahnuť zvuk z videa',
+        'video na zvuk',
+      ],
+    },
+    'mp4-to-wav': {
+      name: 'MP4 na WAV',
+      summary: 'Uložte zvuk z videa MP4 ako nekomprimovaný súbor WAV.',
+      keywords: ['video na wav', 'extrahovať wav', 'mov na wav', 'mp4 do wav'],
+    },
+    'audio-converter': {
+      name: 'Prevodník zvuku',
+      summary: 'Prevádzajte zvuk medzi M4A, WAV, OGG a WebM audio.',
+      keywords: ['previesť audio', 'prevodník audio formátov', 'prevodník wav', 'prevodník zvuku online'],
+    },
+    'm4a-to-wav': {
+      name: 'M4A na WAV',
+      summary: 'Preveďte zvuk M4A a AAC na WAV na úpravy.',
+      keywords: ['previesť m4a', 'aac na wav', 'm4a do wav'],
+    },
+    'wav-to-m4a': {
+      name: 'WAV na M4A',
+      summary: 'Zmenšite nahrávky WAV na malé súbory M4A.',
+      keywords: ['previesť wav', 'komprimovať wav', 'wav na aac', 'wav do m4a'],
+    },
+    'rotate-video': {
+      name: 'Otočiť video',
+      summary: 'Otočte video o 90, 180 alebo 270 stupňov, alebo ho prevráťte, priamo v prehliadači.',
+      keywords: ['otočiť mp4', 'prevrátiť video', 'opraviť video naležato', 'zrkadliť video', 'otocit video'],
+    },
+    'crop-video': {
+      name: 'Orezať video',
+      summary: 'Orežte video na štvorec, zvislé 9:16, 16:9 alebo 4:5 pre príspevky na sociálnych sieťach.',
+      keywords: ['orezanie videa', 'štvorcové video', 'orezať video na instagram', 'zvislé video', '9:16'],
+    },
+    'resize-video': {
+      name: 'Zmeniť veľkosť videa',
+      summary: 'Zmenšite video na 1080p, 720p alebo 480p, aby bol súbor menší.',
+      keywords: [
+        'zmeniť rozlíšenie videa',
+        'zmenšiť rozlíšenie videa',
+        'zmena veľkosti videa',
+        '720p',
+        '1080p',
+      ],
+    },
+    'change-video-speed': {
+      name: 'Zmeniť rýchlosť videa',
+      summary: 'Zrýchlite alebo spomaľte video, od polovičnej rýchlosti po 4-násobnú.',
+      keywords: [
+        'zrýchliť video',
+        'spomaliť video',
+        'zmena rýchlosti videa',
+        'pretočiť dopredu',
+        'spomalený záber',
+      ],
+    },
+    'normalize-audio': {
+      name: 'Normalizovať zvuk',
+      summary: 'Vyrovnajte hlasitosť zvuku alebo videa tak, aby špička bola tesne pod plnou úrovňou.',
+      keywords: ['normalizácia zvuku', 'zosilniť zvuk', 'hlasitosť', 'normalizovať hlasitosť'],
+    },
+    'change-audio-volume': {
+      name: 'Zmeniť hlasitosť zvuku',
+      summary: 'Zosilnite alebo stlmte zvuk či video, od ticha až po 300 %.',
+      keywords: [
+        'zvýšiť hlasitosť',
+        'zosilniť video',
+        'zosilňovač hlasitosti',
+        'znížiť hlasitosť',
+        'hlasitosť zvuku',
+      ],
+    },
+    'stereo-to-mono': {
+      name: 'Stereo na mono',
+      summary: 'Zmiešajte stereo zvuk do jedného kanála.',
+      keywords: ['previesť stereo na mono', 'mono zvuk', 'zlúčiť kanály', 'stereo do mono'],
+    },
+    'compress-video': {
+      name: 'Komprimovať video',
+      summary: 'Výrazne zmenšite video podľa predvoľby kvality, priamo v prehliadači.',
+      keywords: [
+        'kompresia videa',
+        'zmenšiť video',
+        'zmenšiť veľkosť videa',
+        'zmenšiť video online',
+        'komprimovať video online',
+      ],
+    },
+    'compress-video-to-size': {
+      name: 'Komprimovať video na veľkosť',
+      summary: 'Zadajte veľkosť súboru, napríklad 25 MB, a video zmenšíme tak, aby sa pod ňu zmestilo.',
+      keywords: [
+        'video na presnú veľkosť',
+        'zmenšiť video na mb',
+        'cieľová veľkosť videa',
+        'zmenšiť video na veľkosť',
+      ],
+    },
+    'compress-video-to-10mb': {
+      name: 'Komprimovať video na 10 MB',
+      summary: 'Zmenšite video pod 10 MB, aby sa dalo poslať v chatoch a na fórach.',
+      keywords: ['video pod 10 mb', 'veľkosť videa na discord', 'zmenšiť video na 10 mb', 'video do 10 mb'],
+    },
+    'compress-video-to-25mb': {
+      name: 'Komprimovať video na 25 MB',
+      summary: 'Zmenšite video pod 25 MB, aby sa zmestilo do e-mailu.',
+      keywords: ['video pod 25 mb', 'veľkosť videa do e-mailu', 'video do gmailu', 'zmenšiť video na 25 mb'],
+    },
+    'trim-video': {
+      name: 'Strihať video',
+      summary: 'Odstrihnite začiatok a koniec videa, ak sa dá, bez straty kvality.',
+      keywords: ['strih videa', 'rezač videa', 'orezať video', 'vystrihnúť z videa', 'skrátiť video'],
+    },
+    'video-to-gif': {
+      name: 'Video na GIF',
+      summary: 'Zmeňte klip na animovaný GIF. Vyberte začiatok, dĺžku, rýchlosť a veľkosť.',
+      keywords: ['tvorba gifov', 'previesť video na gif', 'vytvoriť gif', 'klip na gif', 'video do gif'],
+    },
+    'mp4-to-gif': {
+      name: 'MP4 na GIF',
+      summary: 'Preveďte video MP4 na animovaný GIF v prehliadači.',
+      keywords: ['previesť mp4 na gif', 'tvorba gif z mp4', 'mp4 do gif'],
+    },
+    'mov-to-gif': {
+      name: 'MOV na GIF',
+      summary: 'Zmeňte klip MOV z iPhonu na animovaný GIF.',
+      keywords: ['previesť mov na gif', 'video z iphonu na gif', 'mov do gif'],
+    },
+    'webm-to-gif': {
+      name: 'WebM na GIF',
+      summary: 'Zmeňte video WebM alebo nahrávku obrazovky na animovaný GIF.',
+      keywords: ['previesť webm na gif', 'webm do gif', 'nahrávka obrazovky na gif'],
+    },
+    'video-to-images': {
+      name: 'Video na obrázky',
+      summary: 'Uložte snímky z videa ako PNG, JPG alebo WebP: jednu, viac, alebo jednu za pár sekúnd.',
+      keywords: ['extrahovať snímky', 'snímky z videa', 'video na jpg', 'screenshot z videa', 'video na png'],
+    },
+    'audio-trimmer': {
+      name: 'Strih zvuku',
+      summary: 'Strihajte zvuk na vlne, pridajte postupné zosilnenie a stlmenie. Nič sa nenahráva.',
+      keywords: [
+        'rezač zvuku',
+        'orezať audio',
+        'strih audia',
+        'mp3 rezač',
+        'tvorba vyzváňacieho tónu',
+        'editor zvuku',
+      ],
+    },
+    'audio-fade': {
+      name: 'Zosilnenie a stlmenie zvuku',
+      summary: 'Zvuk na začiatku postupne zosilnite a na konci stlmte, podľa zvukovej vlny.',
+      keywords: [
+        'postupné stlmenie zvuku',
+        'postupné zosilnenie hudby',
+        'fade in fade out',
+        'fade out audio',
+      ],
+    },
+    'speech-to-text': {
+      name: 'Reč na text',
+      summary: 'Zmeňte prednášky, hlasové poznámky a videá na text s časovými značkami. Beží v zariadení.',
+      keywords: [
+        'prepis zvuku',
+        'audio na text',
+        'video na text',
+        'prepis prednášky',
+        'hlas na text',
+        'titulky',
+      ],
+    },
+    'voice-recorder': {
+      name: 'Záznamník hlasu',
+      summary: 'Nahrajte svoj hlas mikrofónom a stiahnite si ho. Nič sa nenahráva.',
+      keywords: ['nahrávanie zvuku', 'nahrať hlas', 'online diktafón', 'diktafón', 'nahrávač zvuku'],
+    },
+    'screen-recorder': {
+      name: 'Nahrávanie obrazovky',
+      summary: 'Nahrajte obrazovku, okno alebo kartu, podľa potreby aj so zvukom.',
+      keywords: [
+        'nahrať obrazovku',
+        'záznam obrazovky',
+        'nahrať kartu prehliadača',
+        'screen recorder',
+        'nahrávač obrazovky',
+      ],
+    },
+    'webcam-recorder': {
+      name: 'Nahrávanie z webkamery',
+      summary: 'Nahrajte video kamerou a mikrofónom a stiahnite si ho.',
+      keywords: ['nahrávanie z kamery', 'nahrať webkameru', 'online nahrávač videa', 'webkamera online'],
+    },
+    // Convert & Archive
+    'zip-files': {
+      name: 'Zabaliť do ZIP',
+      summary: 'Zabaľte súbory a priečinky do ZIP priamo v prehliadači.',
+      keywords: ['vytvoriť zip', 'tvorba zip', 'komprimovať súbory', 'zazipovať priečinok', 'zip online'],
+    },
+    'unzip-files': {
+      name: 'Rozbaliť ZIP',
+      summary: 'Otvorte ZIP, prezrite si obsah a uložte len súbory, ktoré chcete.',
+      keywords: ['rozbaliť zip', 'otvoriť zip', 'prehliadač zip', 'rozbalenie zip online', 'unzip online'],
+    },
+    'gzip-compress': {
+      name: 'Komprimovať do GZ',
+      summary: 'Skomprimujte ľubovoľný súbor do .gz vstavaným gzipom prehliadača.',
+      keywords: ['gzip online', 'komprimovať gz', 'vytvoriť gz', 'gzip kompresia'],
+    },
+    'gunzip-file': {
+      name: 'Rozbaliť GZ',
+      summary: 'Rozbaľte súbory .gz v prehliadači.',
+      keywords: ['otvoriť gz', 'gunzip', 'ungzip', 'gz na súbor', 'rozbaliť gz online'],
+    },
+    // Writing
+    'word-counter': {
+      name: 'Počítadlo slov',
+      summary: 'Počíta slová, znaky, vety a čas čítania počas písania.',
+      keywords: ['počet slov', 'spočítať slová', 'čas čítania', 'počítadlo odsekov', 'počítadlo viet'],
+    },
+    'character-counter': {
+      name: 'Počítadlo znakov',
+      summary: 'Počíta znaky s medzerami aj bez nich a kontroluje limity platforiem.',
+      keywords: [
+        'počet znakov',
+        'počítadlo písmen',
+        'limit twitteru',
+        'limit popisu na instagrame',
+        'dĺžka sms',
+      ],
+    },
+    'readability-score': {
+      name: 'Čitateľnosť textu',
+      summary: 'Fleschova čitateľnosť, úroveň ročníka a upozornenia na trpný rod vo vašom texte.',
+      keywords: ['flesch', 'flesch kincaid', 'úroveň čitateľnosti', 'náročnosť textu', 'gunning fog'],
+    },
+    'keyword-density-checker': {
+      name: 'Hustota kľúčových slov',
+      summary: 'Zistite, ktoré slová a frázy sa v texte opakujú najčastejšie a koľkokrát.',
+      keywords: ['počítadlo kľúčových slov', 'frekvencia slov', 'seo', 'frekvencia fráz'],
+    },
+    'reading-time-calculator': {
+      name: 'Kalkulačka času čítania',
+      summary: 'Ako dlho trvá text prečítať potichu a povedať nahlas.',
+      keywords: ['čas prednesu', 'čas čítania', 'dĺžka prejavu', 'dĺžka rečnenia'],
+    },
+    'case-converter': {
+      name: 'Zmena veľkosti písmen',
+      summary: 'VEĽKÉ, malé, Nadpis, Veta, camelCase, snake_case a ďalšie na jednom mieste.',
+      keywords: ['veľké písmená', 'zmeniť veľkosť písmen', 'malé a veľké písmená', 'prevod na veľké písmená'],
+    },
+    'uppercase-converter': {
+      name: 'Na veľké písmená',
+      summary: 'Zmeňte ľubovoľný text na VEĽKÉ PÍSMENA.',
+      keywords: ['na veľké písmená', 'caps lock', 'veľkými písmenami', 'prevod na veľké'],
+    },
+    'lowercase-converter': {
+      name: 'Na malé písmená',
+      summary: 'Zmeňte ľubovoľný text na malé písmená.',
+      keywords: ['na malé písmená', 'malými písmenami', 'prevod na malé'],
+    },
+    'title-case-converter': {
+      name: 'Veľké písmená v nadpise',
+      summary: 'Správne napíšte veľké písmená v nadpise podľa štýlových príručiek.',
+      keywords: ['veľké písmená v názve', 'nadpis veľkými písmenami', 'štýl nadpisu', 'ap štýl nadpisu'],
+    },
+    'sentence-case-converter': {
+      name: 'Veľké písmená vo vetách',
+      summary: 'Opravte text tak, aby sa na začiatku každej vety písalo len prvé veľké písmeno.',
+      keywords: ['oprava caps locku', 'veľké písmeno na začiatku vety', 'opraviť veľké písmená'],
+    },
+    'camel-case-converter': {
+      name: 'Na camelCase',
+      summary: 'Zmeňte slová alebo identifikátory na camelCase.',
+      keywords: ['camelcase', 'pascal case', 'názov premennej', 'camel case'],
+    },
+    'snake-case-converter': {
+      name: 'Na snake_case',
+      summary: 'Zmeňte slová alebo identifikátory na snake_case alebo CONSTANT_CASE.',
+      keywords: ['snake_case', 'podčiarkovník', 'constant case', 'snake case'],
+    },
+    'kebab-case-converter': {
+      name: 'Na kebab-case',
+      summary: 'Zmeňte slová alebo identifikátory na kebab-case.',
+      keywords: ['kebab-case', 'pomlčky v názve', 'dash case', 'kebab case'],
+    },
+    'text-diff-checker': {
+      name: 'Porovnanie textov',
+      summary: 'Porovnajte dva texty vedľa seba a pozrite si každý pridaný a odstránený riadok.',
+      keywords: ['porovnať texty', 'rozdiely v texte', 'diff', 'nájsť rozdiely', 'porovnanie dokumentov'],
+    },
+    'lorem-ipsum-generator': {
+      name: 'Generátor Lorem ipsum',
+      summary: 'Vytvorte zástupné odseky, vety, slová alebo zoznamy jedným kliknutím.',
+      keywords: ['výplňový text', 'zástupný text', 'lorem ipsum', 'ukážkový text', 'lipsum'],
+    },
+    'markdown-editor': {
+      name: 'Editor Markdown',
+      summary: 'Píšte markdown so živým náhľadom a skopírujte alebo stiahnite čisté HTML.',
+      keywords: ['náhľad markdown', 'md editor', 'prehliadač markdown', 'markdown online'],
+    },
+    'markdown-to-html': {
+      name: 'Markdown na HTML',
+      summary: 'Preveďte markdown na bezpečné, čisté HTML, ktoré môžete vložiť kamkoľvek.',
+      keywords: ['md na html', 'previesť markdown', 'markdown do html', 'markdown na html online'],
+    },
+    'markdown-toc-generator': {
+      name: 'Obsah z Markdownu',
+      summary: 'Vytvorte obsah s odkazmi z nadpisov v markdowne.',
+      keywords: ['toc', 'obsah dokumentu', 'obsah readme', 'generátor obsahu'],
+    },
+    'citation-generator': {
+      name: 'Generátor citácií',
+      summary: 'Citujte knihu, web, článok alebo video v štýle APA, MLA, Chicago alebo Harvard.',
+      keywords: ['bibliografia', 'zoznam literatúry', 'citovať', 'citácia zdroja', 'bibliografické odkazy'],
+    },
+    'apa-citation-generator': {
+      name: 'Generátor citácií APA',
+      summary: 'Vytvorte odkazy a citácie v texte podľa APA, 7. vydanie.',
+      keywords: ['apa 7', 'štýl apa', 'apa citácia', 'apa odkaz'],
+    },
+    'mla-citation-generator': {
+      name: 'Generátor citácií MLA',
+      summary: 'Vytvorte záznamy a citácie v texte podľa MLA, 9. vydanie.',
+      keywords: ['mla 9', 'štýl mla', 'mla citácia', 'zoznam použitých diel'],
+    },
+    'chicago-citation-generator': {
+      name: 'Generátor citácií Chicago',
+      summary: 'Vytvorte záznamy bibliografie a poznámky podľa Chicago, 17. vydanie.',
+      keywords: ['štýl chicago', 'turabian', 'poznámky pod čiarou', 'chicago citácia'],
+    },
+    'harvard-referencing-generator': {
+      name: 'Generátor citácií Harvard',
+      summary: 'Vytvorte odkazy a citácie v texte v štýle Harvard.',
+      keywords: ['štýl harvard', 'harvard citácia', 'harvardský odkaz', 'cite them right'],
+    },
+    'bibliography-manager': {
+      name: 'Správca bibliografie',
+      summary: 'Ukladajte citácie vo svojom zariadení, zoraďte ich a exportujte BibTeX alebo RIS.',
+      keywords: ['bibtex', 'ris', 'import do zotera', 'správca citácií', 'zoznam literatúry'],
+    },
+    'remove-duplicate-lines': {
+      name: 'Odstrániť duplicitné riadky',
+      summary: 'Odstráňte zo zoznamu opakujúce sa riadky a ponechajte prvý z každého.',
+      keywords: ['duplicity', 'jedinečné riadky', 'odstrániť duplikáty', 'unikátne riadky'],
+    },
+    'sort-lines': {
+      name: 'Zoradiť riadky',
+      summary: 'Zoraďte riadky od A po Z, podľa čísla alebo dĺžky, vzostupne či zostupne.',
+      keywords: ['zoradiť abecedne', 'zoradiť zoznam', 'usporiadať riadky', 'abecedné zoradenie'],
+    },
+    'shuffle-lines': {
+      name: 'Zamiešať riadky',
+      summary: 'Usporiadajte riadky zoznamu v náhodnom poradí.',
+      keywords: ['náhodný zoznam', 'náhodné poradie', 'premiešať riadky', 'zamiešať zoznam'],
+    },
+    'reverse-lines': {
+      name: 'Obrátiť riadky',
+      summary: 'Obráťte zoznam hore nohami, aby posledný riadok bol prvý.',
+      keywords: ['obrátiť zoznam', 'opačné poradie', 'riadky odzadu'],
+    },
+    'remove-empty-lines': {
+      name: 'Odstrániť prázdne riadky',
+      summary: 'Odstráňte z ľubovoľného textu prázdne riadky.',
+      keywords: ['odstrániť prázdne riadky', 'zmazať prázdne riadky', 'vymazať prázdne riadky'],
+    },
+    'add-line-numbers': {
+      name: 'Pridať čísla riadkov',
+      summary: 'Pridajte číslo pred každý riadok textu.',
+      keywords: ['číslovanie riadkov', 'očíslovať riadky', 'číslovaný zoznam'],
+    },
+    'find-and-replace': {
+      name: 'Nájsť a nahradiť',
+      summary: 'Hromadne nahraďte text, voliteľne s regulárnymi výrazmi.',
+      keywords: ['hľadať a nahradiť', 'hromadné nahradenie', 'nahradiť regex', 'nahradenie textu'],
+    },
+    'text-cleaner': {
+      name: 'Čistenie textu',
+      summary: 'Odstráňte nadbytočné medzery a prázdne riadky, značky HTML a opravte zakrivené úvodzovky.',
+      keywords: [
+        'vyčistiť text',
+        'odstrániť medzery navyše',
+        'odstrániť html značky',
+        'typografické úvodzovky',
+        'odstránenie medzier',
+      ],
+    },
+    'email-extractor': {
+      name: 'Extraktor e-mailov',
+      summary: 'Vytiahnite z ľubovoľného textu všetky e-mailové adresy.',
+      keywords: [
+        'extrahovať e-maily',
+        'nájsť e-mailové adresy',
+        'vytiahnuť e-maily z textu',
+        'získať e-maily',
+      ],
+    },
+    'url-extractor': {
+      name: 'Extraktor URL',
+      summary: 'Vytiahnite z ľubovoľného textu všetky odkazy.',
+      keywords: ['extrahovať url', 'extrahovať odkazy', 'nájsť odkazy', 'vytiahnuť odkazy z textu'],
+    },
+    'number-extractor': {
+      name: 'Extraktor čísel',
+      summary: 'Vytiahnite z ľubovoľného textu všetky čísla.',
+      keywords: ['extrahovať čísla', 'nájsť čísla', 'vytiahnuť čísla z textu'],
+    },
+    'hashtag-extractor': {
+      name: 'Extraktor hashtagov',
+      summary: 'Vytiahnite z ľubovoľného textu všetky hashtagy.',
+      keywords: ['extrahovať hashtagy', 'nájsť hashtagy', 'vytiahnuť hashtagy z textu'],
+    },
+    'phone-number-extractor': {
+      name: 'Extraktor telefónnych čísel',
+      summary: 'Vytiahnite z ľubovoľného textu všetky telefónne čísla.',
+      keywords: ['extrahovať telefónne čísla', 'nájsť telefónne čísla', 'vytiahnuť čísla z textu'],
+    },
+    'fancy-text-generator': {
+      name: 'Generátor ozdobného písma',
+      summary: 'Zmeňte štýl textu na tučný, rukopisný, bublinový a ďalšie fonty Unicode do popisu profilu.',
+      keywords: ['pekné písmo', 'unicode text', 'písma na instagram', 'generátor písma', 'štýlový text'],
+    },
+    'bold-text-generator': {
+      name: 'Generátor tučného textu',
+      summary: 'Vytvorte tučný text, ktorý vložíte do ľubovoľného profilu či príspevku.',
+      keywords: ['tučné písmo', 'unicode tučné', 'tučný text na instagram', 'tučný text'],
+    },
+    'upside-down-text': {
+      name: 'Text hore nohami',
+      summary: 'Otočte text hore nohami pomocou znakov Unicode.',
+      keywords: ['otočený text', 'obrátený text', 'prevrátený text', 'text naopak'],
+    },
+    'strikethrough-text-generator': {
+      name: 'Generátor prečiarknutého textu',
+      summary: 'Prečiarknite text čiarou, ktorá funguje všade.',
+      keywords: ['prečiarknuté písmo', 'prečiarknutý text', 'škrtnúť text', 'preškrtnutý text'],
+    },
+    'slug-generator': {
+      name: 'Generátor slugov',
+      summary: 'Zmeňte nadpis na čistý slug do URL adresy.',
+      keywords: ['slug url', 'trvalý odkaz', 'slugify', 'seo url', 'url adresa z nadpisu'],
+    },
+    'number-to-words': {
+      name: 'Číslo slovom',
+      summary: 'Napíšte ľubovoľné číslo slovami v angličtine, aj s radovými číslovkami.',
+      keywords: ['číslo na text', 'číslo na slová', 'čísla slovom', 'napísať číslo slovom'],
+    },
+    'amount-in-words': {
+      name: 'Suma slovom',
+      summary: 'Napíšte peňažnú sumu slovami, na šeky a faktúry.',
+      keywords: ['suma slovom', 'suma na šek', 'čiastka slovami', 'mena na slová'],
+    },
+    'text-summarizer': {
+      name: 'Zhrnutie textu',
+      summary: 'Vyberie kľúčové vety z dlhého textu, offline a bez AI.',
+      keywords: ['zhrnúť text', 'tldr', 'výťah z textu', 'skrátiť text', 'automatické zhrnutie'],
+    },
+    'spell-checker': {
+      name: 'Kontrola pravopisu a gramatiky',
+      summary: 'Nájdite pravopisné a jednoduché gramatické chyby bez toho, aby sa text niekam posielal.',
+      keywords: ['kontrola pravopisu', 'kontrola gramatiky', 'oprava textu', 'korektúra', 'pravopis online'],
+    },
+    'text-to-handwriting': {
+      name: 'Text na rukopis',
+      summary: 'Zmeňte napísaný text na ručne písané strany zošita a uložte ich ako PDF.',
+      keywords: ['generátor rukopisu', 'písanie úloh rukou', 'zošitový papier', 'rukopis z textu'],
+    },
+    // LaTeX
+    'latex-editor': {
+      name: 'Editor LaTeX',
+      summary: 'Píšte LaTeX a kompilujte skutočné PDF v prehliadači, bez nahrávania.',
+      keywords: [
+        'latex online',
+        'alternatíva overleaf',
+        'kompilovať latex',
+        'xelatex',
+        'pdflatex',
+        'editor tex',
+      ],
+    },
+    'latex-equation-editor': {
+      name: 'Editor rovníc LaTeX',
+      summary: 'Píšte rovnice s živým náhľadom a exportujte PNG alebo SVG.',
+      keywords: ['katex', 'matematické rovnice', 'náhľad latex', 'editor rovníc', 'rovnice online'],
+    },
+    // Study
+    'gpa-calculator': {
+      name: 'Kalkulačka GPA',
+      summary: 'Vypočítajte si GPA za semester s kreditmi na stupnici 4,0, 5,0 alebo britskej.',
+      keywords: [
+        'priemer známok',
+        'gpa na vysokej škole',
+        'gpa za semester',
+        'gpa na strednej škole',
+        'výpočet gpa',
+      ],
+    },
+    'grade-calculator': {
+      name: 'Kalkulačka známok',
+      summary: 'Zistite výslednú známku z predmetu podľa vážených úloh, testov a skúšok.',
+      keywords: ['vážená známka', 'známka z predmetu', 'vážený priemer', 'výpočet známky'],
+    },
+    'final-grade-calculator': {
+      name: 'Kalkulačka záverečnej známky',
+      summary: 'Zistite, koľko musíte získať na záverečnej skúške, aby ste dosiahli cieľovú známku.',
+      keywords: [
+        'kalkulačka záverečnej skúšky',
+        'koľko potrebujem na skúške',
+        'potrebná známka zo skúšky',
+        'výpočet známky zo skúšky',
+      ],
+    },
+    'cumulative-gpa-calculator': {
+      name: 'Kalkulačka kumulatívneho GPA',
+      summary: 'Spojte skoršie GPA s týmto obdobím a zistite nové kumulatívne GPA.',
+      keywords: ['cgpa', 'celkové gpa', 'súhrnné gpa', 'celkový priemer'],
+    },
+    'weighted-gpa-calculator': {
+      name: 'Kalkulačka váženého GPA',
+      summary: 'Započítajte honors a AP predmety na stupnici 5,0.',
+      keywords: ['ap gpa', 'honors gpa', 'stupnica 5,0', 'vážené gpa'],
+    },
+    'percentage-to-gpa-converter': {
+      name: 'Percentá na GPA',
+      summary: 'Zmeňte percentuálne hodnotenie na písmenovú známku a body 4,0.',
+      keywords: ['percentá na gpa', 'prevod známok', 'percentá na písmenovú známku', 'percento na gpa'],
+    },
+    'cgpa-to-percentage-calculator': {
+      name: 'CGPA na percentá',
+      summary: 'Preveďte 10-bodové CGPA na percentá a naopak.',
+      keywords: ['cgpa na percentá', 'percentá na cgpa', 'cgpa na percento', 'prevod cgpa'],
+    },
+    flashcards: {
+      name: 'Kartičky na učenie',
+      summary: 'Vytvárajte balíčky a učte sa opakovaním v odstupoch. Kartičky zostávajú v zariadení.',
+      keywords: [
+        'opakovanie v odstupoch',
+        'alternatíva anki',
+        'učiace kartičky',
+        'fsrs',
+        'memorovanie',
+        'kartičky na učenie online',
+      ],
+    },
+    'words-to-pages-calculator': {
+      name: 'Slová na strany',
+      summary: 'Koľko strán zaberie počet slov podľa písma a riadkovania.',
+      keywords: ['počet strán zo slov', 'koľko strán je 1000 slov', 'dĺžka eseje', 'počet strán'],
+    },
+    'typing-speed-test': {
+      name: 'Test rýchlosti písania',
+      summary: 'Zmerajte rýchlosť písania v slovách za minútu a presnosť.',
+      keywords: [
+        'test písania',
+        'rýchlosť písania',
+        'slová za minútu',
+        'písanie na klávesnici',
+        'nácvik písania',
+      ],
+    },
+    'resume-builder': {
+      name: 'Tvorba životopisu',
+      summary: 'Vytvorte životopis zo šablón so živým náhľadom a uložte ho ako PDF.',
+      keywords: ['životopis', 'tvorba cv', 'generátor životopisu', 'životopis online', 'europass'],
+    },
+    'class-timetable-maker': {
+      name: 'Tvorba rozvrhu hodín',
+      summary: 'Zostavte týždenný rozvrh a exportujte ho ako obrázok alebo PDF.',
+      keywords: ['rozvrh hodín', 'školský rozvrh', 'týždenný plán', 'tvorba rozvrhu'],
+    },
+    'assignment-tracker': {
+      name: 'Sledovanie úloh a termínov',
+      summary: 'Sledujte úlohy a termíny vo svojom zariadení.',
+      keywords: ['plánovač domácich úloh', 'sledovanie termínov', 'plánovač pre študentov', 'zoznam úloh'],
+    },
+    'cover-letter-builder': {
+      name: 'Motivačný list',
+      summary: 'Vyplňte šablónu a uložte motivačný list ako PDF.',
+      keywords: [
+        'tvorba motivačného listu',
+        'šablóna motivačného listu',
+        'motivačný list online',
+        'motivačný list vzor',
+      ],
+    },
+    'chemical-equation-balancer': {
+      name: 'Vyčíslenie chemických rovníc',
+      summary: 'Vyčíslite chemické rovnice a vypočítajte molárnu hmotnosť.',
+      keywords: ['vyčíslenie rovnice', 'molárna hmotnosť', 'stechiometria', 'chemická rovnica'],
+    },
+    'periodic-table': {
+      name: 'Periodická tabuľka',
+      summary: 'Interaktívna periodická tabuľka s údajmi, ktoré študenti hľadajú.',
+      keywords: ['periodická tabuľka prvkov', 'prvky', 'atómová hmotnosť', 'chémia'],
+    },
+    // Calculators
+    'unit-converter': {
+      name: 'Prevodník jednotiek',
+      summary: 'Prevádzajte dĺžku, hmotnosť, teplotu, plochu, objem, rýchlosť, dáta a ďalšie.',
+      keywords: ['prevod jednotiek', 'prevodník mier', 'metrické na anglické jednotky', 'jednotky online'],
+    },
+    'length-converter': {
+      name: 'Prevodník dĺžky',
+      summary: 'Prevádzajte medzi metrami, stopami, palcami, míľami, kilometrami a ďalšími.',
+      keywords: ['prevod dĺžky', 'km na míle', 'stopy na metre', 'cm na palce'],
+    },
+    'weight-converter': {
+      name: 'Prevodník hmotnosti',
+      summary: 'Prevádzajte medzi kilogramami, librami, uncami, stone a tonami.',
+      keywords: ['prevod hmotnosti', 'kg na libry', 'libry na kg', 'gramy na unce'],
+    },
+    'temperature-converter': {
+      name: 'Prevodník teploty',
+      summary: 'Prevádzajte medzi stupňami Celzia, Fahrenheita, Kelvina a Rankina.',
+      keywords: ['celzia na fahrenheita', 'fahrenheita na celzia', 'kelvin', 'prevod teploty'],
+    },
+    'area-converter': {
+      name: 'Prevodník plochy',
+      summary: 'Prevádzajte medzi metrami štvorcovými, akrami, hektármi a štvorcovými stopami.',
+      keywords: ['štvorcové stopy na metre', 'akre na hektáre', 'prevod plochy', 'm2 na ha'],
+    },
+    'volume-converter': {
+      name: 'Prevodník objemu',
+      summary: 'Prevádzajte medzi litrami, galónmi, šálkami, mililitrami a ďalšími.',
+      keywords: ['prevod objemu', 'šálky na ml', 'galóny na litre', 'varenie miery', 'litre na ml'],
+    },
+    'speed-converter': {
+      name: 'Prevodník rýchlosti',
+      summary: 'Prevádzajte medzi km/h, mph, m/s, uzlami a Machom.',
+      keywords: ['kmh na mph', 'mph na kmh', 'uzly', 'prevod rýchlosti', 'm/s na km/h'],
+    },
+    'data-size-converter': {
+      name: 'Prevodník veľkosti dát',
+      summary: 'Prevádzajte bity, bajty, KB, MB, GB, TB a binárne KiB, MiB, GiB.',
+      keywords: ['mb na gb', 'gb na mb', 'veľkosť súboru', 'prevod úložiska', 'bajty na mb'],
+    },
+    'pressure-converter': {
+      name: 'Prevodník tlaku',
+      summary: 'Prevádzajte medzi pascalmi, barmi, psi, atmosférami a mmHg.',
+      keywords: ['psi na bar', 'bar na psi', 'prevod tlaku', 'pascal na bar'],
+    },
+    'energy-converter': {
+      name: 'Prevodník energie',
+      summary: 'Prevádzajte medzi jouly, kalóriami, kWh a BTU.',
+      keywords: ['kalórie na jouly', 'kwh na jouly', 'prevod energie', 'kcal na kj'],
+    },
+    'time-converter': {
+      name: 'Prevodník času',
+      summary: 'Prevádzajte medzi sekundami, minútami, hodinami, dňami, týždňami a rokmi.',
+      keywords: ['hodiny na minúty', 'dni na hodiny', 'prevod času', 'sekundy na minúty'],
+    },
+    'angle-converter': {
+      name: 'Prevodník uhlov',
+      summary: 'Prevádzajte medzi stupňami, radiánmi, gradmi a otáčkami.',
+      keywords: ['stupne na radiány', 'radiány na stupne', 'prevod uhlov'],
+    },
+    'power-converter': {
+      name: 'Prevodník výkonu',
+      summary: 'Prevádzajte medzi wattmi, kilowattmi a konskými silami.',
+      keywords: ['hp na kw', 'kw na hp', 'konské sily', 'kw na koňa', 'prevod výkonu'],
+    },
+    'scientific-calculator': {
+      name: 'Vedecká kalkulačka',
+      summary: 'Goniometria, logaritmy, mocniny a pamäť v kalkulačke, do ktorej môžete písať.',
+      keywords: [
+        'kalkulačka',
+        'goniometrická kalkulačka',
+        'sin cos tan',
+        'matematická kalkulačka',
+        'kalkulačka online',
+      ],
+    },
+    'graphing-calculator': {
+      name: 'Grafická kalkulačka',
+      summary: 'Vykresľujte funkcie, pridávajte posuvníky a čítajte hodnoty z grafu.',
+      keywords: [
+        'graf funkcie',
+        'vykresliť funkciu',
+        'graf rovnice',
+        'kreslenie grafov',
+        'alternatíva desmos',
+      ],
+    },
+    'percentage-calculator': {
+      name: 'Kalkulačka percent',
+      summary: 'X % z Y, koľko percent, zmena v percentách a ďalšie na jednej stránke.',
+      keywords: ['percentá', 'koľko percent', 'výpočet percent', 'percento z čísla', 'kalkulačka percent'],
+    },
+    'percentage-change-calculator': {
+      name: 'Zmena v percentách',
+      summary: 'Zistite percentuálny nárast alebo pokles z jedného čísla na druhé.',
+      keywords: ['percentuálna zmena', 'percentuálny nárast', 'percentuálny pokles', 'o koľko percent'],
+    },
+    'percentage-increase-calculator': {
+      name: 'Zvýšenie o percentá',
+      summary: 'Pridajte k číslu percentá.',
+      keywords: ['pripočítať percentá', 'zvýšiť o percentá', 'prirážka', 'pripočítanie dph'],
+    },
+    'percentage-decrease-calculator': {
+      name: 'Zníženie o percentá',
+      summary: 'Odpočítajte od čísla percentá.',
+      keywords: ['odpočítať percentá', 'znížiť o percentá', 'odpočet percent'],
+    },
+    'percentage-difference-calculator': {
+      name: 'Percentuálny rozdiel',
+      summary: 'Zistite, ako ďaleko sú dve čísla od seba v percentách.',
+      keywords: ['percentuálny rozdiel', 'relatívny rozdiel', 'rozdiel v percentách'],
+    },
+    'age-calculator': {
+      name: 'Kalkulačka veku',
+      summary: 'Váš presný vek v rokoch, mesiacoch a dňoch a ďalšie narodeniny.',
+      keywords: [
+        'koľko mám rokov',
+        'výpočet veku',
+        'odpočet do narodenín',
+        'kalkulačka veku podľa dátumu narodenia',
+      ],
+    },
+    'date-difference-calculator': {
+      name: 'Rozdiel medzi dátumami',
+      summary: 'Dni, týždne, mesiace a roky medzi dvoma dátumami.',
+      keywords: ['dni medzi dátumami', 'kalkulačka dátumov', 'koľko dní do', 'počet dní medzi dátumami'],
+    },
+    'add-days-to-date': {
+      name: 'Pripočítať dni k dátumu',
+      summary: 'Pripočítajte alebo odpočítajte dni, týždne, mesiace či roky od dátumu.',
+      keywords: ['kalkulačka dátumov', 'dni od dátumu', 'aký dátum bude o 90 dní', 'pripočítať dni'],
+    },
+    'working-days-calculator': {
+      name: 'Kalkulačka pracovných dní',
+      summary: 'Spočítajte pracovné dni medzi dátumami alebo pridajte pracovné dni, so sviatkami.',
+      keywords: ['pracovné dni', 'počet pracovných dní', 'výpočet pracovných dní', 'networkdays'],
+    },
+    'week-number-calculator': {
+      name: 'Číslo týždňa',
+      summary: 'Zistite číslo týždňa ISO a deň v roku pre ľubovoľný dátum.',
+      keywords: ['ktorý je týždeň', 'iso týždeň', 'deň v roku', 'kalendárny týždeň'],
+    },
+    'bmi-calculator': {
+      name: 'Kalkulačka BMI',
+      summary: 'Vypočítajte index telesnej hmotnosti a zdravé rozpätie hmotnosti pre vašu výšku.',
+      keywords: ['index telesnej hmotnosti', 'zdravá hmotnosť', 'výpočet bmi', 'bmi kalkulačka'],
+    },
+    'loan-calculator': {
+      name: 'Úverová kalkulačka',
+      summary: 'Mesačná splátka, celkový úrok a úplný splátkový kalendár.',
+      keywords: ['splátka úveru', 'splátkový kalendár', 'amortizácia', 'kalkulačka úveru', 'výpočet pôžičky'],
+    },
+    'emi-calculator': {
+      name: 'Kalkulačka EMI',
+      summary: 'Vypočítajte mesačnú splátku úveru a pozrite si rozdelenie úroku.',
+      keywords: ['mesačná splátka', 'splátka auta', 'splátka na dom', 'výpočet emi'],
+    },
+    'mortgage-calculator': {
+      name: 'Hypotekárna kalkulačka',
+      summary: 'Mesačná splátka hypotéky s daňou z nehnuteľnosti, poistením a poplatkami.',
+      keywords: ['hypotéka', 'splátka hypotéky', 'kalkulačka hypotéky', 'hypotekárny úver'],
+    },
+    'compound-interest-calculator': {
+      name: 'Kalkulačka zloženého úroku',
+      summary: 'Pozrite si, ako sa úspory zhodnocujú s úrokom a pravidelnými vkladmi.',
+      keywords: ['zložený úrok', 'kalkulačka úspor', 'rast investície', 'úrokový kalkulátor'],
+    },
+    'discount-calculator': {
+      name: 'Kalkulačka zľavy',
+      summary: 'Cena po zľave, v prípade potreby aj s daňou.',
+      keywords: ['cena po zľave', 'percentuálna zľava', 'zľava v percentách', 'kalkulačka zľavových kupónov'],
+    },
+    'tip-calculator': {
+      name: 'Kalkulačka sprepitného',
+      summary: 'Vypočítajte sprepitné a rozdeľte účet medzi priateľov.',
+      keywords: ['rozdeliť účet', 'sprepitné', 'delenie účtu', 'výpočet sprepitného'],
+    },
+    'salary-converter': {
+      name: 'Hodinová mzda na plat',
+      summary: 'Preveďte hodinovú mzdu na ročný plat a naopak, s odhadom čistého.',
+      keywords: ['hodinová mzda na plat', 'ročný plat', 'hodinová mzda', 'čistá mzda'],
+    },
+    'profit-margin-calculator': {
+      name: 'Kalkulačka marže',
+      summary: 'Zisk, marža a prirážka z nákladov a ceny.',
+      keywords: ['kalkulačka prirážky', 'hrubá marža', 'predajná cena', 'výpočet marže'],
+    },
+    'break-even-calculator': {
+      name: 'Bod zvratu',
+      summary: 'Koľko kusov musíte predať, aby ste pokryli náklady.',
+      keywords: ['bod zvratu', 'kalkulačka bodu zvratu', 'break even'],
+    },
+    'roi-calculator': {
+      name: 'Kalkulačka ROI',
+      summary: 'Návratnosť investície v percentách.',
+      keywords: ['návratnosť investície', 'výpočet roi', 'roi online'],
+    },
+    'fraction-calculator': {
+      name: 'Kalkulačka zlomkov',
+      summary: 'Sčítajte, odčítajte, násobte a delte zlomky a zmiešané čísla.',
+      keywords: ['krátenie zlomkov', 'zmiešané čísla', 'zlomok na desatinné číslo', 'počítanie so zlomkami'],
+    },
+    'quadratic-equation-solver': {
+      name: 'Kvadratická rovnica',
+      summary: 'Vyriešte ax² + bx + c = 0 krok za krokom, aj s komplexnými koreňmi.',
+      keywords: ['kvadratická rovnica kalkulačka', 'diskriminant', 'korene rovnice', 'vrchol paraboly'],
+    },
+    'linear-equation-solver': {
+      name: 'Sústava lineárnych rovníc',
+      summary: 'Vyriešte sústavy lineárnych rovníc s 2 až 6 neznámymi.',
+      keywords: ['sústava rovníc', 'riešenie sústavy rovníc', 'lineárne rovnice'],
+    },
+    'matrix-calculator': {
+      name: 'Kalkulačka matíc',
+      summary: 'Sčítajte, násobte, transponujte, invertujte matice a počítajte determinanty.',
+      keywords: ['determinant', 'inverzná matica', 'násobenie matíc', 'matice online'],
+    },
+    'permutation-combination-calculator': {
+      name: 'Permutácie a kombinácie',
+      summary: 'nPr, nCr a faktoriály, presne pre ľubovoľne veľké čísla.',
+      keywords: ['ncr', 'npr', 'faktoriál', 'kombinácie', 'kombinačné číslo'],
+    },
+    'prime-factorization-calculator': {
+      name: 'Rozklad na prvočinitele',
+      summary: 'Rozložte číslo na prvočinitele a zistite, či je prvočíslo.',
+      keywords: ['prvočíslo', 'je to prvočíslo', 'prvočinitele', 'rozklad čísla'],
+    },
+    'statistics-calculator': {
+      name: 'Štatistická kalkulačka',
+      summary: 'Priemer, medián, modus, kvartily a smerodajná odchýlka pre ľubovoľný súbor dát.',
+      keywords: ['popisná štatistika', 'výpočet priemeru', 'kalkulačka mediánu', 'rozpätie'],
+    },
+    'standard-deviation-calculator': {
+      name: 'Smerodajná odchýlka',
+      summary: 'Výberová a základná smerodajná odchýlka a rozptyl, s postupom.',
+      keywords: ['rozptyl', 'kalkulačka rozptylu', 'výpočet smerodajnej odchýlky', 'štandardná odchýlka'],
+    },
+    'number-base-converter': {
+      name: 'Prevod číselných sústav',
+      summary: 'Prevádzajte medzi dvojkovou, osmičkovou, desiatkovou, šestnástkovou a sústavou do 36.',
+      keywords: [
+        'binárne na desiatkové',
+        'hex na desiatkové',
+        'desiatkové na binárne',
+        'číselná sústava',
+        'dvojková sústava',
+      ],
+    },
+    'currency-converter': {
+      name: 'Prevodník mien',
+      summary: 'Prevádzajte peniaze podľa denných kurzov, uložených pre použitie offline.',
+      keywords: ['výmenný kurz', 'kurzy mien', 'forex', 'prepočet mien', 'kalkulačka mien'],
+    },
+    // Dev & Data
+    'json-formatter': {
+      name: 'Formátovač JSON',
+      summary: 'Prehľadne naformátujte JSON s presným riadkom a stĺpcom každej chyby.',
+      keywords: ['formátovať json', 'upraviť json', 'odsadenie json', 'prehliadač json', 'json beautifier'],
+    },
+    'json-validator': {
+      name: 'Validátor JSON',
+      summary: 'Skontrolujte JSON a zistite presne, kde je chyba, v zrozumiteľnej reči.',
+      keywords: ['kontrola json', 'overiť json', 'chyba v json', 'syntax json', 'validácia json'],
+    },
+    'json-minifier': {
+      name: 'Minifikátor JSON',
+      summary: 'Odstráňte z JSON medzery a zmenšite ho na najmenšiu možnú veľkosť.',
+      keywords: ['komprimovať json', 'minifikovať json', 'zmenšiť json', 'json minify'],
+    },
+    'json-to-csv': {
+      name: 'JSON na CSV',
+      summary: 'Zmeňte zoznam JSON na súbor CSV, ktorý sa otvorí v Exceli alebo Tabuľkách.',
+      keywords: ['previesť json na csv', 'excel', 'tabuľka', 'json do csv', 'json na excel'],
+    },
+    'csv-to-json': {
+      name: 'CSV na JSON',
+      summary: 'Preveďte riadky CSV na pole JSON, s automatickým rozpoznaním oddeľovača.',
+      keywords: ['previesť csv na json', 'excel na json', 'tsv', 'csv do json'],
+    },
+    'json-to-yaml': {
+      name: 'JSON na YAML',
+      summary: 'Zmeňte JSON na prehľadné YAML jedným kliknutím.',
+      keywords: ['previesť json na yaml', 'yml', 'json do yaml'],
+    },
+    'yaml-to-json': {
+      name: 'YAML na JSON',
+      summary: 'Preveďte YAML (aj viacdokumentové) na naformátovaný JSON.',
+      keywords: ['previesť yaml na json', 'yml', 'yaml do json'],
+    },
+    'json-to-typescript': {
+      name: 'JSON na TypeScript',
+      summary: 'Vygenerujte typy TypeScript zo vzorky JSON.',
+      keywords: ['interface', 'typy', 'ts', 'quicktype', 'json do typescript'],
+    },
+    'json-sort-keys': {
+      name: 'Zoradenie kľúčov JSON',
+      summary: 'Zoraďte všetky kľúče v súbore JSON abecedne.',
+      keywords: ['zoradiť json', 'abecedne', 'poradie kľúčov', 'json sort'],
+    },
+    'base64-encode': {
+      name: 'Kódovať Base64',
+      summary: 'Zakódujte text alebo ľubovoľný súbor do Base64, štandardného alebo bezpečného pre URL.',
+      keywords: ['kódovanie base64', 'base64 obrázok', 'data uri', 'zakódovať base64', 'base64 online'],
+    },
+    'base64-decode': {
+      name: 'Dekódovať Base64',
+      summary: 'Dekódujte Base64 späť na text alebo ho stiahnite ako súbor.',
+      keywords: ['dekódovanie base64', 'base64 na text', 'base64 na súbor', 'odkódovať base64'],
+    },
+    'url-encode': {
+      name: 'Kódovať URL',
+      summary: 'Zakódujte text percentami, aby bol bezpečný v odkaze.',
+      keywords: ['percentové kódovanie', 'urlencode', 'kódovanie url', 'zakódovať url'],
+    },
+    'url-decode': {
+      name: 'Dekódovať URL',
+      summary: 'Dekódujte %20 a ďalší text kódovaný percentami.',
+      keywords: ['percentové dekódovanie', 'urldecode', 'dekódovanie url', 'odkódovať url'],
+    },
+    'html-entities-encoder': {
+      name: 'Kódovať entity HTML',
+      summary: 'Ošetrite < > & a úvodzovky, aby bol text bezpečný v HTML.',
+      keywords: ['escape html', 'ošetriť html', 'html entity', 'kódovanie html'],
+    },
+    'html-entities-decoder': {
+      name: 'Dekódovať entity HTML',
+      summary: 'Zmeňte &amp; &lt; &#39; a ďalšie entity späť na text.',
+      keywords: ['unescape html', 'dekódovať html', 'dekódovanie entít', 'html entity na text'],
+    },
+    'jwt-decoder': {
+      name: 'Dekodér JWT',
+      summary: 'Prečítajte hlavičku a obsah JSON Web Tokenu bez toho, aby ste ho niekam posielali.',
+      keywords: ['jwt', 'token', 'bearer', 'dekódovať jwt', 'claims'],
+    },
+    'hash-generator': {
+      name: 'Generátor hashov',
+      summary: 'Hashe MD5, SHA-1, SHA-256, SHA-512, SHA-3 a BLAKE3 pre ľubovoľný text.',
+      keywords: ['kontrolný súčet', 'digest', 'md5', 'sha256', 'generátor hash'],
+    },
+    'md5-hash-generator': {
+      name: 'Generátor hashov MD5',
+      summary: 'Získajte hash MD5 textu alebo súboru.',
+      keywords: ['kontrolný súčet md5', 'md5 online', 'md5 hash', 'md5 súbor'],
+    },
+    'sha256-hash-generator': {
+      name: 'Generátor hashov SHA-256',
+      summary: 'Získajte hash SHA-256 textu alebo súboru.',
+      keywords: ['kontrolný súčet sha256', 'sha-256', 'sha256 online', 'sha256 hash'],
+    },
+    'hmac-generator': {
+      name: 'Generátor HMAC',
+      summary: 'Podpíšte správu tajným kľúčom pomocou HMAC-SHA256 a ďalších.',
+      keywords: ['hmac sha256', 'podpis', 'hash s kľúčom', 'hmac online'],
+    },
+    'file-checksum': {
+      name: 'Kontrolný súčet súboru',
+      summary: 'Vypočítajte a overte hash ľubovoľného súboru, aj viacgigabajtového.',
+      keywords: [
+        'hash súboru',
+        'overiť stiahnutie',
+        'sha256 súboru',
+        'md5 súboru',
+        'kontrola integrity súboru',
+      ],
+    },
+    'uuid-generator': {
+      name: 'Generátor UUID',
+      summary: 'Vygenerujte UUID v4 a v7, jeden alebo tisíce naraz.',
+      keywords: ['guid', 'uuid v4', 'uuid v7', 'hromadné uuid', 'generátor guid'],
+    },
+    'nanoid-generator': {
+      name: 'Generátor NanoID',
+      summary: 'Vygenerujte krátke náhodné ID bezpečné pre URL s vlastnou dĺžkou a abecedou.',
+      keywords: ['nano id', 'krátke id', 'náhodný reťazec', 'nanoid online'],
+    },
+    'ulid-generator': {
+      name: 'Generátor ULID',
+      summary: 'Vygenerujte zoraditeľné ULID a prečítajte si čas, ktorý obsahujú.',
+      keywords: ['ulid', 'zoraditeľné id', 'ulid online'],
+    },
+    'unix-timestamp-converter': {
+      name: 'Prevodník Unix času',
+      summary: 'Prevádzajte čas Unix na dátum a naopak, v ľubovoľnom časovom pásme.',
+      keywords: ['epoch', 'časová pečiatka', 'epoch prevodník', 'milisekundy', 'unix timestamp'],
+    },
+    'regex-tester': {
+      name: 'Tester regulárnych výrazov',
+      summary: 'Testujte regulárne výrazy naživo, so skupinami, vysvetlením a nahrádzaním.',
+      keywords: ['regex', 'regulárny výraz', 'regex test', 'vysvetlenie regex', 'regulárne výrazy online'],
+    },
+    'cron-expression-explainer': {
+      name: 'Vysvetlenie výrazu cron',
+      summary: 'Vysvetlite plán cron slovami a zobrazte jeho ďalšie spustenia.',
+      keywords: ['crontab', 'pomocník cron', 'generátor cron', 'plánovač', 'cron výraz'],
+    },
+    'api-tester': {
+      name: 'Tester API',
+      summary: 'Posielajte požiadavky HTTP a čítajte odpoveď: parametre, hlavičky, telo, autorizácia.',
+      keywords: [
+        'rest klient',
+        'http klient',
+        'tester rest api',
+        'curl',
+        'požiadavka api',
+        'testovať api online',
+      ],
+    },
+    'xml-formatter': {
+      name: 'Formátovač XML',
+      summary: 'Naformátujte a overte XML.',
+      keywords: ['validátor xml', 'formátovať xml', 'xml online', 'prehľadné xml'],
+    },
+    'sql-formatter': {
+      name: 'Formátovač SQL',
+      summary: 'Naformátujte a minifikujte dopyty SQL.',
+      keywords: ['formátovať sql', 'sql beautifier', 'upraviť sql', 'sql online'],
+    },
+    'code-beautifier': {
+      name: 'Formátovač HTML, CSS a JS',
+      summary: 'Naformátujte a minifikujte HTML, CSS a JavaScript.',
+      keywords: ['formátovač html', 'formátovač css', 'minifikátor js', 'formátovať kód'],
+    },
+    'csv-viewer': {
+      name: 'Prehliadač a editor CSV',
+      summary: 'Otvorte, zoraďte, filtrujte a upravujte súbory CSV.',
+      keywords: ['editor csv', 'otvoriť csv', 'čistenie csv', 'csv online'],
+    },
+    'csv-charts': {
+      name: 'Grafy z CSV',
+      summary: 'Vytvorte rýchly graf zo súboru CSV.',
+      keywords: ['graf z csv', 'csv na graf', 'graf zo súboru csv'],
+    },
+    'mock-data-generator': {
+      name: 'Generátor testovacích dát',
+      summary: 'Vygenerujte falošné mená, adresy a riadky ako JSON alebo CSV.',
+      keywords: ['falošné dáta', 'testovacie dáta', 'faker', 'ukážkové dáta', 'náhodné mená'],
+    },
+    'http-status-codes': {
+      name: 'Stavové kódy HTTP',
+      summary: 'Vyhľadávateľný prehľad všetkých stavových kódov HTTP.',
+      keywords: ['404', '500', 'chyby http', 'kódy http', 'stavový kód'],
+    },
+    'curl-to-code': {
+      name: 'cURL na kód',
+      summary: 'Preveďte príkaz cURL na fetch, axios alebo Python.',
+      keywords: ['curl na fetch', 'curl na python', 'curl do javascript', 'previesť curl'],
+    },
+    // Color & Design
+    'color-picker': {
+      name: 'Výber a prevod farieb',
+      summary: 'Vyberte farbu a získajte HEX, RGB, HSL, OKLCH a ďalšie.',
+      keywords: ['prevodník farieb', 'výber farby', 'pipeta', 'hex', 'kódy farieb'],
+    },
+    'hex-to-rgb': {
+      name: 'HEX na RGB',
+      summary: 'Preveďte farebný kód HEX na RGB.',
+      keywords: ['hex na rgb prevodník', 'rgb', 'hex do rgb', 'kód farby na rgb'],
+    },
+    'rgb-to-hex': {
+      name: 'RGB na HEX',
+      summary: 'Preveďte hodnoty RGB na farebný kód HEX.',
+      keywords: ['rgb na hex prevodník', 'hex kód', 'rgb do hex', 'rgb na kód farby'],
+    },
+    'hex-to-hsl': {
+      name: 'HEX na HSL',
+      summary: 'Preveďte farebný kód HEX na HSL.',
+      keywords: ['hsl', 'hex na hsl prevodník', 'hex do hsl'],
+    },
+    'oklch-converter': {
+      name: 'Prevodník farieb OKLCH',
+      summary: 'Preveďte ľubovoľnú farbu na OKLCH, OKLAB a LCH.',
+      keywords: ['oklab', 'oklch', 'lch', 'css color 4'],
+    },
+    'palette-generator': {
+      name: 'Generátor farebných paliet',
+      summary: 'Vytvorte ladiace farebné palety z jednej farby.',
+      keywords: ['farebná schéma', 'komplementárne farby', 'triáda', 'analogické farby', 'harmónia farieb'],
+    },
+    'color-palette-from-image': {
+      name: 'Farebná paleta z obrázka',
+      summary: 'Získajte hlavné farby z ľubovoľnej fotky.',
+      keywords: ['farby z obrázka', 'extraktor farieb', 'dominantná farba', 'farby z fotky'],
+    },
+    'gradient-generator': {
+      name: 'Generátor CSS prechodov',
+      summary: 'Navrhnite lineárne, kruhové a kónické prechody a skopírujte CSS.',
+      keywords: ['css gradient', 'farebný prechod', 'lineárny gradient', 'kónický gradient', 'pozadie'],
+    },
+    'contrast-checker': {
+      name: 'Kontrola kontrastu',
+      summary: 'Skontrolujte farby textu a pozadia podľa WCAG AA a AAA.',
+      keywords: ['wcag', 'prístupnosť', 'kontrast farieb', 'a11y', 'kontrast textu'],
+    },
+    'color-shades-generator': {
+      name: 'Generátor odtieňov farby',
+      summary: 'Vytvorte stupnicu odtieňov od 50 do 950 z ľubovoľnej farby.',
+      keywords: ['odtiene farby', 'tailwind farby', 'farebná stupnica', 'svetlejšie a tmavšie odtiene'],
+    },
+    'random-color-generator': {
+      name: 'Náhodná farba',
+      summary: 'Vygenerujte príjemné náhodné farby.',
+      keywords: ['náhodný hex', 'náhodné farby', 'generátor farieb'],
+    },
+    'box-shadow-generator': {
+      name: 'Generátor CSS tieňov',
+      summary: 'Vytvorte vrstvené, jemné tiene boxov a skopírujte CSS.',
+      keywords: ['css tieň', 'box shadow', 'vrhaný tieň', 'vrstvený tieň'],
+    },
+    'glassmorphism-generator': {
+      name: 'Generátor glassmorphism CSS',
+      summary: 'Vytvorte efekt matného skla s rozmazaním pozadia.',
+      keywords: ['matné sklo', 'backdrop filter', 'sklenený efekt', 'glass ui'],
+    },
+    'px-to-rem': {
+      name: 'Prevodník PX na REM',
+      summary: 'Prevádzajte pixely na rem a rem na pixely.',
+      keywords: ['rem na px', 'jednotky css', 'em', 'px do rem'],
+    },
+    'type-scale-calculator': {
+      name: 'Kalkulačka typografickej stupnice',
+      summary: 'Vytvorte modulárnu stupnicu veľkostí písma zo základnej veľkosti a pomeru.',
+      keywords: ['stupnica veľkostí písma', 'modulárna stupnica', 'typografia', 'veľkosti písma'],
+    },
+    // QR & Generators
+    'qr-code-generator': {
+      name: 'Generátor QR kódov',
+      summary: 'Vytvorte QR kódy pre odkazy, text, Wi-Fi, kontakty a ďalšie. Stiahnite ako SVG.',
+      keywords: ['qr kód', 'vytvoriť qr kód', 'tvorba qr kódu', 'qr kód zadarmo', 'qr generátor'],
+    },
+    'url-qr-code': {
+      name: 'QR kód z URL',
+      summary: 'Zmeňte ľubovoľnú webovú adresu na QR kód.',
+      keywords: ['qr kód odkazu', 'qr kód webu', 'qr kód z odkazu', 'qr z url'],
+    },
+    'wifi-qr-code': {
+      name: 'QR kód pre Wi-Fi',
+      summary: 'Nechajte hostí pripojiť sa na vaše Wi-Fi naskenovaním QR kódu.',
+      keywords: ['wifi qr', 'qr kód wifi', 'qr kód siete', 'pripojenie na wifi cez qr'],
+    },
+    'vcard-qr-code': {
+      name: 'QR kód vizitky (vCard)',
+      summary: 'Zdieľajte svoje kontaktné údaje pomocou QR kódu.',
+      keywords: ['qr kontakt', 'qr vizitka', 'vcard qr', 'qr kód vizitky'],
+    },
+    'email-qr-code': {
+      name: 'QR kód pre e-mail',
+      summary: 'Vytvorte QR kód, ktorý otvorí pripravený e-mail na odoslanie.',
+      keywords: ['qr kód e-mailu', 'mailto qr', 'qr na e-mail', 'qr kód s e-mailom'],
+    },
+    'sms-qr-code': {
+      name: 'QR kód pre SMS',
+      summary: 'Vytvorte QR kód, ktorý otvorí textovú správu.',
+      keywords: ['qr kód sms', 'qr správa', 'qr na sms', 'qr kód textovej správy'],
+    },
+    'qr-code-scanner': {
+      name: 'Čítačka QR kódov',
+      summary: 'Naskenujte QR kód kamerou alebo z obrázka.',
+      keywords: ['čítačka qr', 'skenovať qr kód', 'qr skener', 'naskenovať qr kód'],
+    },
+    'invoice-generator': {
+      name: 'Generátor faktúr',
+      summary: 'Vytvorte faktúru s položkami, daňou a zľavami, uloženú len vo vašom zariadení.',
+      keywords: ['tvorba faktúr', 'faktúra zadarmo', 'fakturácia', 'faktúra online', 'vystaviť faktúru'],
+    },
+    'receipt-generator': {
+      name: 'Generátor pokladničných dokladov',
+      summary: 'Vytvorte jednoduchý doklad o platbe.',
+      keywords: ['tvorba dokladu', 'potvrdenka', 'príjmový doklad', 'doklad o platbe'],
+    },
+    'wheel-spinner': {
+      name: 'Koleso šťastia',
+      summary: 'Roztočte koleso s menami alebo možnosťami a získajte férového náhodného víťaza.',
+      keywords: ['náhodný výber kolesom', 'točiť kolesom', 'výber mena', 'koleso mien', 'točenie kolesa'],
+    },
+    'random-name-picker': {
+      name: 'Náhodný výber mena',
+      summary: 'Vyberte zo zoznamu náhodne jedno alebo viac mien.',
+      keywords: ['náhodný výber', 'tombola', 'súťaž', 'žrebovanie', 'losovanie mien'],
+    },
+    'random-number-generator': {
+      name: 'Generátor náhodných čísel',
+      summary: 'Náhodné čísla v ľubovoľnom rozsahu, s opakovaním aj bez neho.',
+      keywords: ['náhodné číslo', 'náhodné celé číslo', 'čísla do lotérie', 'rng', 'losovanie čísel'],
+    },
+    'dice-roller': {
+      name: 'Hádzanie kockou',
+      summary: 'Hádžte kockami d6, d20 alebo akýmikoľvek, napríklad 3d8+2.',
+      keywords: ['hodiť kockou', 'd20', 'kocka online', 'kocky dnd', 'hod kockou'],
+    },
+    'coin-flip': {
+      name: 'Hod mincou',
+      summary: 'Hoďte férovou mincou raz alebo viackrát.',
+      keywords: ['hlava alebo znak', 'hodiť mincou', 'minca online', 'orol alebo pismo'],
+    },
+    'team-generator': {
+      name: 'Náhodné tímy',
+      summary: 'Rozdeľte zoznam mien na férové náhodné tímy.',
+      keywords: ['výber tímov', 'tvorba skupín', 'náhodné skupiny', 'rozdelenie do tímov'],
+    },
+    'utm-link-builder': {
+      name: 'Tvorba odkazov UTM',
+      summary: 'Pridajte k ľubovoľnému odkazu sledovacie parametre UTM.',
+      keywords: ['utm builder', 'url kampane', 'sledovací odkaz', 'utm parametre'],
+    },
+    'tracking-link-cleaner': {
+      name: 'Čistenie sledovacích odkazov',
+      summary: 'Odstráňte z odkazov sledovanie utm_, fbclid a gclid.',
+      keywords: ['odstrániť utm', 'vyčistiť url', 'odstrániť sledovanie', 'vyčistiť odkaz'],
+    },
+    'calendar-event-generator': {
+      name: 'Udalosť do kalendára (ICS)',
+      summary: 'Vytvorte súbor .ics, ktorý pridá udalosť do ľubovoľného kalendára.',
+      keywords: ['súbor ics', 'pridať do kalendára', 'icalendar', 'vytvoriť udalosť', 'ics online'],
+    },
+    'barcode-generator': {
+      name: 'Generátor čiarových kódov',
+      summary: 'Vytvorte čiarové kódy Code 128, EAN a UPC.',
+      keywords: ['ean', 'upc', 'code128', 'čiarový kód', 'tvorba čiarového kódu'],
+    },
+    'signature-maker': {
+      name: 'Tvorba podpisu',
+      summary: 'Nakreslite alebo napíšte podpis a stiahnite ho ako priehľadné PNG.',
+      keywords: ['elektronický podpis', 'generátor podpisu', 'podpis online', 'vytvoriť podpis'],
+    },
+    // Privacy & Security
+    'password-generator': {
+      name: 'Generátor hesiel',
+      summary: 'Vytvorte silné náhodné heslá pomocou bezpečného generátora náhodných čísel v prehliadači.',
+      keywords: ['náhodné heslo', 'silné heslo', 'bezpečné heslo', 'vytvoriť heslo', 'generátor hesla'],
+    },
+    'password-strength-checker': {
+      name: 'Sila hesla',
+      summary: 'Zistite, ako dlho by heslo vydržalo, bez toho, aby sa niekam posielalo.',
+      keywords: ['kontrola hesla', 'test hesla', 'zxcvbn', 'aké je heslo silné', 'overenie hesla'],
+    },
+    'passphrase-generator': {
+      name: 'Generátor prístupových fráz',
+      summary: 'Vytvorte ľahko zapamätateľné prístupové frázy z náhodných slov.',
+      keywords: ['diceware', 'heslo zo slov', 'zapamätateľné heslo', 'heslová fráza', 'frázové heslo'],
+    },
+    'api-key-generator': {
+      name: 'Generátor kľúčov API',
+      summary: 'Vygenerujte náhodné tokeny v hex, Base64 alebo alfanumericky.',
+      keywords: ['generátor tokenov', 'tajný kľúč', 'náhodný hex', 'api token', 'api kľúč'],
+    },
+    'text-encryptor': {
+      name: 'Šifrovanie textu',
+      summary: 'Zašifrujte správu heslom pomocou AES-256. Nič sa neposiela online.',
+      keywords: [
+        'šifrovanie aes',
+        'zašifrovať text',
+        'dešifrovať text',
+        'bezpečná správa',
+        'šifrovanie správ',
+      ],
+    },
+    'file-encryptor': {
+      name: 'Šifrovanie súborov',
+      summary: 'Zamknite ľubovoľný súbor heslom pomocou AES-256, priamo v prehliadači.',
+      keywords: ['zašifrovať súbor', 'zaheslovať súbor', 'dešifrovať súbor', 'šifrovanie súborov online'],
+    },
+    'metadata-cleaner': {
+      name: 'Čistenie metadát',
+      summary: 'Odstráňte skryté metadáta z obrázkov, PDF a súborov Office.',
+      keywords: [
+        'odstrániť metadáta',
+        'vyčistiť súbor',
+        'odstránenie metadát zo súboru',
+        'anonymizovať súbor',
+      ],
+    },
+    'browser-privacy-check': {
+      name: 'Test súkromia prehliadača',
+      summary: 'Pozrite si, čo o vás prezrádza váš prehliadač.',
+      keywords: ['aký mám prehliadač', 'odtlačok prehliadača', 'fingerprint', 'súkromie v prehliadači'],
+    },
+    'network-proof-badge': {
+      name: 'Dôkaz bez nahrávania',
+      summary: 'Živý dôkaz, že sa pri používaní nástroja nič nenahráva.',
+      keywords: ['bez nahrávania', 'dôkaz súkromia', 'sieťová aktivita', 'nič sa nenahráva'],
+    },
+    // Time & Focus
+    'pomodoro-timer': {
+      name: 'Pomodoro časovač',
+      summary: 'Cykly sústredenia a prestávok so zvukom na konci každého, priamo v prehliadači.',
+      keywords: [
+        'pomodoro technika',
+        'časovač na učenie',
+        'časovač sústredenia',
+        '25 minútový časovač',
+        'pomodoro',
+      ],
+    },
+    'countdown-timer': {
+      name: 'Odpočet do dátumu',
+      summary: 'Odpočítavajte do dátumu a zdieľajte odkaz s názvom udalosti.',
+      keywords: [
+        'odpočet do dátumu',
+        'koľko dní do',
+        'odpočet udalosti',
+        'odpočet do vianoc',
+        'odpočítavanie',
+      ],
+    },
+    'online-timer': {
+      name: 'Časovač online',
+      summary: 'Nastavte časovač na minúty alebo hodiny, s pozastavením a budíkom.',
+      keywords: ['časovač', 'kuchynský časovač', 'budík', 'minútka', 'nastaviť časovač'],
+    },
+    'world-clock': {
+      name: 'Svetový čas',
+      summary: 'Pozrite si čas v ľubovoľných mestách naraz, vedľa seba.',
+      keywords: ['čas v mestách', 'aktuálny čas vo svete', 'svetové hodiny', 'hodiny', 'čas vo svete'],
+    },
+    'time-zone-converter': {
+      name: 'Prevodník časových pásiem',
+      summary: 'Preveďte čas z jedného pásma do druhého, so zmenou letného času.',
+      keywords: ['časové pásma', 'prevod času', 'est na pst', 'gmt prevodník', 'prepočet času'],
+    },
+    'meeting-planner': {
+      name: 'Plánovač stretnutí',
+      summary: 'Nájdite hodiny, ktoré vyhovujú všetkým v rôznych časových pásmach.',
+      keywords: [
+        'najlepší čas na stretnutie',
+        'prekrývajúce sa hodiny',
+        'plánovanie naprieč časovými pásmami',
+        'termín schôdzky',
+      ],
+    },
+    stopwatch: {
+      name: 'Stopky',
+      summary: 'Stopky s medzičasmi, ktoré počítajú aj na pozadí.',
+      keywords: ['medzičasy', 'stopky online', 'časovač s medzičasmi', 'meranie času'],
+    },
+    'scratchpad-notes': {
+      name: 'Poznámkový blok',
+      summary: 'Píšte poznámky, ktoré sa ukladajú počas písania, s markdownom. Zostávajú v zariadení.',
+      keywords: ['poznámky online', 'rýchle poznámky', 'textový blok', 'poznámky'],
+    },
+    'todo-kanban-board': {
+      name: 'Úlohy a tabuľa Kanban',
+      summary: 'Presúvajte úlohy medzi stĺpcami na tabuli, ktorá zostáva vo vašom zariadení.',
+      keywords: ['kanban', 'tabuľa úloh', 'zoznam úloh', 'alternatíva trello', 'to do zoznam'],
+    },
+    'ambient-sounds': {
+      name: 'Zvuky na sústredenie',
+      summary: 'Dážď, šum a binaurálne rytmy, ktoré pomáhajú sústrediť sa.',
+      keywords: ['biely šum', 'zvuk dažďa', 'hudba na sústredenie', 'binaurálne rytmy', 'zvuky na učenie'],
+    },
+  },
+}

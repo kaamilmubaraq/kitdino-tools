@@ -1,5 +1,5 @@
 /**
- * The 17 site languages. English is the source and the default (no URL prefix).
+ * The site languages. English is the source and the default (no URL prefix).
  * Keep this list in step with `apps/web/src/i18n/locales.ts`; `scripts/i18n-check.mjs` fails when they differ.
  */
 export const LOCALES = [
@@ -20,6 +20,33 @@ export const LOCALES = [
   'id',
   'vi',
   'th',
+  'bn',
+  'fa',
+  'uk',
+  'nl',
+  'ro',
+  'ms',
+  'cs',
+  'el',
+  'hu',
+  'sv',
+  'he',
+  'uz',
+  'ne',
+  'da',
+  'bg',
+  'az',
+  'sr',
+  'my',
+  'km',
+  'fi',
+  'am',
+  'sk',
+  'nb',
+  'hr',
+  'lt',
+  'hy',
+  'ka',
 ] as const
 
 export type Locale = (typeof LOCALES)[number]

@@ -1,0 +1,2012 @@
+import type { RegistryTranslation } from './types'
+
+export const sv: RegistryTranslation = {
+  categories: {
+    pdf: { name: 'PDF', blurb: 'Slå ihop, dela, komprimera och signera PDF' },
+    image: { name: 'Bilder', blurb: 'Konvertera, komprimera, ändra storlek på och städa upp foton' },
+    media: { name: 'Video och ljud', blurb: 'Klipp, konvertera och komprimera video och ljud' },
+    convert: { name: 'Konvertera och arkivera', blurb: 'Byt format samt zippa eller packa upp filer' },
+    writing: { name: 'Skrivande', blurb: 'Räkna, jämför, formatera och källhänvisa text' },
+    latex: { name: 'LaTeX', blurb: 'Skriv, kompilera och förhandsgranska LaTeX i webbläsaren' },
+    study: { name: 'Plugg', blurb: 'Betyg, flashcards och hjälpmedel för studier' },
+    calc: { name: 'Kalkylatorer', blurb: 'Matte, enheter, procent och datum' },
+    dev: { name: 'Utveckling och data', blurb: 'JSON, kodare, hashar och mer' },
+    color: { name: 'Färg och design', blurb: 'Välj, konvertera och kontrollera färger' },
+    generate: { name: 'QR och generatorer', blurb: 'QR-koder, fakturor och slumpmässiga val' },
+    privacy: { name: 'Integritet och säkerhet', blurb: 'Lösenord och privata filer' },
+    time: { name: 'Tid och fokus', blurb: 'Timers, tidszoner och anteckningar' },
+  },
+  tools: {
+    // PDF
+    'merge-pdf': {
+      name: 'Slå ihop PDF',
+      summary: 'Slå ihop flera PDF-filer till en, i den ordning du vill.',
+      keywords: [
+        'slå ihop pdf online',
+        'kombinera pdf',
+        'sätt ihop pdf',
+        'foga ihop pdf',
+        'flera pdf till en',
+      ],
+    },
+    'split-pdf': {
+      name: 'Dela PDF',
+      summary: 'Dela en PDF efter sidintervall, var N:e sida eller en fil per sida.',
+      keywords: ['dela upp pdf', 'splitta pdf', 'klipp pdf', 'separera pdf', 'dela pdf online'],
+    },
+    'organize-pdf': {
+      name: 'Ordna PDF',
+      summary: 'Sortera om, rotera, radera och duplicera sidor i en sidöversikt.',
+      keywords: ['sortera pdf-sidor', 'ändra sidordning pdf', 'flytta pdf-sidor', 'duplicera pdf-sidor'],
+    },
+    'reorder-pdf-pages': {
+      name: 'Ändra ordning på PDF-sidor',
+      summary: 'Dra sidorna i en PDF till en ny ordning.',
+      keywords: ['byt ordning på sidor pdf', 'flytta sidor i pdf', 'sortera om pdf-sidor'],
+    },
+    'rotate-pdf': {
+      name: 'Rotera PDF',
+      summary: 'Vrid alla eller några sidor i en PDF 90, 180 eller 270 grader.',
+      keywords: ['vrid pdf', 'rotera pdf-sidor', 'vänd pdf', 'pdf upp och ner', 'rotera pdf gratis'],
+    },
+    'delete-pdf-pages': {
+      name: 'Ta bort sidor ur PDF',
+      summary: 'Ta bort de sidor du inte vill ha ur en PDF.',
+      keywords: [
+        'radera sidor pdf',
+        'ta bort sida från pdf',
+        'klipp bort pdf-sidor',
+        'ta bort pdf-sidor online',
+      ],
+    },
+    'extract-pdf-pages': {
+      name: 'Extrahera sidor ur PDF',
+      summary: 'Spara bara de sidor du väljer som en ny PDF.',
+      keywords: [
+        'plocka ut sidor ur pdf',
+        'välj sidor pdf',
+        'spara enstaka sidor pdf',
+        'extrahera pdf-sidor',
+      ],
+    },
+    'add-page-numbers-to-pdf': {
+      name: 'Lägg till sidnummer i PDF',
+      summary: 'Numrera PDF-sidor som 3 / 10, i, ii, iii eller A, B, C, var som helst på sidan.',
+      keywords: [
+        'sidnummer pdf',
+        'numrera pdf',
+        'paginera pdf',
+        'sidnumrering',
+        'romerska siffror',
+        'sidfot',
+      ],
+    },
+    'watermark-pdf': {
+      name: 'Vattenstämpla PDF',
+      summary: 'Stämpla text eller logotyp på PDF-sidor, en gång eller upprepad, med genomskinlighet.',
+      keywords: [
+        'vattenmärke pdf',
+        'stämpel pdf',
+        'lägg till vattenmärke',
+        'konfidentiellt',
+        'utkast',
+        'logotyp på pdf',
+      ],
+    },
+    'reverse-pdf-pages': {
+      name: 'Vänd sidordning i PDF',
+      summary: 'Vänd sidordningen i en PDF så att sista sidan kommer först.',
+      keywords: ['omvänd ordning pdf', 'baklänges pdf', 'sista sidan först', 'vänd på pdf-sidor'],
+    },
+    'n-up-pdf': {
+      name: 'Flera sidor per ark i PDF',
+      summary: 'Skriv ut 2, 4, 6 eller 9 PDF-sidor på ett ark för att spara papper.',
+      keywords: [
+        'flera sidor per ark',
+        'n-up pdf',
+        '2 sidor per ark',
+        '4 sidor per ark',
+        'spara papper utskrift',
+      ],
+    },
+    'pdf-to-booklet': {
+      name: 'PDF till häfte',
+      summary: 'Sortera om sidorna så att en dubbelsidig utskrift viks till ett häfte.',
+      keywords: ['skriv ut häfte', 'pdf häfte', 'bokhäfte pdf', 'vikt häfte', 'dubbelsidig utskrift'],
+    },
+    'flatten-pdf': {
+      name: 'Platta ut PDF',
+      summary: 'Gör formulärfält till vanligt sidinnehåll så att ingen kan ändra dem.',
+      keywords: ['platta ut formulär', 'lås formulärfält pdf', 'ta bort ifyllbara fält', 'bränn in formulär'],
+    },
+    'split-pdf-odd-even': {
+      name: 'Dela PDF i udda och jämna sidor',
+      summary: 'Spara PDF:ens udda och jämna sidor som två filer.',
+      keywords: [
+        'udda sidor pdf',
+        'jämna sidor pdf',
+        'extrahera udda sidor',
+        'extrahera jämna sidor',
+        'dubbelsidig skanning',
+      ],
+    },
+    'bates-numbering-pdf': {
+      name: 'Bates-numrering för PDF',
+      summary: 'Stämpla löpande dokumentnummer som DOC-000123 på varje sida.',
+      keywords: ['bates-stämpel', 'dokumentnummer pdf', 'juridisk numrering', 'bilagenummer'],
+    },
+    'image-to-pdf': {
+      name: 'Bild till PDF',
+      summary: 'Gör JPG-, PNG- och WebP-bilder till en enda PDF.',
+      keywords: [
+        'bilder till pdf',
+        'foto till pdf',
+        'gör bild till pdf',
+        'konvertera bild till pdf',
+        'flera bilder till en pdf',
+      ],
+    },
+    'jpg-to-pdf': {
+      name: 'JPG till PDF',
+      summary: 'Gör JPG-foton till en PDF, med sidstorlek och marginaler.',
+      keywords: ['jpeg till pdf', 'foto till pdf', 'konvertera jpg till pdf', 'jpg till pdf online'],
+    },
+    'png-to-pdf': {
+      name: 'PNG till PDF',
+      summary: 'Gör PNG-bilder till en PDF, med sidstorlek och marginaler.',
+      keywords: ['skärmdump till pdf', 'konvertera png till pdf', 'png till pdf online'],
+    },
+    'pdf-to-jpg': {
+      name: 'PDF till JPG',
+      summary: 'Spara varje PDF-sida som en JPG-bild, i en ZIP-fil.',
+      keywords: ['pdf till jpeg', 'pdf till bild', 'konvertera pdf till jpg', 'pdf till jpg online'],
+    },
+    'pdf-to-png': {
+      name: 'PDF till PNG',
+      summary: 'Spara varje PDF-sida som en skarp PNG-bild, i en ZIP-fil.',
+      keywords: ['pdf till bild', 'pdf skärmdump', 'konvertera pdf till png', 'pdf till png online'],
+    },
+    'pdf-to-webp': {
+      name: 'PDF till WebP',
+      summary: 'Spara varje PDF-sida som en liten WebP-bild, i en ZIP-fil.',
+      keywords: ['pdf till bild', 'konvertera pdf till webp', 'pdf till webp online'],
+    },
+    'unlock-pdf': {
+      name: 'Lås upp PDF',
+      summary: 'Ta bort lösenordet eller begränsningarna för utskrift och kopiering från en PDF.',
+      keywords: [
+        'ta bort lösenord pdf',
+        'avkryptera pdf',
+        'ta bort pdf-skydd',
+        'öppna skyddad pdf',
+        'pdf lösenord borttagning',
+      ],
+    },
+    'protect-pdf': {
+      name: 'Lösenordsskydda PDF',
+      summary: 'Lås en PDF med lösenord och AES-256-kryptering.',
+      keywords: ['lösenord på pdf', 'kryptera pdf', 'lås pdf', 'skydda pdf', 'säkra pdf'],
+    },
+    'compress-pdf': {
+      name: 'Komprimera PDF',
+      summary: 'Gör en PDF mindre: förlustfri ompaketering, kraftigare bildkomprimering eller målstorlek.',
+      keywords: [
+        'komprimera pdf gratis',
+        'minska pdf-storlek',
+        'förminska pdf',
+        'göra pdf mindre',
+        'pdf för mejl',
+      ],
+    },
+    'compress-pdf-to-1mb': {
+      name: 'Komprimera PDF till 1 MB',
+      summary: 'Krymp en PDF tills den ryms under 1 MB, för formulär och uppladdningar.',
+      keywords: ['pdf under 1 mb', 'minska pdf till 1 mb', 'uppladdningsgräns', 'pdf för mejl'],
+    },
+    'compress-pdf-to-200kb': {
+      name: 'Komprimera PDF till 200 KB',
+      summary: 'Krymp en PDF tills den ryms under 200 KB, för strikta uppladdningsgränser.',
+      keywords: ['pdf under 200 kb', 'minska pdf till 200 kb', 'pdf till ansökan'],
+    },
+    'pdf-to-text': {
+      name: 'PDF till text',
+      summary: 'Kopiera den markerbara texten ur en PDF, sida för sida.',
+      keywords: ['extrahera text ur pdf', 'pdf till txt', 'kopiera text från pdf', 'läs pdf'],
+    },
+    'sign-pdf': {
+      name: 'Signera PDF',
+      summary: 'Rita eller ladda upp din signatur och placera den på en PDF-sida.',
+      keywords: [
+        'underskrift pdf',
+        'digital signatur',
+        'lägg till signatur',
+        'skriva under pdf',
+        'signera dokument',
+      ],
+    },
+    'edit-pdf-metadata': {
+      name: 'Redigera PDF-metadata',
+      summary: 'Se och ändra titel, författare och ämne för en PDF.',
+      keywords: ['pdf egenskaper', 'ändra författare pdf', 'ändra pdf-titel', 'dokumentinformation'],
+    },
+    'remove-pdf-metadata': {
+      name: 'Ta bort PDF-metadata',
+      summary: 'Rensa bort författare, program och datum från en PDF innan du delar den.',
+      keywords: ['rensa metadata pdf', 'ta bort författare pdf', 'anonymisera pdf', 'integritet'],
+    },
+    'pdf-page-counter': {
+      name: 'Räkna PDF-sidor',
+      summary: 'Räkna sidorna i en PDF och se sidstorleken.',
+      keywords: ['hur många sidor pdf', 'antal sidor pdf', 'pdf storlek', 'pdf info'],
+    },
+    'pdf-to-word': {
+      name: 'PDF till Word',
+      summary: 'Gör en PDF till ett redigerbart Word-dokument (text och enkel layout).',
+      keywords: ['pdf till docx', 'konvertera pdf till word', 'redigerbar pdf', 'pdf till word online'],
+    },
+    'word-to-pdf': {
+      name: 'Word till PDF',
+      summary: 'Gör ett Word-dokument till en PDF med rubriker, listor, tabeller och bilder.',
+      keywords: [
+        'docx till pdf',
+        'doc till pdf',
+        'konvertera word till pdf',
+        'spara word som pdf',
+        'word till pdf online',
+      ],
+    },
+    'document-scanner': {
+      name: 'Dokumentskanner',
+      summary: 'Skanna papper med kameran: räta ut sidorna, städa upp dem och spara en PDF.',
+      keywords: [
+        'skanna dokument',
+        'kameraskanner',
+        'skanna till pdf',
+        'mobilskanner',
+        'skanna kvitto',
+        'foto till pdf',
+      ],
+    },
+    'ocr-pdf': {
+      name: 'OCR för PDF',
+      summary: 'Gör en skannad PDF sökbar och kopierbar. Läser 17 språk på din enhet.',
+      keywords: [
+        'sökbar pdf',
+        'skannad pdf',
+        'bild till text',
+        'textigenkänning',
+        'ocr',
+        'kopiera text från skannad pdf',
+      ],
+    },
+    'pdf-editor': {
+      name: 'PDF-redigerare',
+      summary: 'Ändra orden i en PDF, markera, signera, dölj privata delar och ordna om sidor.',
+      keywords: [
+        'redigera pdf',
+        'redigera text i pdf',
+        'kommentera pdf',
+        'markera text pdf',
+        'rita på pdf',
+        'lägg till text i pdf',
+      ],
+    },
+    'crop-pdf': {
+      name: 'Beskär PDF',
+      summary: 'Klipp bort marginalerna på PDF-sidor.',
+      keywords: ['beskär pdf-sidor', 'klipp marginaler pdf', 'ändra sidstorlek pdf'],
+    },
+    'redact-pdf': {
+      name: 'Maskera text i PDF',
+      summary: 'Svärta över privat text och områden i en PDF för gott.',
+      keywords: [
+        'svärta pdf',
+        'dölj text i pdf',
+        'censurera pdf',
+        'ta bort text ur pdf',
+        'ta bort känslig information',
+      ],
+    },
+    'compare-pdfs': {
+      name: 'Jämför PDF',
+      summary: 'Hitta ändrade ord och sidor mellan två versioner av en PDF.',
+      keywords: [
+        'jämför pdf-filer',
+        'skillnader mellan pdf',
+        'pdf diff',
+        'jämför två pdf',
+        'ändringar i pdf',
+      ],
+    },
+    // Image
+    'image-converter': {
+      name: 'Bildkonverterare',
+      summary: 'Konvertera mellan JPG, PNG, WebP, AVIF, BMP och ICO. Inget laddas upp.',
+      keywords: ['konvertera bild', 'byta bildformat', 'fotokonverterare', 'jpeg', 'png', 'webp'],
+    },
+    'heic-to-jpg': {
+      name: 'HEIC till JPG',
+      summary: 'Gör iPhone-foton i HEIC till JPG som öppnas överallt.',
+      keywords: ['heic till jpeg', 'iphone foto', 'heif', 'konvertera heic', 'heic till jpg online'],
+    },
+    'heic-to-png': {
+      name: 'HEIC till PNG',
+      summary: 'Konvertera iPhone-foton i HEIC till förlustfri PNG.',
+      keywords: ['heif till png', 'iphone foto', 'konvertera heic till png'],
+    },
+    'png-to-jpg': {
+      name: 'PNG till JPG',
+      summary: 'Konvertera PNG till en mindre JPG, med bakgrund för transparens.',
+      keywords: ['png till jpeg', 'konvertera png', 'png till jpg online'],
+    },
+    'jpg-to-png': {
+      name: 'JPG till PNG',
+      summary: 'Konvertera JPG-foton till förlustfri PNG.',
+      keywords: ['jpeg till png', 'konvertera jpg', 'jpg till png online'],
+    },
+    'webp-to-jpg': {
+      name: 'WebP till JPG',
+      summary: 'Konvertera WebP-bilder till JPG som fungerar i alla appar.',
+      keywords: ['webp till jpeg', 'konvertera webp', 'webp till jpg online'],
+    },
+    'webp-to-png': {
+      name: 'WebP till PNG',
+      summary: 'Konvertera WebP-bilder till PNG och behåll transparensen.',
+      keywords: ['konvertera webp', 'webp till png online', 'webp till bild'],
+    },
+    'png-to-webp': {
+      name: 'PNG till WebP',
+      summary: 'Gör PNG-filer mycket mindre som WebP, med transparensen kvar.',
+      keywords: ['konvertera png', 'mindre png', 'png till webp online'],
+    },
+    'jpg-to-webp': {
+      name: 'JPG till WebP',
+      summary: 'Konvertera JPG-foton till mindre WebP-filer.',
+      keywords: ['jpeg till webp', 'konvertera jpg', 'jpg till webp online'],
+    },
+    'avif-to-jpg': {
+      name: 'AVIF till JPG',
+      summary: 'Konvertera AVIF-bilder till JPG som öppnas överallt.',
+      keywords: ['avif till jpeg', 'konvertera avif', 'avif till jpg online'],
+    },
+    'avif-to-png': {
+      name: 'AVIF till PNG',
+      summary: 'Konvertera AVIF-bilder till PNG.',
+      keywords: ['konvertera avif', 'avif till png online', 'öppna avif'],
+    },
+    'jpg-to-avif': {
+      name: 'JPG till AVIF',
+      summary: 'Krymp foton med AVIF, det minsta bildformatet för webben.',
+      keywords: ['png till avif', 'konvertera till avif', 'jpg till avif online'],
+    },
+    'gif-to-png': {
+      name: 'GIF till PNG',
+      summary: 'Spara den första bildrutan i en GIF som PNG.',
+      keywords: ['gif till jpg', 'gif bildruta', 'konvertera gif'],
+    },
+    'bmp-to-png': {
+      name: 'BMP till PNG',
+      summary: 'Konvertera gamla BMP-bilder till kompakt PNG.',
+      keywords: ['bmp till jpg', 'bitmapp', 'konvertera bmp'],
+    },
+    'image-to-bmp': {
+      name: 'Bild till BMP',
+      summary: 'Konvertera valfri bild till en 24-bitars BMP-fil.',
+      keywords: ['png till bmp', 'jpg till bmp', 'konvertera till bmp'],
+    },
+    'image-to-ico': {
+      name: 'Bild till ICO',
+      summary: 'Skapa en Windows- eller webbläsarikon (ICO) av valfri bild.',
+      keywords: ['png till ico', 'jpg till ico', 'skapa ikon', 'ikonskapare'],
+    },
+    'compress-image': {
+      name: 'Komprimera bild',
+      summary: 'Krymp JPG-, PNG-, WebP- och AVIF-filer och se storleken före och efter.',
+      keywords: [
+        'bildkomprimering',
+        'minska bildstorlek',
+        'optimera bild',
+        'komprimera foto',
+        'komprimera bild online',
+      ],
+    },
+    'batch-compress-images': {
+      name: 'Komprimera flera bilder',
+      summary: 'Krymp många foton på en gång och ladda ner dem tillsammans som ZIP.',
+      keywords: [
+        'komprimera flera bilder',
+        'masskomprimera bilder',
+        'komprimera foton samtidigt',
+        'bildkomprimering batch',
+      ],
+    },
+    'compress-jpg': {
+      name: 'Komprimera JPG',
+      summary: 'Gör JPG-foton mindre med MozJPEG och behåll skärpan.',
+      keywords: ['komprimera jpeg', 'minska jpg-storlek', 'förminska jpg', 'komprimera jpg online'],
+    },
+    'compress-png': {
+      name: 'Komprimera PNG',
+      summary: 'Förlustfri PNG-optimering: mindre filer, identiska pixlar.',
+      keywords: ['minska png-storlek', 'optimera png', 'förminska png', 'komprimera png online'],
+    },
+    'compress-webp': {
+      name: 'Komprimera WebP',
+      summary: 'Krymp WebP-bilder och jämför storleken.',
+      keywords: ['minska webp-storlek', 'förminska webp', 'komprimera webp online'],
+    },
+    'compress-image-to-100kb': {
+      name: 'Komprimera bild till 100 KB',
+      summary: 'Krymp en bild till under 100 KB med bästa möjliga kvalitet.',
+      keywords: ['bild under 100 kb', 'minska bild till 100 kb', 'förminska bild kb', 'foto 100 kb'],
+    },
+    'compress-image-to-200kb': {
+      name: 'Komprimera bild till 200 KB',
+      summary: 'Krymp en bild till under 200 KB med bästa möjliga kvalitet.',
+      keywords: ['bild under 200 kb', 'minska bild till 200 kb', 'foto 200 kb'],
+    },
+    'resize-image': {
+      name: 'Ändra bildstorlek',
+      summary: 'Ändra storlek på foton i pixlar, procent eller förval, en eller flera åt gången.',
+      keywords: [
+        'ändra storlek på bild',
+        'förminska bild',
+        'skala bild',
+        'ändra bildstorlek online',
+        'ändra storlek på flera bilder',
+      ],
+    },
+    'batch-resize-images': {
+      name: 'Ändra storlek på flera bilder',
+      summary: 'Ändra storlek på många foton till samma mått och ladda ner dem som ZIP.',
+      keywords: [
+        'ändra storlek på många bilder',
+        'massändra bildstorlek',
+        'förminska flera bilder',
+        'ändra storlek batch',
+      ],
+    },
+    'watermark-image': {
+      name: 'Vattenstämpla bild',
+      summary: 'Lägg text eller logotyp på foton, i ett hörn eller upprepad, med genomskinlighet.',
+      keywords: [
+        'vattenmärke foto',
+        'lägg till vattenmärke i bild',
+        'text på bild',
+        'logotyp på foto',
+        'stämpla bild',
+      ],
+    },
+    'social-image-resizer': {
+      name: 'Bildstorlek för sociala medier',
+      summary: 'Anpassa bilder till Instagram, Stories, YouTube, X och LinkedIn med ett klick.',
+      keywords: [
+        'instagram bildstorlek',
+        'youtube miniatyr storlek',
+        'story storlek',
+        'og-bild storlek',
+        'bildmått sociala medier',
+      ],
+    },
+    'crop-image': {
+      name: 'Beskär bild',
+      summary: 'Beskär en bild till valfritt område eller förhållande som 1:1, 4:5 eller 16:9.',
+      keywords: ['beskära bild', 'klipp bild', 'beskär foto', 'bildförhållande', 'beskär bild online'],
+    },
+    'passport-photo-maker': {
+      name: 'Passfoto',
+      summary: 'Beskär ett foto till pass- och visumstorlek, redo att skriva ut.',
+      keywords: ['passfoto storlek', 'passbild', 'visumfoto', 'legitimationsfoto', 'ta passfoto hemma'],
+    },
+    'rotate-image': {
+      name: 'Rotera bild',
+      summary: 'Vrid en bild 90 grader eller i valfri vinkel.',
+      keywords: ['rotera foto', 'vrid bild', 'vänd bild', 'rotera bild online'],
+    },
+    'flip-image': {
+      name: 'Spegelvänd bild',
+      summary: 'Spegla en bild vågrätt eller lodrätt.',
+      keywords: ['spegla bild', 'vänd foto', 'spegelvänd foto', 'vänd bild horisontellt'],
+    },
+    'exif-remover': {
+      name: 'Ta bort EXIF',
+      summary: 'Ta bort plats, kamera och annan dold data från foton, utan att spara om dem.',
+      keywords: [
+        'ta bort metadata',
+        'ta bort exif-data',
+        'ta bort gps från foto',
+        'ta bort plats från bild',
+        'fotointegritet',
+      ],
+    },
+    'exif-viewer': {
+      name: 'Visa EXIF',
+      summary: 'Se kamera, datum, inställningar och GPS-plats som gömmer sig i ett foto.',
+      keywords: ['fotometadata', 'bildmetadata', 'exif-data', 'gps-plats foto', 'var är bilden tagen'],
+    },
+    'svg-to-png': {
+      name: 'SVG till PNG',
+      summary: 'Gör en SVG till en PNG i valfri storlek, med transparens.',
+      keywords: ['konvertera svg', 'svg till bild', 'rastrera svg', 'svg till png online'],
+    },
+    'svg-to-jpg': {
+      name: 'SVG till JPG',
+      summary: 'Gör en SVG till en JPG i valfri storlek.',
+      keywords: ['svg till jpeg', 'konvertera svg', 'svg till jpg online'],
+    },
+    'favicon-generator': {
+      name: 'Favicon-generator',
+      summary: 'Skapa en komplett favicon-uppsättning av en bild: ICO, PNG, manifest och HTML.',
+      keywords: ['skapa favicon', 'png till favicon', 'apple touch icon', 'webbplatsikon', 'favicon.ico'],
+    },
+    'remove-background': {
+      name: 'Ta bort bakgrund',
+      summary: 'Ta bort bakgrunden på ett foto med AI på din enhet. Transparent PNG, ny färg eller blur.',
+      keywords: [
+        'ta bort bakgrund från bild',
+        'transparent bakgrund',
+        'frilägg bild',
+        'radera bakgrund',
+        'gör bakgrund transparent',
+        'byt bakgrund',
+      ],
+    },
+    'image-to-text': {
+      name: 'Bild till text (OCR)',
+      summary: 'Kopiera texten ur foton och skärmdumpar på 17 språk, på din enhet.',
+      keywords: [
+        'ocr',
+        'skanna text',
+        'foto till text',
+        'bild till text',
+        'skärmdump till text',
+        'extrahera text ur bild',
+      ],
+    },
+    'image-upscaler': {
+      name: 'Förstora bild med AI',
+      summary: 'Förstora bilder 2x eller 4x med AI, på din enhet.',
+      keywords: ['förstora bild', 'uppskala bild', 'förbättra foto', 'ai uppskalning', 'öka bildupplösning'],
+    },
+    // Video & Audio
+    'video-converter': {
+      name: 'Videokonverterare',
+      summary: 'Konvertera video till MP4, WebM, MOV eller MKV i webbläsaren. Inget laddas upp.',
+      keywords: ['konvertera video', 'byta videoformat', 'videoformat konverterare', 'mp4', 'webm', 'mov'],
+    },
+    'mov-to-mp4': {
+      name: 'MOV till MP4',
+      summary: 'Gör iPhone- och QuickTime-videor i MOV till MP4 som spelas överallt.',
+      keywords: ['konvertera mov', 'iphone video till mp4', 'quicktime till mp4', 'mov till mp4 online'],
+    },
+    'mp4-to-webm': {
+      name: 'MP4 till WebM',
+      summary: 'Konvertera MP4 till WebM, ett litet videoformat gjort för webbplatser.',
+      keywords: ['konvertera mp4 till webm', 'webm konverterare', 'mp4 till webm online'],
+    },
+    'webm-to-mp4': {
+      name: 'WebM till MP4',
+      summary: 'Gör WebM-videor och skärminspelningar till MP4 för vilken spelare som helst.',
+      keywords: ['konvertera webm', 'webm till mp4 konverterare', 'webm till mp4 online'],
+    },
+    'mkv-to-mp4': {
+      name: 'MKV till MP4',
+      summary: 'Konvertera MKV-videor till MP4 så att mobiler och tv-apparater kan spela dem.',
+      keywords: ['konvertera mkv', 'matroska till mp4', 'mkv till mp4 online'],
+    },
+    'mute-video': {
+      name: 'Ta bort ljud från video',
+      summary: 'Ta bort ljudet från en video och låt bilden vara orörd.',
+      keywords: [
+        'ljudlös video',
+        'tysta video',
+        'ta bort ljudspår',
+        'video utan ljud',
+        'stäng av ljud i video',
+      ],
+    },
+    'extract-audio': {
+      name: 'Extrahera ljud ur video',
+      summary: 'Spara ljudet från en video som M4A, WAV eller OGG.',
+      keywords: [
+        'video till ljud',
+        'ta ut ljud ur video',
+        'mp4 till mp3',
+        'ljud från video',
+        'video till mp3',
+      ],
+    },
+    'mp4-to-wav': {
+      name: 'MP4 till WAV',
+      summary: 'Spara ljudet från en MP4-video som en okomprimerad WAV-fil.',
+      keywords: ['video till wav', 'extrahera wav', 'mov till wav', 'mp4 till wav online'],
+    },
+    'audio-converter': {
+      name: 'Ljudkonverterare',
+      summary: 'Konvertera ljud mellan M4A, WAV, OGG och WebM-ljud.',
+      keywords: [
+        'konvertera ljud',
+        'ljudformat konverterare',
+        'wav konverterare',
+        'ljudfil konverterare',
+        'konvertera ljudfil',
+      ],
+    },
+    'm4a-to-wav': {
+      name: 'M4A till WAV',
+      summary: 'Konvertera M4A- och AAC-ljud till WAV för redigering.',
+      keywords: ['konvertera m4a', 'aac till wav', 'm4a till wav online'],
+    },
+    'wav-to-m4a': {
+      name: 'WAV till M4A',
+      summary: 'Krymp WAV-inspelningar till små M4A-filer.',
+      keywords: ['konvertera wav', 'komprimera wav', 'wav till aac', 'wav till m4a online'],
+    },
+    'rotate-video': {
+      name: 'Rotera video',
+      summary: 'Vrid en video 90, 180 eller 270 grader, eller spegelvänd den, direkt i webbläsaren.',
+      keywords: ['rotera mp4', 'vänd video', 'fixa liggande video', 'vrid video', 'spegelvänd video'],
+    },
+    'crop-video': {
+      name: 'Beskär video',
+      summary: 'Beskär en video till kvadrat, stående 9:16, 16:9 eller 4:5 för sociala medier.',
+      keywords: ['beskära video', 'kvadratisk video', 'beskär video instagram', 'stående video', '9:16'],
+    },
+    'resize-video': {
+      name: 'Ändra videostorlek',
+      summary: 'Krymp en video till 1080p, 720p eller 480p för att göra filen mindre.',
+      keywords: ['ändra videoupplösning', 'förminska video', 'sänk upplösning video', '720p', '1080p'],
+    },
+    'change-video-speed': {
+      name: 'Ändra videohastighet',
+      summary: 'Snabba upp eller sakta ner en video, från halv hastighet till 4x.',
+      keywords: [
+        'snabba upp video',
+        'sakta ner video',
+        'ändra hastighet på video',
+        'snabbspola',
+        'slow motion',
+      ],
+    },
+    'normalize-audio': {
+      name: 'Normalisera ljud',
+      summary: 'Jämna ut ljudstyrkan i ljud eller video så att toppen hamnar strax under max.',
+      keywords: ['ljudnormalisering', 'höj ljudet', 'ljudstyrka', 'normalisera volym'],
+    },
+    'change-audio-volume': {
+      name: 'Ändra ljudvolym',
+      summary: 'Gör ljud eller video högre eller lägre, från tyst upp till 300 %.',
+      keywords: ['höj volymen', 'volymförstärkare', 'gör video högre', 'sänk volymen', 'ljudvolym'],
+    },
+    'stereo-to-mono': {
+      name: 'Stereo till mono',
+      summary: 'Mixa ihop ett stereoljud till en kanal.',
+      keywords: ['konvertera stereo till mono', 'monoljud', 'slå ihop kanaler', 'stereo till mono online'],
+    },
+    'compress-video': {
+      name: 'Komprimera video',
+      summary: 'Gör en video mycket mindre med en kvalitetsinställning, direkt i webbläsaren.',
+      keywords: [
+        'videokomprimering',
+        'minska videostorlek',
+        'förminska video',
+        'göra video mindre',
+        'komprimera video gratis',
+      ],
+    },
+    'compress-video-to-size': {
+      name: 'Komprimera video till en storlek',
+      summary: 'Välj en filstorlek, till exempel 25 MB, så krymper vi videon så att den ryms.',
+      keywords: [
+        'video till exakt storlek',
+        'minska video till mb',
+        'målstorlek video',
+        'komprimera video till mb',
+      ],
+    },
+    'compress-video-to-10mb': {
+      name: 'Komprimera video till 10 MB',
+      summary: 'Krymp en video under 10 MB så att den går att skicka i chattar och forum.',
+      keywords: [
+        'video under 10 mb',
+        'discord videostorlek',
+        'minska video till 10 mb',
+        'komprimera video 10 mb',
+      ],
+    },
+    'compress-video-to-25mb': {
+      name: 'Komprimera video till 25 MB',
+      summary: 'Krymp en video under 25 MB så att den går att skicka i ett mejl.',
+      keywords: ['video under 25 mb', 'video för mejl', 'gmail video', 'minska video till 25 mb'],
+    },
+    'trim-video': {
+      name: 'Klipp video',
+      summary: 'Klipp bort början och slutet av en video, utan kvalitetsförlust när det går.',
+      keywords: ['videoklippare', 'klipp video online', 'trimma video', 'korta ner video', 'klippa video'],
+    },
+    'video-to-gif': {
+      name: 'Video till GIF',
+      summary: 'Gör ett klipp till en animerad GIF. Välj start, längd, hastighet och storlek.',
+      keywords: [
+        'gif-skapare',
+        'konvertera video till gif',
+        'skapa gif',
+        'klipp till gif',
+        'video till gif online',
+      ],
+    },
+    'mp4-to-gif': {
+      name: 'MP4 till GIF',
+      summary: 'Konvertera en MP4-video till en animerad GIF i webbläsaren.',
+      keywords: ['konvertera mp4 till gif', 'mp4 gif-skapare', 'mp4 till gif online'],
+    },
+    'mov-to-gif': {
+      name: 'MOV till GIF',
+      summary: 'Gör ett MOV-klipp från iPhone till en animerad GIF.',
+      keywords: ['konvertera mov till gif', 'iphone video till gif', 'mov till gif online'],
+    },
+    'webm-to-gif': {
+      name: 'WebM till GIF',
+      summary: 'Gör en WebM-video eller skärminspelning till en animerad GIF.',
+      keywords: ['konvertera webm till gif', 'webm till gif online', 'skärminspelning till gif'],
+    },
+    'video-to-images': {
+      name: 'Video till bilder',
+      summary: 'Spara bildrutor ur en video som PNG, JPG eller WebP: en, flera eller var N:e sekund.',
+      keywords: [
+        'extrahera bildrutor',
+        'videobilder',
+        'video till jpg',
+        'skärmdump från video',
+        'video till png',
+      ],
+    },
+    'audio-trimmer': {
+      name: 'Ljudklippare',
+      summary: 'Klipp ljud på vågformen och lägg till in- och uttoning. Inget laddas upp.',
+      keywords: [
+        'klipp ljud',
+        'ljudklipp',
+        'klippa mp3',
+        'mp3 klippare',
+        'ringsignal skapa',
+        'ljudredigerare',
+      ],
+    },
+    'audio-fade': {
+      name: 'Ton in och ut i ljud',
+      summary: 'Tona in ljud i början och ut i slutet, med en vågform som hjälp.',
+      keywords: ['tona ut ljud', 'tona in musik', 'fade out ljud', 'fade in ljud'],
+    },
+    'speech-to-text': {
+      name: 'Tal till text',
+      summary: 'Gör föreläsningar, röstmeddelanden och videor till text med tidsstämplar, på din enhet.',
+      keywords: [
+        'transkribera ljud',
+        'ljud till text',
+        'video till text',
+        'föreläsning till text',
+        'röst till text',
+        'undertexter',
+      ],
+    },
+    'voice-recorder': {
+      name: 'Röstinspelare',
+      summary: 'Spela in din röst med mikrofonen och ladda ner den. Inget laddas upp.',
+      keywords: ['ljudinspelare', 'spela in ljud', 'mikrofoninspelning online', 'diktafon'],
+    },
+    'screen-recorder': {
+      name: 'Skärminspelare',
+      summary: 'Spela in skärmen, ett fönster eller en flik, med ljud om du vill.',
+      keywords: ['spela in skärmen', 'skärminspelning', 'spela in webbläsarflik', 'skrivbordsinspelning'],
+    },
+    'webcam-recorder': {
+      name: 'Webbkamerainspelare',
+      summary: 'Spela in en video med kameran och mikrofonen och ladda ner den.',
+      keywords: ['kamerainspelning', 'spela in webbkamera', 'spela in video online'],
+    },
+    // Convert & Archive
+    'zip-files': {
+      name: 'Zippa filer',
+      summary: 'Packa filer och mappar i en ZIP, direkt i webbläsaren.',
+      keywords: ['skapa zip', 'zippa mapp', 'komprimera filer', 'packa filer', 'göra zip-fil'],
+    },
+    'unzip-files': {
+      name: 'Packa upp ZIP',
+      summary: 'Öppna en ZIP, se vad som finns i den och spara bara de filer du vill ha.',
+      keywords: ['öppna zip', 'extrahera zip', 'zip-visare', 'unzip online', 'packa upp zip-fil'],
+    },
+    'gzip-compress': {
+      name: 'Gzip-komprimering',
+      summary: 'Komprimera valfri fil till .gz med webbläsarens inbyggda gzip.',
+      keywords: ['gzip online', 'gz komprimera', 'skapa gz', 'gzip fil'],
+    },
+    'gunzip-file': {
+      name: 'Gunzip (öppna .gz)',
+      summary: 'Packa upp .gz-filer i webbläsaren.',
+      keywords: ['gz extraktor', 'öppna gz', 'ungzip', 'gz till fil', 'packa upp gz'],
+    },
+    // Writing
+    'word-counter': {
+      name: 'Ordräknare',
+      summary: 'Räkna ord, tecken, meningar och lästid medan du skriver.',
+      keywords: ['räkna ord', 'antal ord', 'lästid', 'styckeräknare', 'meningsräknare'],
+    },
+    'character-counter': {
+      name: 'Teckenräknare',
+      summary: 'Räkna tecken med och utan mellanslag och kolla gränser för olika plattformar.',
+      keywords: ['räkna tecken', 'antal tecken', 'bokstavsräknare', 'teckengräns', 'sms-längd'],
+    },
+    'readability-score': {
+      name: 'Läsbarhetsindex',
+      summary: 'Flesch-värde, svårighetsnivå och tips om passiv form för din text.',
+      keywords: ['lix', 'läsbarhet', 'flesch', 'läsbarhetstest', 'textens svårighetsgrad'],
+    },
+    'keyword-density-checker': {
+      name: 'Sökordstäthet',
+      summary: 'Se vilka ord och fraser som upprepas mest i din text och hur ofta.',
+      keywords: ['sökordsräknare', 'ordfrekvens', 'seo', 'upprepade fraser', 'nyckelordstäthet'],
+    },
+    'reading-time-calculator': {
+      name: 'Lästidsräknare',
+      summary: 'Hur lång tid din text tar att läsa tyst och att läsa högt.',
+      keywords: ['talartid', 'läsningstid', 'talets längd', 'hur lång tid tar det att läsa'],
+    },
+    'case-converter': {
+      name: 'Versaler och gemener',
+      summary: 'VERSALER, gemener, Rubrik, Mening, camelCase, snake_case och mer på ett ställe.',
+      keywords: [
+        'byt till versaler',
+        'stora bokstaver',
+        'ändra skiftläge',
+        'versaler gemener',
+        'text till versaler',
+      ],
+    },
+    'uppercase-converter': {
+      name: 'Text till versaler',
+      summary: 'Gör vilken text som helst till STORA BOKSTÄVER.',
+      keywords: ['versaler', 'stora bokstäver', 'gemener till versaler', 'caps lock text'],
+    },
+    'lowercase-converter': {
+      name: 'Text till gemener',
+      summary: 'Gör vilken text som helst till små bokstäver.',
+      keywords: ['gemener', 'små bokstäver', 'versaler till gemener', 'text utan versaler'],
+    },
+    'title-case-converter': {
+      name: 'Rubrikformat',
+      summary: 'Sätt stor bokstav i en rubrik så som stilguider vill ha den.',
+      keywords: ['rubrik med versaler', 'stor bokstav i rubrik', 'title case', 'versal i rubrik'],
+    },
+    'sentence-case-converter': {
+      name: 'Meningsformat',
+      summary: 'Rätta text så att bara det första ordet i varje mening får stor bokstav.',
+      keywords: ['fixa caps lock', 'stor bokstav i mening', 'första bokstaven versal', 'rätta versaler'],
+    },
+    'camel-case-converter': {
+      name: 'camelCase-konverterare',
+      summary: 'Konvertera ord eller identifierare till camelCase.',
+      keywords: ['camelcase', 'pascalcase', 'variabelnamn', 'camel case online'],
+    },
+    'snake-case-converter': {
+      name: 'snake_case-konverterare',
+      summary: 'Konvertera ord eller identifierare till snake_case eller CONSTANT_CASE.',
+      keywords: ['snake_case', 'understreck', 'constant case', 'snake case online'],
+    },
+    'kebab-case-converter': {
+      name: 'kebab-case-konverterare',
+      summary: 'Konvertera ord eller identifierare till kebab-case.',
+      keywords: ['kebab-case', 'bindestreck', 'dash case', 'kebab case online'],
+    },
+    'text-diff-checker': {
+      name: 'Jämför text',
+      summary: 'Jämför två texter sida vid sida och se varje tillagd och borttagen rad.',
+      keywords: ['textjämförelse', 'diff', 'hitta skillnader', 'jämför dokument', 'skillnader mellan texter'],
+    },
+    'lorem-ipsum-generator': {
+      name: 'Lorem ipsum-generator',
+      summary: 'Skapa platshållartext i stycken, meningar, ord eller listor med ett klick.',
+      keywords: ['lorem ipsum', 'dummytext', 'platshållartext', 'fyllnadstext', 'lipsum'],
+    },
+    'markdown-editor': {
+      name: 'Markdown-redigerare',
+      summary: 'Skriv markdown med liveförhandsvisning och kopiera eller ladda ner ren HTML.',
+      keywords: ['markdown förhandsvisning', 'md-redigerare', 'markdown viewer', 'markdown online'],
+    },
+    'markdown-to-html': {
+      name: 'Markdown till HTML',
+      summary: 'Konvertera markdown till säker, ren HTML som du kan klistra in var som helst.',
+      keywords: ['md till html', 'konvertera markdown', 'markdown till html online'],
+    },
+    'markdown-toc-generator': {
+      name: 'Markdown-innehållsförteckning',
+      summary: 'Skapa en länkad innehållsförteckning av dina markdown-rubriker.',
+      keywords: ['toc', 'innehållsförteckning', 'readme innehåll', 'innehållsförteckning markdown'],
+    },
+    'citation-generator': {
+      name: 'Källhänvisningsgenerator',
+      summary: 'Hänvisa till en bok, webbplats, artikel eller video i APA, MLA, Chicago eller Harvard.',
+      keywords: [
+        'källförteckning',
+        'referenser',
+        'källhänvisning',
+        'referensgenerator',
+        'litteraturlista',
+        'referera',
+      ],
+    },
+    'apa-citation-generator': {
+      name: 'APA-referenser',
+      summary: 'Skapa APA 7-referenser och källhänvisningar i texten.',
+      keywords: [
+        'apa 7',
+        'apa referens',
+        'apa källhänvisning',
+        'apa referensgenerator',
+        'referera enligt apa',
+      ],
+    },
+    'mla-citation-generator': {
+      name: 'MLA-referenser',
+      summary: 'Skapa MLA 9-poster för källförteckning och källhänvisningar i texten.',
+      keywords: ['mla 9', 'mla format', 'mla källhänvisning', 'mla referensgenerator'],
+    },
+    'chicago-citation-generator': {
+      name: 'Chicago-referenser',
+      summary: 'Skapa Chicago 17-poster för litteraturlista och noter.',
+      keywords: ['chicago stil', 'turabian', 'fotnoter', 'chicago referensgenerator'],
+    },
+    'harvard-referencing-generator': {
+      name: 'Harvard-referenser',
+      summary: 'Skapa referenser i Harvard-stil och källhänvisningar i texten.',
+      keywords: ['harvard stil', 'harvard referens', 'harvardsystemet', 'harvard referensgenerator'],
+    },
+    'bibliography-manager': {
+      name: 'Referenshanterare',
+      summary: 'Spara källor på din enhet, sortera dem och exportera BibTeX eller RIS.',
+      keywords: ['bibtex', 'ris', 'zotero import', 'litteraturhanterare', 'källhanterare'],
+    },
+    'remove-duplicate-lines': {
+      name: 'Ta bort dubbletter',
+      summary: 'Radera upprepade rader i en lista och behåll den första av varje.',
+      keywords: ['ta bort dubbletter', 'unika rader', 'ta bort dubbla rader', 'dubblettborttagning'],
+    },
+    'sort-lines': {
+      name: 'Sortera rader',
+      summary: 'Sortera rader A till Ö, efter tal eller efter längd, stigande eller fallande.',
+      keywords: ['sortera alfabetiskt', 'sortera lista', 'alfabetisera', 'sortera text a-ö', 'ordna rader'],
+    },
+    'shuffle-lines': {
+      name: 'Blanda rader',
+      summary: 'Lägg raderna i en lista i slumpmässig ordning.',
+      keywords: ['slumpa lista', 'blanda lista', 'slumpmässig ordning', 'blanda om rader'],
+    },
+    'reverse-lines': {
+      name: 'Vänd rader',
+      summary: 'Vänd en lista upp och ner så att sista raden kommer först.',
+      keywords: ['vänd lista', 'omvänd ordning', 'baklänges lista', 'vänd radordning'],
+    },
+    'remove-empty-lines': {
+      name: 'Ta bort tomma rader',
+      summary: 'Radera tomma rader ur valfri text.',
+      keywords: ['ta bort blanka rader', 'radera tomma rader', 'ta bort radbrytningar', 'tomma rader'],
+    },
+    'add-line-numbers': {
+      name: 'Lägg till radnummer',
+      summary: 'Sätt ett nummer framför varje rad i en text.',
+      keywords: ['numrera rader', 'radnumrering', 'numrerad lista', 'radnummer text'],
+    },
+    'find-and-replace': {
+      name: 'Sök och ersätt',
+      summary: 'Ersätt text i bulk, med reguljära uttryck om du vill.',
+      keywords: ['sök och ersätt text', 'ersätt text', 'massersätt', 'regex ersätt', 'hitta och ersätt'],
+    },
+    'text-cleaner': {
+      name: 'Textrensare',
+      summary: 'Ta bort extra mellanslag och tomma rader, rensa HTML och fixa typografiska citattecken.',
+      keywords: [
+        'rensa text',
+        'ta bort extra mellanslag',
+        'ta bort html-taggar',
+        'smarta citattecken',
+        'ta bort blanksteg',
+      ],
+    },
+    'email-extractor': {
+      name: 'E-postextraktor',
+      summary: 'Plocka ut alla e-postadresser ur valfri text.',
+      keywords: [
+        'extrahera e-postadresser',
+        'hitta e-postadresser',
+        'plocka ut mejladresser',
+        'mejladresser ur text',
+      ],
+    },
+    'url-extractor': {
+      name: 'Länkextraktor',
+      summary: 'Plocka ut alla länkar ur valfri text.',
+      keywords: ['extrahera url', 'extrahera länkar', 'hitta länkar', 'plocka ut länkar ur text'],
+    },
+    'number-extractor': {
+      name: 'Sifferextraktor',
+      summary: 'Plocka ut alla tal ur valfri text.',
+      keywords: ['extrahera siffror', 'hitta tal', 'plocka ut siffror ur text', 'extrahera tal'],
+    },
+    'hashtag-extractor': {
+      name: 'Hashtag-extraktor',
+      summary: 'Plocka ut alla hashtaggar ur valfri text.',
+      keywords: ['extrahera hashtags', 'hitta hashtags', 'hashtaggar ur text'],
+    },
+    'phone-number-extractor': {
+      name: 'Extrahera telefonnummer',
+      summary: 'Plocka ut alla telefonnummer ur valfri text.',
+      keywords: ['extrahera telefonnummer', 'hitta telefonnummer', 'telefonnummer ur text'],
+    },
+    'fancy-text-generator': {
+      name: 'Snygg textgenerator',
+      summary: 'Ge din text ny stil med fetstil, skrivstil, bubblor och andra Unicode-typsnitt till bios.',
+      keywords: [
+        'coola typsnitt',
+        'unicode-text',
+        'instagram typsnitt',
+        'typsnittsgenerator',
+        'snygg text',
+        'fina bokstäver',
+      ],
+    },
+    'bold-text-generator': {
+      name: 'Fetstilsgenerator',
+      summary: 'Skapa fet text som du kan klistra in i vilken bio eller vilket inlägg som helst.',
+      keywords: ['fet text', 'fetstil', 'unicode fetstil', 'fet text instagram'],
+    },
+    'upside-down-text': {
+      name: 'Text upp och ner',
+      summary: 'Vänd din text upp och ner med Unicode-tecken.',
+      keywords: ['vänd text', 'text upp och ner', 'omvänd text', 'baklänges text', 'uppochnedvänd text'],
+    },
+    'strikethrough-text-generator': {
+      name: 'Genomstruken text',
+      summary: 'Stryk över text med en linje som fungerar överallt.',
+      keywords: ['genomstruken text', 'överstruken text', 'stryk text', 'överstrykning'],
+    },
+    'slug-generator': {
+      name: 'Slug-generator',
+      summary: 'Gör en rubrik till en ren webbadress-slug.',
+      keywords: ['url-slug', 'permalänk', 'slugify', 'seo-url', 'ren url'],
+    },
+    'number-to-words': {
+      name: 'Siffror till ord',
+      summary: 'Skriv ut vilket tal som helst med engelska ord, med ordningstal.',
+      keywords: ['siffror till ord', 'skriv tal med bokstäver', 'tal med bokstäver', 'tal i text'],
+    },
+    'amount-in-words': {
+      name: 'Belopp i bokstäver',
+      summary: 'Skriv ett belopp med bokstäver, för checkar och fakturor.',
+      keywords: ['belopp med bokstäver', 'summa i text', 'skriv belopp i ord', 'kronor i bokstäver'],
+    },
+    'text-summarizer': {
+      name: 'Sammanfatta text',
+      summary: 'Välj ut de viktigaste meningarna i en lång text, offline och utan AI.',
+      keywords: ['sammanfattning', 'sammanfatta text online', 'korta ner text', 'tldr', 'textsammanfattare'],
+    },
+    'spell-checker': {
+      name: 'Stavnings- och grammatikkontroll',
+      summary: 'Hitta stavfel och enkla grammatiska misstag utan att skicka din text någonstans.',
+      keywords: [
+        'stavningskontroll',
+        'grammatikkontroll',
+        'rättstavning',
+        'korrekturläsning',
+        'stavningskontroll online',
+      ],
+    },
+    'text-to-handwriting': {
+      name: 'Text till handstil',
+      summary: 'Gör maskinskriven text till handskrivna anteckningssidor och spara som PDF.',
+      keywords: ['handstil generator', 'text till handskrift', 'handskriven text', 'anteckningsblock'],
+    },
+    // LaTeX
+    'latex-editor': {
+      name: 'LaTeX-redigerare',
+      summary: 'Skriv LaTeX och kompilera riktiga PDF i webbläsaren, utan uppladdning.',
+      keywords: [
+        'latex online',
+        'overleaf alternativ',
+        'kompilera latex',
+        'xelatex',
+        'pdflatex',
+        'tex-redigerare',
+      ],
+    },
+    'latex-equation-editor': {
+      name: 'LaTeX- och ekvationsredigerare',
+      summary: 'Skriv ekvationer med liveförhandsvisning och exportera PNG eller SVG.',
+      keywords: [
+        'katex',
+        'matematiska ekvationer',
+        'latex förhandsvisning',
+        'formelredigerare',
+        'ekvationseditor',
+      ],
+    },
+    // Study
+    'gpa-calculator': {
+      name: 'GPA-kalkylator',
+      summary: 'Räkna ut ditt GPA för terminen med poäng, på skala 4,0, 5,0 eller brittisk skala.',
+      keywords: ['gpa räknare', 'medelbetyg', 'betygspoäng', 'gpa universitet', 'termins-gpa'],
+    },
+    'grade-calculator': {
+      name: 'Betygskalkylator',
+      summary: 'Räkna ut ditt kursbetyg från viktade uppgifter, prov och tentor.',
+      keywords: ['viktat betyg', 'räkna ut betyg', 'kursbetyg', 'viktat medelvärde', 'betygsräknare'],
+    },
+    'final-grade-calculator': {
+      name: 'Slutbetygskalkylator',
+      summary: 'Se vilket resultat du behöver på slutprovet för att nå ditt målbetyg.',
+      keywords: [
+        'slutprov räknare',
+        'vad behöver jag på tentan',
+        'betyg som krävs',
+        'tentaresultat som behövs',
+      ],
+    },
+    'cumulative-gpa-calculator': {
+      name: 'Kumulativ GPA-kalkylator',
+      summary: 'Slå ihop ditt tidigare GPA med denna termin och få ditt nya sammanlagda GPA.',
+      keywords: ['cgpa', 'totalt gpa', 'samlat gpa', 'gpa över hela studietiden'],
+    },
+    'weighted-gpa-calculator': {
+      name: 'Viktad GPA-kalkylator',
+      summary: 'Räkna med honors- och AP-kurser på en 5,0-skala.',
+      keywords: ['ap gpa', 'honors gpa', '5,0-skala', 'viktat gpa'],
+    },
+    'percentage-to-gpa-converter': {
+      name: 'Procent till GPA',
+      summary: 'Gör ett resultat i procent till bokstavsbetyg och 4,0-poäng.',
+      keywords: ['procent till gpa', 'betygskonvertering', 'procent till bokstavsbetyg', 'gpa omvandlare'],
+    },
+    'cgpa-to-percentage-calculator': {
+      name: 'CGPA till procent',
+      summary: 'Räkna om ett CGPA på 10-poängsskalan till procent och tvärtom.',
+      keywords: ['cgpa till procent', 'procent till cgpa', 'cbse cgpa', 'cgpa omvandlare'],
+    },
+    flashcards: {
+      name: 'Flashcards',
+      summary: 'Skapa kortlekar och plugga med spaced repetition. Dina kort stannar på din enhet.',
+      keywords: ['spaced repetition', 'anki alternativ', 'pluggkort', 'glosor', 'fsrs', 'memorera'],
+    },
+    'words-to-pages-calculator': {
+      name: 'Ord till sidor',
+      summary: 'Hur många sidor ett antal ord fyller, efter typsnitt och radavstånd.',
+      keywords: [
+        'sidor per ord',
+        'hur många sidor är 1000 ord',
+        'uppsatslängd',
+        'antal sidor',
+        'ord till sidor',
+      ],
+    },
+    'typing-speed-test': {
+      name: 'Skrivhastighetstest',
+      summary: 'Mät hur snabbt du skriver i ord per minut och hur träffsäker du är.',
+      keywords: ['skrivtest', 'ord per minut', 'tangentbordstest', 'skrivträning', 'wpm test'],
+    },
+    'resume-builder': {
+      name: 'CV-byggare',
+      summary: 'Bygg ett CV av mallar med liveförhandsvisning och spara det som PDF.',
+      keywords: ['skapa cv', 'cv-mall', 'cv online', 'gratis cv', 'meritförteckning'],
+    },
+    'class-timetable-maker': {
+      name: 'Schemaskapare',
+      summary: 'Lägg upp ditt veckoschema och exportera det som bild eller PDF.',
+      keywords: ['skapa schema', 'skolschema', 'veckoschema', 'lektionsschema', 'schemamall'],
+    },
+    'assignment-tracker': {
+      name: 'Uppgifts- och deadlineplanerare',
+      summary: 'Håll koll på uppgifter och inlämningsdatum på din egen enhet.',
+      keywords: ['läxplanerare', 'deadline', 'studieplanerare', 'uppgiftslista', 'inlämningar'],
+    },
+    'cover-letter-builder': {
+      name: 'Personligt brev',
+      summary: 'Fyll i en mall och spara ett personligt brev som PDF.',
+      keywords: ['personligt brev mall', 'skapa personligt brev', 'ansökningsbrev', 'brev till jobbansökan'],
+    },
+    'chemical-equation-balancer': {
+      name: 'Balansera kemiska ekvationer',
+      summary: 'Balansera kemiska reaktionsformler och räkna ut molmassa.',
+      keywords: [
+        'balansera reaktionsformel',
+        'molmassa räknare',
+        'stökiometri',
+        'kemisk ekvation',
+        'reaktionsformel',
+      ],
+    },
+    'periodic-table': {
+      name: 'Periodiska systemet',
+      summary: 'Ett interaktivt periodiskt system med de fakta som elever slår upp.',
+      keywords: ['grundämnen', 'atommassa', 'kemi', 'periodiska systemet online'],
+    },
+    // Calculators
+    'unit-converter': {
+      name: 'Enhetsomvandlare',
+      summary: 'Omvandla längd, vikt, temperatur, area, volym, hastighet, data och mer.',
+      keywords: [
+        'enheter omvandlare',
+        'metriskt till brittiskt',
+        'omvandla enheter',
+        'måttomvandlare',
+        'räkna om enheter',
+      ],
+    },
+    'length-converter': {
+      name: 'Längdomvandlare',
+      summary: 'Omvandla mellan meter, fot, tum, engelska mil, kilometer och mer.',
+      keywords: ['avståndsomvandlare', 'km till miles', 'fot till meter', 'cm till tum', 'tum till cm'],
+    },
+    'weight-converter': {
+      name: 'Viktomvandlare',
+      summary: 'Omvandla mellan kilogram, pund, uns, stone och ton.',
+      keywords: ['massa omvandlare', 'kg till pund', 'pund till kg', 'kilo till pund'],
+    },
+    'temperature-converter': {
+      name: 'Temperaturomvandlare',
+      summary: 'Omvandla mellan Celsius, Fahrenheit, Kelvin och Rankine.',
+      keywords: ['celsius till fahrenheit', 'fahrenheit till celsius', 'kelvin', 'grader omvandlare'],
+    },
+    'area-converter': {
+      name: 'Areaomvandlare',
+      summary: 'Omvandla mellan kvadratmeter, acres, hektar och kvadratfot.',
+      keywords: ['kvadratfot till kvadratmeter', 'acres till hektar', 'kvm omvandlare', 'hektar till kvm'],
+    },
+    'volume-converter': {
+      name: 'Volymomvandlare',
+      summary: 'Omvandla mellan liter, gallon, koppar, milliliter och mer.',
+      keywords: [
+        'vätskeomvandlare',
+        'dl till ml',
+        'gallon till liter',
+        'matlagningsmått',
+        'mått omvandlare kök',
+      ],
+    },
+    'speed-converter': {
+      name: 'Hastighetsomvandlare',
+      summary: 'Omvandla mellan km/h, mph, m/s, knop och Mach.',
+      keywords: ['km/h till mph', 'mph till km/h', 'knop', 'm/s till km/h', 'kmh till ms'],
+    },
+    'data-size-converter': {
+      name: 'Datastorleksomvandlare',
+      summary: 'Omvandla bitar, byte, KB, MB, GB, TB och de binära KiB, MiB, GiB.',
+      keywords: [
+        'mb till gb',
+        'gb till mb',
+        'filstorlek omvandlare',
+        'lagringsomvandlare',
+        'byte omvandlare',
+      ],
+    },
+    'pressure-converter': {
+      name: 'Tryckomvandlare',
+      summary: 'Omvandla mellan pascal, bar, psi, atmosfärer och mmHg.',
+      keywords: ['psi till bar', 'bar till psi', 'pascal till bar', 'tryck omvandlare'],
+    },
+    'energy-converter': {
+      name: 'Energiomvandlare',
+      summary: 'Omvandla mellan joule, kalorier, kWh och BTU.',
+      keywords: ['kalorier till joule', 'kwh till joule', 'kcal till kj', 'kj till kcal'],
+    },
+    'time-converter': {
+      name: 'Tidsomvandlare',
+      summary: 'Omvandla mellan sekunder, minuter, timmar, dagar, veckor och år.',
+      keywords: ['timmar till minuter', 'dagar till timmar', 'sekunder omvandlare', 'minuter till timmar'],
+    },
+    'angle-converter': {
+      name: 'Vinkelomvandlare',
+      summary: 'Omvandla mellan grader, radianer, gradianer och varv.',
+      keywords: ['grader till radianer', 'radianer till grader', 'vinkel omvandlare'],
+    },
+    'power-converter': {
+      name: 'Effektomvandlare',
+      summary: 'Omvandla mellan watt, kilowatt och hästkrafter.',
+      keywords: ['hk till kw', 'kw till hk', 'hästkrafter', 'watt till kw'],
+    },
+    'scientific-calculator': {
+      name: 'Vetenskaplig miniräknare',
+      summary: 'Trigonometri, logaritmer, potenser och minne i en räknare du kan skriva i.',
+      keywords: ['miniräknare', 'räknare online', 'sin cos tan', 'mattekalkylator', 'avancerad miniräknare'],
+    },
+    'graphing-calculator': {
+      name: 'Grafräknare',
+      summary: 'Rita funktioner, lägg till reglage och läs av värden i grafen.',
+      keywords: [
+        'rita funktioner',
+        'graf ritare',
+        'plotta funktion',
+        'desmos alternativ',
+        'rita graf online',
+      ],
+    },
+    'percentage-calculator': {
+      name: 'Procenträknare',
+      summary: 'X % av Y, hur många procent, procentuell förändring och mer på en sida.',
+      keywords: [
+        'procent',
+        'räkna ut procent',
+        'hur många procent är',
+        'procent av ett tal',
+        'procentberäkning',
+      ],
+    },
+    'percentage-change-calculator': {
+      name: 'Procentuell förändring',
+      summary: 'Räkna ut ökningen eller minskningen i procent mellan två tal.',
+      keywords: [
+        'procentuell förändring',
+        'procentuell ökning',
+        'procentuell minskning',
+        'räkna förändring i procent',
+      ],
+    },
+    'percentage-increase-calculator': {
+      name: 'Lägg på procent',
+      summary: 'Lägg till en procentsats på ett tal.',
+      keywords: ['lägga på procent', 'öka med procent', 'påslag', 'räkna upp med procent'],
+    },
+    'percentage-decrease-calculator': {
+      name: 'Dra av procent',
+      summary: 'Dra en procentsats från ett tal.',
+      keywords: ['dra av procent', 'minska med procent', 'räkna ner med procent', 'ta bort procent'],
+    },
+    'percentage-difference-calculator': {
+      name: 'Procentuell skillnad',
+      summary: 'Räkna ut hur långt två tal ligger från varandra i procent.',
+      keywords: ['skillnad i procent', 'relativ skillnad', 'procentskillnad', 'räkna procentskillnad'],
+    },
+    'age-calculator': {
+      name: 'Åldersräknare',
+      summary: 'Din exakta ålder i år, månader och dagar, och när du fyller nästa gång.',
+      keywords: ['hur gammal är jag', 'räkna ut ålder', 'födelsedatum räknare', 'nedräkning födelsedag'],
+    },
+    'date-difference-calculator': {
+      name: 'Dagar mellan datum',
+      summary: 'Dagar, veckor, månader och år mellan två datum.',
+      keywords: [
+        'dagar mellan datum',
+        'datumräknare',
+        'hur många dagar till',
+        'räkna dagar',
+        'dagar kvar till',
+      ],
+    },
+    'add-days-to-date': {
+      name: 'Lägg till dagar på datum',
+      summary: 'Lägg till eller dra ifrån dagar, veckor, månader eller år från ett datum.',
+      keywords: ['datumräknare', 'dagar från datum', 'vilket datum är om 90 dagar', 'räkna fram datum'],
+    },
+    'working-days-calculator': {
+      name: 'Arbetsdagsräknare',
+      summary: 'Räkna arbetsdagar mellan datum, eller lägg till arbetsdagar, med helgdagar.',
+      keywords: ['arbetsdagar', 'antal arbetsdagar', 'räkna arbetsdagar', 'vardagar mellan datum'],
+    },
+    'week-number-calculator': {
+      name: 'Veckonummer',
+      summary: 'Se ISO-veckonummer och dag på året för vilket datum som helst.',
+      keywords: ['vilken vecka är det', 'veckonummer', 'iso-vecka', 'dag på året', 'vecka nu'],
+    },
+    'bmi-calculator': {
+      name: 'BMI-kalkylator',
+      summary: 'Räkna ut ditt BMI och viktintervallet som är friskt för din längd.',
+      keywords: ['bmi räknare', 'body mass index', 'normalvikt', 'räkna bmi'],
+    },
+    'loan-calculator': {
+      name: 'Lånekalkylator',
+      summary: 'Månadsbetalning, total ränta och en fullständig amorteringsplan.',
+      keywords: ['låneberäkning', 'amortering', 'räkna ut lån', 'lånekalkyl', 'amorteringsplan'],
+    },
+    'emi-calculator': {
+      name: 'EMI-kalkylator',
+      summary: 'Räkna ut din månadsbetalning på ett lån och se fördelningen av ränta.',
+      keywords: ['emi', 'billån månadskostnad', 'bolån månadskostnad', 'månadsbetalning lån'],
+    },
+    'mortgage-calculator': {
+      name: 'Bolåneräknare',
+      summary: 'Månadskostnad för bolånet med fastighetsskatt, försäkring och avgifter.',
+      keywords: ['bolånekalkyl', 'bolånekalkylator', 'räkna ut bolån', 'månadskostnad bostad', 'bolån'],
+    },
+    'compound-interest-calculator': {
+      name: 'Ränta på ränta',
+      summary: 'Se hur sparandet växer med ränta och regelbundna insättningar.',
+      keywords: [
+        'ränta på ränta kalkylator',
+        'sparkalkyl',
+        'sparande tillväxt',
+        'räntekalkylator',
+        'sparkalkylator',
+      ],
+    },
+    'discount-calculator': {
+      name: 'Rabattkalkylator',
+      summary: 'Priset efter rea eller rabatt, med moms om du behöver det.',
+      keywords: ['rabatt räknare', 'räkna ut rea', 'procent rabatt', 'reapris', 'rabattkod räknare'],
+    },
+    'tip-calculator': {
+      name: 'Dricksräknare',
+      summary: 'Räkna ut dricksen och dela notan mellan kompisar.',
+      keywords: ['dricks', 'dela notan', 'räkna ut dricks', 'notadelare'],
+    },
+    'salary-converter': {
+      name: 'Timlön till månadslön',
+      summary: 'Räkna om timlön till årslön och tillbaka, med uppskattning efter skatt.',
+      keywords: ['timlön till månadslön', 'årslön', 'timlön', 'månadslön till timlön', 'lön räknare'],
+    },
+    'profit-margin-calculator': {
+      name: 'Vinstmarginal',
+      summary: 'Vinst, marginal och påslag från kostnad och pris.',
+      keywords: [
+        'påslag räknare',
+        'bruttomarginal',
+        'försäljningspris',
+        'räkna ut marginal',
+        'vinst procent',
+      ],
+    },
+    'break-even-calculator': {
+      name: 'Break even-kalkylator',
+      summary: 'Hur många enheter du måste sälja för att täcka dina kostnader.',
+      keywords: ['break even', 'nollpunkt', 'lönsamhetsgräns', 'break even punkt'],
+    },
+    'roi-calculator': {
+      name: 'ROI-kalkylator',
+      summary: 'Avkastning på investering i procent.',
+      keywords: ['roi', 'avkastning', 'räkna ut roi', 'return on investment'],
+    },
+    'fraction-calculator': {
+      name: 'Bråkräknare',
+      summary: 'Addera, subtrahera, multiplicera och dividera bråk och blandade tal.',
+      keywords: ['förkorta bråk', 'blandade tal', 'bråk till decimal', 'räkna med bråk', 'bråktal'],
+    },
+    'quadratic-equation-solver': {
+      name: 'Andragradsekvation',
+      summary: 'Lös ax² + bx + c = 0 steg för steg, med komplexa rötter.',
+      keywords: ['pq-formeln', 'andragradsekvation lösare', 'diskriminant', 'rötter', 'parabel vertex'],
+    },
+    'linear-equation-solver': {
+      name: 'Ekvationssystem',
+      summary: 'Lös linjära ekvationssystem med 2 till 6 obekanta.',
+      keywords: ['ekvationssystem lösare', 'linjära ekvationer', 'lösa ekvationssystem', 'ekvationslösare'],
+    },
+    'matrix-calculator': {
+      name: 'Matriskalkylator',
+      summary: 'Addera, multiplicera, transponera, invertera och ta determinanter av matriser.',
+      keywords: ['determinant', 'invers matris', 'matrismultiplikation', 'matriser räknare'],
+    },
+    'permutation-combination-calculator': {
+      name: 'Permutationer och kombinationer',
+      summary: 'nPr, nCr och fakultet, exakt för alla storlekar.',
+      keywords: ['ncr', 'npr', 'fakultet räknare', 'kombinatorik', 'kombinationer'],
+    },
+    'prime-factorization-calculator': {
+      name: 'Primtalsfaktorisering',
+      summary: 'Dela upp ett tal i primfaktorer och kolla om det är ett primtal.',
+      keywords: ['primtalskontroll', 'är det ett primtal', 'primfaktorer', 'faktorisera tal'],
+    },
+    'statistics-calculator': {
+      name: 'Statistikkalkylator',
+      summary: 'Medelvärde, median, typvärde, kvartiler och standardavvikelse för valfri datamängd.',
+      keywords: [
+        'deskriptiv statistik',
+        'medelvärde räknare',
+        'median räknare',
+        'variationsbredd',
+        'typvärde',
+      ],
+    },
+    'standard-deviation-calculator': {
+      name: 'Standardavvikelse',
+      summary: 'Standardavvikelse och varians för stickprov och population, med uträkning.',
+      keywords: ['varians räknare', 'standardavvikelse räknare', 'std avvikelse', 'räkna standardavvikelse'],
+    },
+    'number-base-converter': {
+      name: 'Talsystemsomvandlare',
+      summary: 'Omvandla mellan binärt, oktalt, decimalt, hex och valfritt talsystem upp till 36.',
+      keywords: [
+        'binärt till decimalt',
+        'hex till decimal',
+        'decimalt till binärt',
+        'talsystem',
+        'hexadecimal',
+      ],
+    },
+    'currency-converter': {
+      name: 'Valutaomvandlare',
+      summary: 'Räkna om pengar med dagens växelkurser, sparade för offline-bruk.',
+      keywords: ['växelkurs', 'valutakurser', 'valuta', 'omvandla valuta', 'valutakonverterare'],
+    },
+    // Dev & Data
+    'json-formatter': {
+      name: 'JSON-formaterare',
+      summary: 'Formatera JSON snyggt, med exakt rad och kolumn för varje fel.',
+      keywords: ['json formatera', 'json beautifier', 'json online', 'json viewer', 'formatera json'],
+    },
+    'json-validator': {
+      name: 'JSON-validerare',
+      summary: 'Kontrollera JSON och se exakt var det går fel, med tydlig förklaring.',
+      keywords: ['validera json', 'json syntaxkontroll', 'kontrollera json', 'json fel', 'json lint'],
+    },
+    'json-minifier': {
+      name: 'JSON-minifierare',
+      summary: 'Ta bort blanksteg ur JSON så att den blir så liten som möjligt.',
+      keywords: ['komprimera json', 'minifiera json', 'json kompakt', 'json minify online'],
+    },
+    'json-to-csv': {
+      name: 'JSON till CSV',
+      summary: 'Gör en JSON-lista till en CSV-fil som öppnas i Excel eller Sheets.',
+      keywords: ['konvertera json till csv', 'json till excel', 'json till tabell', 'json till csv online'],
+    },
+    'csv-to-json': {
+      name: 'CSV till JSON',
+      summary: 'Konvertera CSV-rader till en JSON-array, med automatisk avgränsare.',
+      keywords: ['konvertera csv till json', 'excel till json', 'tsv till json', 'csv till json online'],
+    },
+    'json-to-yaml': {
+      name: 'JSON till YAML',
+      summary: 'Konvertera JSON till ren YAML med ett klick.',
+      keywords: ['konvertera json till yaml', 'json till yml', 'json till yaml online'],
+    },
+    'yaml-to-json': {
+      name: 'YAML till JSON',
+      summary: 'Konvertera YAML (även flera dokument) till formaterad JSON.',
+      keywords: ['konvertera yaml till json', 'yml till json', 'yaml till json online'],
+    },
+    'json-to-typescript': {
+      name: 'JSON till TypeScript',
+      summary: 'Skapa TypeScript-typer från ett JSON-exempel.',
+      keywords: ['json till interface', 'json till typer', 'json till ts', 'quicktype'],
+    },
+    'json-sort-keys': {
+      name: 'Sortera JSON-nycklar',
+      summary: 'Sortera alla nycklar i en JSON-fil i alfabetisk ordning.',
+      keywords: ['sortera json', 'json alfabetisk ordning', 'ordna nycklar', 'sortera json online'],
+    },
+    'base64-encode': {
+      name: 'Base64-kodning',
+      summary: 'Koda text eller vilken fil som helst till Base64, standard eller URL-säker.',
+      keywords: ['base64 encode', 'koda base64', 'base64 bild', 'data-uri', 'text till base64'],
+    },
+    'base64-decode': {
+      name: 'Base64-avkodning',
+      summary: 'Avkoda Base64 till text eller ladda ner den som en fil.',
+      keywords: ['base64 decode', 'avkoda base64', 'base64 till text', 'base64 till fil'],
+    },
+    'url-encode': {
+      name: 'URL-kodning',
+      summary: 'Procentkoda text så att den går att använda säkert i en länk.',
+      keywords: ['url encode', 'procentkodning', 'urlencode', 'koda url', 'koda länk'],
+    },
+    'url-decode': {
+      name: 'URL-avkodning',
+      summary: 'Avkoda %20 och annan procentkodad text.',
+      keywords: ['url decode', 'procentavkodning', 'urldecode', 'avkoda url', 'avkoda länk'],
+    },
+    'html-entities-encoder': {
+      name: 'HTML-entiteter, koda',
+      summary: 'Koda < > & och citattecken så att text är säker i HTML.',
+      keywords: ['html escape', 'escapa html', 'html-entiteter', 'koda html'],
+    },
+    'html-entities-decoder': {
+      name: 'HTML-entiteter, avkoda',
+      summary: 'Gör &amp; &lt; &#39; och andra entiteter till text igen.',
+      keywords: ['html unescape', 'avkoda html', 'avkoda entiteter', 'html-entiteter till text'],
+    },
+    'jwt-decoder': {
+      name: 'JWT-avkodare',
+      summary: 'Läs header och payload i en JSON Web Token utan att skicka den någonstans.',
+      keywords: ['jwt', 'token', 'bearer', 'avkoda jwt', 'jwt decode', 'jwt debugger'],
+    },
+    'hash-generator': {
+      name: 'Hash-generator',
+      summary: 'MD5-, SHA-1-, SHA-256-, SHA-512-, SHA-3- och BLAKE3-hashar av valfri text.',
+      keywords: ['checksumma', 'hashsumma', 'md5', 'sha256', 'skapa hash', 'hash online'],
+    },
+    'md5-hash-generator': {
+      name: 'MD5-hash-generator',
+      summary: 'Hämta MD5-hashen för en text eller fil.',
+      keywords: ['md5 checksumma', 'md5 online', 'md5 hash', 'skapa md5'],
+    },
+    'sha256-hash-generator': {
+      name: 'SHA-256-hash-generator',
+      summary: 'Hämta SHA-256-hashen för en text eller fil.',
+      keywords: ['sha256 checksumma', 'sha-256', 'sha256 hash', 'skapa sha256'],
+    },
+    'hmac-generator': {
+      name: 'HMAC-generator',
+      summary: 'Signera ett meddelande med en hemlig nyckel med HMAC-SHA256 och andra.',
+      keywords: ['hmac sha256', 'signatur', 'nyckelad hash', 'hmac online'],
+    },
+    'file-checksum': {
+      name: 'Filchecksumma',
+      summary: 'Räkna ut och verifiera hashen för vilken fil som helst, även flera gigabyte stora.',
+      keywords: ['filhash', 'verifiera nedladdning', 'sha256 fil', 'md5 fil', 'kontrollera checksumma'],
+    },
+    'uuid-generator': {
+      name: 'UUID-generator',
+      summary: 'Skapa UUID v4 och v7, en eller tusentals åt gången.',
+      keywords: ['guid', 'uuid v4', 'uuid v7', 'generera uuid', 'många uuid'],
+    },
+    'nanoid-generator': {
+      name: 'NanoID-generator',
+      summary: 'Skapa korta, URL-säkra slumpmässiga id:n med egen längd och egna tecken.',
+      keywords: ['nano id', 'kort id', 'slumpmässig sträng', 'generera id'],
+    },
+    'ulid-generator': {
+      name: 'ULID-generator',
+      summary: 'Skapa sorterbara ULID och läs tiden som ligger i dem.',
+      keywords: ['ulid', 'sorterbart id', 'generera ulid'],
+    },
+    'unix-timestamp-converter': {
+      name: 'Unix-tid till datum',
+      summary: 'Omvandla Unix-tid till datum och tillbaka, i valfri tidszon.',
+      keywords: ['epoch', 'tidsstämpel', 'epoch omvandlare', 'millisekunder', 'unix timestamp'],
+    },
+    'regex-tester': {
+      name: 'Regex-testare',
+      summary: 'Testa reguljära uttryck live, med grupper, förklaringar och ersättning.',
+      keywords: ['regexp', 'reguljära uttryck', 'regex förklaring', 'regex online', 'testa regex'],
+    },
+    'cron-expression-explainer': {
+      name: 'Cron-förklarare',
+      summary: 'Förklara ett cron-schema med ord och lista nästa körningar.',
+      keywords: ['crontab', 'cron hjälp', 'cron generator', 'cron uttryck', 'schema'],
+    },
+    'api-tester': {
+      name: 'API-testare',
+      summary: 'Skicka HTTP-anrop och läs svaret: parametrar, headers, body, autentisering och cURL.',
+      keywords: ['rest-klient', 'http-klient', 'testa api', 'curl', 'api-anrop', 'api online'],
+    },
+    'xml-formatter': {
+      name: 'XML-formaterare',
+      summary: 'Formatera och validera XML.',
+      keywords: ['xml validator', 'formatera xml', 'xml online', 'xml viewer'],
+    },
+    'sql-formatter': {
+      name: 'SQL-formaterare',
+      summary: 'Formatera och minifiera SQL-frågor.',
+      keywords: ['sql beautifier', 'formatera sql', 'sql online', 'sql snygg'],
+    },
+    'code-beautifier': {
+      name: 'HTML-, CSS- och JS-formaterare',
+      summary: 'Formatera och minifiera HTML, CSS och JavaScript.',
+      keywords: ['html formaterare', 'css formaterare', 'js minifiera', 'formatera kod', 'beautify kod'],
+    },
+    'csv-viewer': {
+      name: 'CSV-visare och redigerare',
+      summary: 'Öppna, sortera, filtrera och redigera CSV-filer.',
+      keywords: ['csv redigerare', 'öppna csv', 'csv online', 'csv viewer'],
+    },
+    'csv-charts': {
+      name: 'CSV-diagram',
+      summary: 'Gör ett snabbt diagram av en CSV-fil.',
+      keywords: ['diagram från csv', 'graf csv', 'csv till diagram', 'rita diagram csv'],
+    },
+    'mock-data-generator': {
+      name: 'Testdatagenerator',
+      summary: 'Skapa påhittade namn, adresser och rader som JSON eller CSV.',
+      keywords: ['fejkdata', 'testdata', 'faker', 'slumpmässig data', 'mockdata'],
+    },
+    'http-status-codes': {
+      name: 'HTTP-statuskoder',
+      summary: 'Sökbar referens till alla HTTP-statuskoder.',
+      keywords: ['404', '500', 'http-fel', 'statuskod', 'http koder'],
+    },
+    'curl-to-code': {
+      name: 'cURL till kod',
+      summary: 'Konvertera ett cURL-kommando till fetch, axios eller Python.',
+      keywords: ['curl till fetch', 'curl till python', 'konvertera curl', 'curl till axios'],
+    },
+    // Color & Design
+    'color-picker': {
+      name: 'Färgväljare',
+      summary: 'Välj en färg och få HEX, RGB, HSL, OKLCH och mer.',
+      keywords: ['färgkonverterare', 'färgpipett', 'färgkod', 'hex färg', 'färgväljare online'],
+    },
+    'hex-to-rgb': {
+      name: 'HEX till RGB',
+      summary: 'Konvertera en HEX-färgkod till RGB.',
+      keywords: ['hex till rgb omvandlare', 'rgb', 'färgkod till rgb', 'hex till rgb online'],
+    },
+    'rgb-to-hex': {
+      name: 'RGB till HEX',
+      summary: 'Konvertera RGB-värden till en HEX-färgkod.',
+      keywords: ['rgb till hex omvandlare', 'hex-kod', 'rgb till färgkod', 'rgb till hex online'],
+    },
+    'hex-to-hsl': {
+      name: 'HEX till HSL',
+      summary: 'Konvertera en HEX-färgkod till HSL.',
+      keywords: ['hsl', 'hex till hsl omvandlare', 'hex till hsl online'],
+    },
+    'oklch-converter': {
+      name: 'OKLCH-konverterare',
+      summary: 'Konvertera valfri färg till OKLCH, OKLAB och LCH.',
+      keywords: ['oklab', 'oklch', 'lch', 'css color 4', 'oklch online'],
+    },
+    'palette-generator': {
+      name: 'Färgpalettgenerator',
+      summary: 'Skapa färgpaletter som matchar från en enda färg.',
+      keywords: ['färgschema', 'komplementfärg', 'färgpalett', 'färgharmoni', 'paletter online'],
+    },
+    'color-palette-from-image': {
+      name: 'Färgpalett från bild',
+      summary: 'Plocka ut huvudfärgerna ur vilket foto som helst.',
+      keywords: ['färger från bild', 'färgextraktor', 'dominerande färg', 'hämta färger ur bild'],
+    },
+    'gradient-generator': {
+      name: 'CSS-gradientgenerator',
+      summary: 'Designa linjära, radiella och koniska gradienter och kopiera CSS-koden.',
+      keywords: ['css gradient', 'färgövergång', 'linjär gradient', 'konisk gradient', 'gradient bakgrund'],
+    },
+    'contrast-checker': {
+      name: 'Kontrastkontroll',
+      summary: 'Kontrollera text- och bakgrundsfärger mot WCAG AA och AAA.',
+      keywords: ['wcag', 'tillgänglighet', 'färgkontrast', 'a11y', 'kontrast text bakgrund'],
+    },
+    'color-shades-generator': {
+      name: 'Nyansgenerator',
+      summary: 'Skapa en nyansskala från 50 till 950 av valfri färg.',
+      keywords: ['nyanser av färg', 'tailwind färger', 'färgskala', 'ljusare och mörkare nyanser'],
+    },
+    'random-color-generator': {
+      name: 'Slumpmässig färg',
+      summary: 'Skapa fina slumpmässiga färger.',
+      keywords: ['slumpa färg', 'random hex', 'slumpfärg', 'slumpmässig hexkod'],
+    },
+    'box-shadow-generator': {
+      name: 'CSS-skuggagenerator',
+      summary: 'Skapa mjuka skuggor i flera lager och kopiera CSS-koden.',
+      keywords: ['css skugga', 'box shadow', 'drop shadow', 'skugga css', 'lagerskugga'],
+    },
+    'glassmorphism-generator': {
+      name: 'Glassmorphism-generator',
+      summary: 'Skapa frostade glaseffekter med bakgrundsoskärpa.',
+      keywords: ['frostat glas', 'backdrop filter', 'glas ui', 'glaseffekt css'],
+    },
+    'px-to-rem': {
+      name: 'PX till REM',
+      summary: 'Räkna om pixlar till rem och rem till pixlar.',
+      keywords: ['rem till px', 'css-enheter', 'em', 'px till rem omvandlare'],
+    },
+    'type-scale-calculator': {
+      name: 'Typografisk skala',
+      summary: 'Skapa en modulär teckenstorleksskala från en basstorlek och ett förhållande.',
+      keywords: ['fontstorlek skala', 'modulär skala', 'typografi', 'teckenstorlek', 'type scale'],
+    },
+    // QR & Generators
+    'qr-code-generator': {
+      name: 'QR-kodsgenerator',
+      summary: 'Skapa QR-koder för länkar, text, wifi, kontakter och mer. Ladda ner som SVG.',
+      keywords: ['qr-kod', 'skapa qr-kod', 'qr-kod gratis', 'qr kod generator', 'qr-kod online'],
+    },
+    'url-qr-code': {
+      name: 'QR-kod för länk',
+      summary: 'Gör vilken webbadress som helst till en QR-kod.',
+      keywords: ['qr-kod länk', 'qr-kod hemsida', 'qr-kod url', 'länk till qr-kod'],
+    },
+    'wifi-qr-code': {
+      name: 'QR-kod för wifi',
+      summary: 'Låt gäster ansluta till ditt wifi genom att skanna en QR-kod.',
+      keywords: ['wifi qr', 'wifi qr-kod', 'qr-kod trådlöst nätverk', 'dela wifi med qr'],
+    },
+    'vcard-qr-code': {
+      name: 'QR-kod för kontakt (vCard)',
+      summary: 'Dela dina kontaktuppgifter med en QR-kod.',
+      keywords: ['kontakt qr-kod', 'visitkort qr-kod', 'vcard qr', 'qr-kod kontaktuppgifter'],
+    },
+    'email-qr-code': {
+      name: 'QR-kod för e-post',
+      summary: 'Skapa en QR-kod som öppnar ett färdigt mejl.',
+      keywords: ['mailto qr', 'qr-kod mejl', 'qr-kod e-postadress'],
+    },
+    'sms-qr-code': {
+      name: 'QR-kod för sms',
+      summary: 'Skapa en QR-kod som öppnar ett textmeddelande.',
+      keywords: ['sms qr-kod', 'qr-kod textmeddelande', 'qr-kod sms'],
+    },
+    'qr-code-scanner': {
+      name: 'QR-kodsläsare',
+      summary: 'Skanna en QR-kod med kameran eller från en bild.',
+      keywords: ['qr-läsare', 'skanna qr', 'qr-kod skanner', 'läsa qr-kod från bild'],
+    },
+    'invoice-generator': {
+      name: 'Fakturagenerator',
+      summary: 'Skapa en specificerad faktura med moms och rabatter, sparad bara på din enhet.',
+      keywords: ['skapa faktura', 'fakturamall', 'gratis faktura', 'faktura online', 'fakturering'],
+    },
+    'receipt-generator': {
+      name: 'Kvittogenerator',
+      summary: 'Skapa ett enkelt kvitto.',
+      keywords: ['skapa kvitto', 'kvittomall', 'kvitto online'],
+    },
+    'wheel-spinner': {
+      name: 'Lyckohjul',
+      summary: 'Snurra ett hjul med namn eller alternativ och få en rättvis slumpvinnare.',
+      keywords: ['slumphjul', 'snurra hjulet', 'namnhjul', 'lyckohjul online', 'slumpa namn'],
+    },
+    'random-name-picker': {
+      name: 'Slumpa namn',
+      summary: 'Välj ett eller flera namn slumpmässigt ur en lista.',
+      keywords: ['slumpmässigt namn', 'utlottning', 'lotta ut', 'dra en vinnare', 'slumpa vinnare'],
+    },
+    'random-number-generator': {
+      name: 'Slumptalsgenerator',
+      summary: 'Slumpmässiga tal inom valfritt intervall, med eller utan upprepningar.',
+      keywords: ['slumptal', 'slumpa tal', 'slumpmässigt tal', 'lottonummer', 'slumpgenerator'],
+    },
+    'dice-roller': {
+      name: 'Tärningskast',
+      summary: 'Kasta d6, d20 eller valfri tärning som 3d8+2.',
+      keywords: ['kasta tärning', 'tärning online', 'd20', 'rollspelstärning', 'digital tärning'],
+    },
+    'coin-flip': {
+      name: 'Slå krona eller klave',
+      summary: 'Singla en rättvis slant en eller flera gånger.',
+      keywords: ['singla slant', 'krona eller klave', 'slantsingling', 'slå slant'],
+    },
+    'team-generator': {
+      name: 'Lagindelare',
+      summary: 'Dela upp en lista med namn i rättvisa slumpmässiga lag.',
+      keywords: ['slumpa lag', 'dela in i grupper', 'gruppindelning', 'lagväljare', 'slumpmässiga grupper'],
+    },
+    'utm-link-builder': {
+      name: 'UTM-länkbyggare',
+      summary: 'Lägg till UTM-spårningsparametrar på vilken länk som helst.',
+      keywords: ['utm builder', 'kampanj-url', 'spårningslänk', 'utm-länk', 'utm generator'],
+    },
+    'tracking-link-cleaner': {
+      name: 'Rensa spårning ur länk',
+      summary: 'Ta bort utm_-, fbclid- och gclid-spårning ur länkar.',
+      keywords: ['ta bort utm', 'rensa url', 'ta bort spårning', 'rensa länk'],
+    },
+    'calendar-event-generator': {
+      name: 'Kalenderhändelse (ICS)',
+      summary: 'Skapa en .ics-fil som lägger till en händelse i vilken kalender som helst.',
+      keywords: ['ics-fil', 'lägg till i kalender', 'icalendar', 'skapa kalenderhändelse', 'kalenderfil'],
+    },
+    'barcode-generator': {
+      name: 'Streckkodsgenerator',
+      summary: 'Skapa streckkoder i Code 128, EAN och UPC.',
+      keywords: ['streckkod', 'ean', 'upc', 'code128', 'skapa streckkod'],
+    },
+    'signature-maker': {
+      name: 'Signaturskapare',
+      summary: 'Rita eller skriv en signatur och ladda ner en transparent PNG.',
+      keywords: ['e-signatur', 'signaturgenerator', 'skapa signatur', 'namnteckning', 'digital underskrift'],
+    },
+    // Privacy & Security
+    'password-generator': {
+      name: 'Lösenordsgenerator',
+      summary: 'Skapa starka slumpmässiga lösenord med webbläsarens säkra slumptalsgenerator.',
+      keywords: [
+        'slumpmässigt lösenord',
+        'starkt lösenord',
+        'säkert lösenord',
+        'skapa lösenord',
+        'generera lösenord',
+      ],
+    },
+    'password-strength-checker': {
+      name: 'Lösenordsstyrka',
+      summary: 'Se hur länge ett lösenord skulle hålla, utan att skicka det någonstans.',
+      keywords: [
+        'lösenordskontroll',
+        'testa lösenord',
+        'zxcvbn',
+        'hur starkt är mitt lösenord',
+        'lösenordstest',
+      ],
+    },
+    'passphrase-generator': {
+      name: 'Lösenfrasgenerator',
+      summary: 'Skapa lösenfraser som är lätta att komma ihåg, av slumpmässiga ord.',
+      keywords: ['diceware', 'ordlösenord', 'lösenfras', 'lätt lösenord att komma ihåg'],
+    },
+    'api-key-generator': {
+      name: 'API-nyckelgenerator',
+      summary: 'Skapa slumpmässiga tokens i hex, Base64 eller bokstäver och siffror.',
+      keywords: ['tokengenerator', 'hemlig nyckel', 'slumpmässig hex', 'api-token', 'generera api-nyckel'],
+    },
+    'text-encryptor': {
+      name: 'Kryptera och dekryptera text',
+      summary: 'Kryptera ett meddelande med lösenord och AES-256. Inget skickas över nätet.',
+      keywords: [
+        'aes kryptering',
+        'kryptera text',
+        'dekryptera text',
+        'säkert meddelande',
+        'kryptera meddelande',
+      ],
+    },
+    'file-encryptor': {
+      name: 'Kryptera och dekryptera fil',
+      summary: 'Lås vilken fil som helst med lösenord och AES-256, direkt i webbläsaren.',
+      keywords: ['kryptera fil', 'lösenordsskydda fil', 'dekryptera fil', 'lås fil med lösenord'],
+    },
+    'metadata-cleaner': {
+      name: 'Rensa metadata',
+      summary: 'Ta bort dold metadata från bilder, PDF och Office-filer.',
+      keywords: ['ta bort metadata', 'rensa fil', 'metadata borttagning', 'rensa dokument'],
+    },
+    'browser-privacy-check': {
+      name: 'Webbläsarintegritet',
+      summary: 'Se vad din webbläsare avslöjar om dig.',
+      keywords: ['vilken webbläsare har jag', 'fingeravtryck', 'webbläsarkontroll', 'integritetstest'],
+    },
+    'network-proof-badge': {
+      name: 'Nätverksbevis',
+      summary: 'Live-bevis på att inget laddas upp medan du använder ett verktyg.',
+      keywords: ['ingen uppladdning', 'integritetsbevis', 'laddas inget upp'],
+    },
+    // Time & Focus
+    'pomodoro-timer': {
+      name: 'Pomodoro-timer',
+      summary: 'Fokus- och pausperioder med ett ljud efter varje, i webbläsaren.',
+      keywords: ['pomodorotekniken', 'pluggtimer', 'fokustimer', '25 minuters timer', 'pomodoro online'],
+    },
+    'countdown-timer': {
+      name: 'Nedräkning',
+      summary: 'Räkna ner till ett datum och dela länken med ett namn på händelsen.',
+      keywords: [
+        'nedräkning till datum',
+        'dagar kvar',
+        'händelsenedräkning',
+        'julnedräkning',
+        'räkna ner dagar',
+      ],
+    },
+    'online-timer': {
+      name: 'Timer online',
+      summary: 'Ställ en timer på minuter eller timmar, med paus och alarm.',
+      keywords: ['timer', 'äggklocka', 'alarmtimer', 'ställ timer', 'nedräkningstimer'],
+    },
+    'world-clock': {
+      name: 'Världsklocka',
+      summary: 'Se klockan i valfria städer på en gång, sida vid sida.',
+      keywords: ['tid i städer', 'klockan i världen', 'tidsskillnad', 'världstid', 'klocka'],
+    },
+    'time-zone-converter': {
+      name: 'Tidszonsomvandlare',
+      summary: 'Omvandla en tid från en zon till en annan, med sommartid inräknad.',
+      keywords: ['tidszoner', 'omvandla tid', 'tidsskillnad', 'cet till est', 'tidszonsräknare'],
+    },
+    'meeting-planner': {
+      name: 'Mötesplanerare',
+      summary: 'Hitta de tider som passar alla över flera tidszoner.',
+      keywords: ['bästa tid för möte', 'överlappande tider', 'planera möte tidszoner', 'mötestid tidszoner'],
+    },
+    stopwatch: {
+      name: 'Stoppur',
+      summary: 'Ett stoppur med varvtider som fortsätter räkna i bakgrunden.',
+      keywords: ['varvtid', 'stoppur online', 'stoppur med varv', 'tidtagarur'],
+    },
+    'scratchpad-notes': {
+      name: 'Anteckningsblock',
+      summary: 'Anteckningar som sparas automatiskt, med stöd för markdown. De lämnar aldrig din enhet.',
+      keywords: [
+        'anteckningar online',
+        'snabba anteckningar',
+        'textblock',
+        'anteckningsblock online',
+        'kladdblock',
+      ],
+    },
+    'todo-kanban-board': {
+      name: 'Att göra och kanbantavla',
+      summary: 'Flytta uppgifter mellan kolumner på en tavla som ligger kvar på din enhet.',
+      keywords: ['kanban', 'uppgiftstavla', 'att göra-lista', 'trello alternativ', 'kanbantavla'],
+    },
+    'ambient-sounds': {
+      name: 'Fokusljud',
+      summary: 'Regn, brus och binaurala toner som hjälper dig koncentrera dig.',
+      keywords: ['vitt brus', 'regnljud', 'fokusmusik', 'binaurala toner', 'studiemusik'],
+    },
+  },
+}

@@ -1,20 +1,47 @@
 import { categories } from '../categories'
 import type { Category, CategoryId, Tool } from '../types'
+import { am } from './am'
 import { ar } from './ar'
+import { az } from './az'
+import { bg } from './bg'
+import { bn } from './bn'
+import { cs } from './cs'
+import { da } from './da'
 import { de } from './de'
+import { el } from './el'
 import { es } from './es'
+import { fa } from './fa'
+import { fi } from './fi'
 import { fr } from './fr'
+import { he } from './he'
+import { hr } from './hr'
+import { hu } from './hu'
+import { hy } from './hy'
 import { id } from './id'
 import { it } from './it'
 import { ja } from './ja'
+import { ka } from './ka'
+import { km } from './km'
 import { ko } from './ko'
 import { DEFAULT_LOCALE, type Locale } from './locales'
+import { lt } from './lt'
+import { ms } from './ms'
+import { my } from './my'
+import { nb } from './nb'
+import { ne } from './ne'
+import { nl } from './nl'
 import { pl } from './pl'
 import { pt } from './pt'
+import { ro } from './ro'
 import { ru } from './ru'
+import { sk } from './sk'
+import { sr } from './sr'
+import { sv } from './sv'
 import { th } from './th'
 import { tr } from './tr'
 import type { RegistryTranslation } from './types'
+import { uk } from './uk'
+import { uz } from './uz'
 import { vi } from './vi'
 import { zh } from './zh'
 import { zhTw } from './zh-tw'
@@ -43,6 +70,33 @@ export const registryTranslations: Record<Locale, RegistryTranslation> = {
   id,
   vi,
   th,
+  bn,
+  fa,
+  uk,
+  nl,
+  ro,
+  ms,
+  cs,
+  el,
+  hu,
+  sv,
+  he,
+  uz,
+  ne,
+  da,
+  bg,
+  az,
+  sr,
+  my,
+  km,
+  fi,
+  am,
+  sk,
+  nb,
+  hr,
+  lt,
+  hy,
+  ka,
 }
 
 /** A tool with its name, summary and keywords in `locale`. Missing fields stay English. */

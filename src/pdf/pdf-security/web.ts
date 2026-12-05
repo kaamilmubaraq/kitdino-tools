@@ -7,3 +7,6 @@ import { configureQpdf } from '../shared/qpdf'
  * `qpdf.wasm` file shipped with the package. Call once before `unlockPdf`, `protectPdf` or `compressPdf`.
  */
 export const useBundledQpdf = () => configureQpdf({ wasmUrl })
+
+/** The address of `qpdf.wasm`, so a page can show its download while it arrives. */
+export { wasmUrl as qpdfWasmUrl }
