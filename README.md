@@ -26,6 +26,5 @@ countText('Hello there. How are you?').words // 5
 
 ## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). You may read, change, self-host and use this code for any
-non-commercial purpose: personal use, study, research, hobby projects, schools and charities.
-Commercial use is not allowed. Third-party code is credited in [NOTICE.md](NOTICE.md).
+[MIT](LICENSE). Use it for anything, including commercial work; keep the copyright notice.
+Third-party code is credited in [NOTICE.md](NOTICE.md).

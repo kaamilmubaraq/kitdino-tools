@@ -11,9 +11,5 @@ Thanks for helping. Read [ENGINES.md](ENGINES.md) first: it explains how an engi
 
 ## Licence of your contribution
 
-This repository is published under PolyForm Noncommercial 1.0.0. By sending a contribution, you agree that:
-
-- You license it to the kitdino maintainers under the MIT licence, so it can be used in kitdino.com and its apps,
-  including commercially.
-- Everyone else receives it under this repository's licence.
-- You wrote it, or have the right to contribute it.
+This repository is published under the [MIT licence](LICENSE). By sending a contribution, you agree that you
+license it under MIT too, and that you wrote it or have the right to contribute it.

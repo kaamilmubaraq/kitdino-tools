@@ -2,7 +2,7 @@
   "name": "@kitdino/tools",
   "version": "0.1.0",
   "description": "The tool engines behind kitdino.com: free browser tools that never upload your files.",
-  "license": "SEE LICENSE IN LICENSE.md",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {

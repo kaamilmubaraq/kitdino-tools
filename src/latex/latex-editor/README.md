@@ -27,7 +27,7 @@ runs again.
 
 ## Licences
 
-- This package's own code: PolyForm Noncommercial (it binds other people, not us).
+- This package's own code: MIT.
 - `fflate` (MIT) for zip, `comlink` (Apache-2.0) for the worker.
 - The engine files are downloaded, unmodified and separate, never bundled:
   - BusyTeX WebAssembly build "TeXlyre-BusyTeX": AGPL-3.0 (derived from BusyTeX, MIT). The owner approved GPL/AGPL
